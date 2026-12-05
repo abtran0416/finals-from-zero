@@ -1211,22 +1211,21 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §V (pp. 8–12), §10.4. HW 13. Discussion 11.</em></p>
 <h2 id="b9">9 · Confidence intervals</h2>
-<p><strong>In one sentence:</strong> a confidence interval is "sample mean ± c", where c is chosen so that intervals built this way contain the true mean with a stated probability (the confidence coefficient 1 − α).</p>
-<p><strong>Facts.</strong></p>
+<p><strong>In one sentence.</strong> A confidence interval for the mean is the sample mean plus or minus a margin c. The confidence level describes how often that recipe covers the true mean when you repeat the sampling.</p>
+<p><strong>Facts.</strong> Use n independent measurements from the same distribution, with finite variance σ². The confidence level is 1 − α, so for 95% set α = 0.05.</p>
 <ul>
-<li>The event |M<sub>n</sub>(G) − μ<sub>G</sub>| &lt; c is the same as M<sub>n</sub>(G) − c &lt; μ<sub>G</sub> &lt; M<sub>n</sub>(G) + c. The <strong>interval is random</strong> and μ<sub>G</sub> is fixed.</li>
-<li><strong>Chebyshev interval (any G):</strong> P[|M<sub>n</sub> − μ| &lt; c] ≥ 1 − σ²/(nc²). Setting σ²/(nc²) = α gives c = σ/√(nα).</li>
-<li><strong>Gaussian interval (G Gaussian, or n large by the CLT):</strong> P[M<sub>n</sub> − c ≤ μ ≤ M<sub>n</sub> + c] = 2Φ(c√n/σ) − 1 = 1 − 2Q(c√n/σ). So c = zσ/√n with Φ(z) = 1 − α/2: z = 1.645 for 90%, 1.96 for 95%, 2.576 for 99%.</li>
-<li><strong>Unknown variance:</strong> plug in V′<sub>n</sub>(G). The interval becomes an estimate itself.</li>
-<li><strong>Choosing n for a target c:</strong> Chebyshev n ≥ σ²/(αc²). Gaussian n ≥ (zσ/c)². Round up. If σ² must be estimated, pilot with n<sub>1</sub> samples, estimate V′, compute n<sub>2</sub>, then recheck (Lecture 9 p. 17).</li>
-<li>Lower c (a tighter interval) at the same n lowers the confidence. Higher n raises the confidence for the same c.</li>
+<li>The event |M<sub>n</sub>(G) − μ<sub>G</sub>| &lt; c means that μ<sub>G</sub> is between M<sub>n</sub>(G) − c and M<sub>n</sub>(G) + c. The interval changes with the sample. The true mean is fixed.</li>
+<li><strong>Chebyshev, known σ².</strong> With any distribution shape, P[|M<sub>n</sub> − μ| &lt; c] ≥ 1 − σ²/(nc²). Set c = σ/√(nα) to guarantee at least 1 − α coverage. The same lower bound holds if you include the endpoints.</li>
+<li><strong>Gaussian, known σ².</strong> If G is Gaussian, the coverage is exactly 2Φ(c√n/σ) − 1 = 1 − 2Q(c√n/σ). Use c = zσ/√n with Φ(z) = 1 − α/2. The rounded z values are 1.645 for 90%, 1.96 for 95% and 2.576 for 99%. If you use the central limit theorem (CLT) for a non-Gaussian G, the coverage calculation is approximate.</li>
+<li><strong>Unknown σ².</strong> Lecture 9 substitutes the sample variance estimate V′<sub>n</sub>(G) from block 8. State the target confidence and label the result a plug-in estimate. The coverage guarantees above require the true variance.</li>
+<li><strong>Choosing n for a target c.</strong> Solve n ≥ σ²/(αc²) for Chebyshev or n ≥ (zσ/c)² for the Gaussian calculation. Round n up. With unknown variance, use a small first sample (a pilot) to plan n, then check the margin again with the new data.</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
-<li>Collect n, the observed sample mean, and σ² (given, or V′<sub>n</sub>).</li>
-<li>Decide which tool the question allows: Chebyshev if nothing is said about the shape, Gaussian if G is Gaussian or the question invokes the CLT.</li>
-<li>Compute c, then write [M − c, M + c].</li>
-<li>Read it back: "We have (1 − α) confidence that μ<sub>G</sub> lies in [M − c, M + c]."</li>
+<li>Write down n, the sample mean and the target confidence. Mark the population variance as given or estimated.</li>
+<li>Use Chebyshev when the shape is unspecified. Use the Gaussian formula when the sample mean is Gaussian or a normal approximation is justified.</li>
+<li>Compute c with full precision and write [M − c, M + c]. If you round the endpoints for a guaranteed interval, round the lower endpoint down and the upper endpoint up.</li>
+<li>State what the method supports: a minimum coverage for known-variance Chebyshev, Gaussian coverage under its exact model, or an estimate when using the CLT or substituting the variance.</li>
 </ol>
 <figure class="study-figure">
 <svg viewBox="0 0 600 300" role="img" aria-label="Twelve horizontal intervals, each centred on a different sample mean and of half width 1.18. Eleven cover the fixed true mean 12; one, centred at 13.6, misses it.">
@@ -1271,30 +1270,35 @@ figure.clt-figure svg { min-width: 0 }
 <figcaption>Twelve horizontal intervals, each centred on a different sample mean and of half width 1.18. Eleven cover the fixed true mean 12; one, centred at 13.6, misses it.</figcaption>
 </figure>
 
-<p><strong>Worked example.</strong> n = 25 samples give M<sub>25</sub> = 12.0, and Var[G] = 9 is known. Target 95%.</p>
+<p><strong>Worked example 1 · Known variance.</strong> For n = 25 readings, M<sub>25</sub> = 12.0 and Var[G] = 9. Target 95%.</p>
 <ul>
-<li>Chebyshev: c = √(9/(25 · 0.05)) = √7.2 = 2.683. Interval [9.32, 14.68].</li>
-<li>Gaussian: c = 1.96 · 3/5 = 1.176. Interval [10.82, 13.18].</li>
-<li>The Gaussian interval is less than half as wide because it uses the shape; Chebyshev works for every shape, so it must be cautious.</li>
-<li>To get c = 0.5 at 95%: Chebyshev needs n ≥ 9/(0.05 · 0.25) = 720. Gaussian needs n ≥ (1.96 · 3/0.5)² = 138.3, so 139.</li>
+<li>Chebyshev gives c = √(9/(25 · 0.05)) = √7.2. The exact interval is [12 − √7.2, 12 + √7.2]. To keep the 95% guarantee at two decimal places, use <strong>[9.31, 14.69]</strong>.</li>
+<li>If the readings are Gaussian, c = 1.96 · 3/5 = 1.176. The interval is <strong>[10.824, 13.176]</strong>, or [10.82, 13.18] rounded outward. Using the Gaussian shape gives a smaller margin.</li>
+<li>To get c ≤ 0.5 at 95%, Chebyshev needs n ≥ 9/(0.05 · 0.25) = <strong>720</strong>. Under the Gaussian model, n ≥ (1.96 · 3/0.5)² ≈ 138.30, so use <strong>139</strong> readings.</li>
 </ul>
-<p class="blurt">Write both interval formulas and both sample-size formulas. Redo the worked example.</p>
+<p><strong>Worked example 2 · Plan with a pilot.</strong> You want a Chebyshev margin of at most 2 with target 95% confidence. You do not know the population variance.</p>
+<ol>
+<li>The first 20 readings give V′<sub>20</sub>(G) = 8. Plan for n ≥ 8/(0.05 · 2²) = <strong>40 total</strong>. If you keep the pilot readings, collect 20 more.</li>
+<li>At n = 40, the new variance estimate is 10. The estimated margin is √(10/(40 · 0.05)) = √5 ≈ 2.24. It exceeds 2. Replan using 10/(0.05 · 2²) = <strong>50 total</strong>, so collect 10 more.</li>
+<li>Suppose the 50 readings give M<sub>50</sub>(G) = 31 and V′<sub>50</sub>(G) = 9. The estimated margin is √(9/(50 · 0.05)) ≈ 1.90. The plug-in interval is about <strong>[29.10, 32.90]</strong>, with 95% as the target. The new margin meets the width goal. The true coverage depends on the population.</li>
+</ol>
+<p class="blurt">Write both interval formulas and both sample-size formulas. Explain why the pilot plan went from 40 to 50.</p>
 <details>
 <summary>Check 1 · Same data, Gaussian. What confidence goes with c = 1?</summary>
 <p>z = c√n/σ = 1 · 5/3 ≈ 1.67. Confidence = 2Φ(1.67) − 1 = 2(0.9525) − 1 = 0.905, about 90.5%.</p>
 </details>
 <details>
 <summary>Check 2 · n = 100, observed mean 50, Var[G] = 16. Give 90% intervals by Chebyshev and by the Gaussian model.</summary>
-<p>Chebyshev: c = √(16/(100 · 0.1)) = √1.6 = 1.265, so [48.74, 51.26]. Gaussian: c = 1.645 · 4/10 = 0.658, so [49.34, 50.66].</p>
+<p>Chebyshev gives c = √(16/(100 · 0.1)) = √1.6. The exact interval is [50 − √1.6, 50 + √1.6]. Round outward to <strong>[48.73, 51.27]</strong>. Gaussian gives c = 1.645 · 4/10 = 0.658 and the interval <strong>[49.342, 50.658]</strong>.</p>
 </details>
 <details>
-<summary>Check 3 · True or false: "There is a 95% probability that μ is in [10.82, 13.18]."</summary>
-<p>Strictly false in this course's view: once the numbers are computed, μ is either inside or not. The 95% describes the method. Say "95% confidence", as the lecture does.</p>
+<summary>Check 3 · What does 95% confidence mean after you compute one interval?</summary>
+<p>Repeat the same sampling and interval recipe many times. About 95% of the resulting intervals cover the fixed μ under the Gaussian calculation in example 1. With the known-variance Chebyshev recipe, the coverage is at least 95%. For the interval on your paper, μ is fixed and lies either inside or outside it.</p>
 </details>
 <blockquote class="trapbox">
-<p class="trapbox"><strong>Exam trap.</strong> In Chebyshev, α = σ²/(nc²) uses the variance of <strong>one</strong> G, with n in the denominator. Plugging in σ instead of σ² is a common wrong choice, as is dropping the n.</p>
+<p class="trapbox"><strong>Exam trap.</strong> In Chebyshev, α = σ²/(nc²) uses the variance of <strong>one</strong> reading in the numerator. Keep n in the denominator. A guaranteed interval can lose its bound when you round either endpoint inward.</p>
 </blockquote>
-<p><em>Lecture 9 §VI (pp. 13–19), §10.5. Discussion 11 ("including the 1 −"). HW 13.</em></p>
+<p><em>Lecture 9 §VI, pp. 13–19. Pilot planning appears on pp. 16–17 and the Gaussian calculation on pp. 18–19. See also Discussion 11 and HW 13.</em></p>
 <h2 id="b10">10 · Estimating a random variable</h2>
 <p><strong>In one sentence:</strong> to guess an unseen random value G with the smallest mean squared error, use its mean if you know nothing, its conditional mean if you observe something, or the best straight line in the observation if you only know means, variances and the covariance.</p>
 <p><strong>Facts.</strong></p>
