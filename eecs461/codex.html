@@ -245,8 +245,10 @@ figure.study { max-width: 680px; margin-inline: auto; padding: .65rem }
 .nfa-graph { max-width: 580px; margin-inline: auto; padding: .55rem }
 .nfa-graph svg { display: block; width: 100%; height: auto }
 .study-figure, .mock-figure { padding: .6rem }
+.study-figure, .mock-figure, figure.clt-figure { background: var(--card); border-color: var(--line) }
 .study-figure svg, .mock-figure svg { display: block; width: min(100%, 600px); min-width: 490px; max-width: none; height: auto; margin-inline: auto; background: #f1f6fb; border-radius: 6px }
-.study-figure figcaption, .mock-figure figcaption, figure.study figcaption { max-width: 65ch; margin-inline: auto; color: var(--muted) }
+.study-figure figcaption, .mock-figure figcaption, figure.clt-figure figcaption { max-width: 65ch; margin-inline: auto; color: var(--muted) }
+figure.clt-figure svg { min-width: 0 }
 .plot-scroll { margin-inline: auto }
 .paper-note { display: none }
 .data-table table { display: table; width: 100% }
@@ -259,6 +261,7 @@ figure.study { max-width: 680px; margin-inline: auto; padding: .65rem }
   .sched .t { font-size: .78rem }
   .paths { grid-template-columns: 1fr }
   .wrap { padding-inline: 12px }
+  figure.clt-figure svg text { font-size: 22px }
 }
 @media print {
   :root { --paper: #fff; --ink: #142638 }
@@ -301,7 +304,7 @@ figure.study { max-width: 680px; margin-inline: auto; padding: .65rem }
   <div><b>Time and room</b>10:30 a.m.–1:00 p.m. CST · Room pending</div>
   <div><b>Exam conditions</b>Closed book · Three sides of 8.5 × 11-inch notes</div>
 </div>
-<p>The final is comprehensive, with extra weight on material the midterms did not test. A non-communicating calculator was permitted on the midterms. The final calculator rule is pending. <small>Course syllabus §§4 and 8.3 and fall midterm covers.</small></p>
+<p>The final is comprehensive, with extra weight on material the midterms did not test. Start with Lectures 7–10 and prioritize the CLT, confidence intervals, sample means and sums. A non-communicating calculator was permitted on the midterms. The final calculator rule is pending. <small>Course syllabus §§4 and 8.3 and fall midterm covers.</small></p>
 <div class="paths">
   <div>
     <h3>Start from zero</h3>
@@ -2274,7 +2277,6 @@ function countPlot(n, k, masses, mean, sd) {
   }
   return `<svg viewBox="0 0 528 209" role="img" aria-label="Binomial bars and normal curve for ${n} trials. The dashed line at ${cutoff} starts the shaded normal right tail. Blue bars count ${k} or more successes.">
     <rect width="528" height="209" rx="8" fill="#f4f8fb"/>
-    <text x="22" y="22">Bar height: probability · Curve height: density</text>
     ${bars.join("")}
     <polygon points="${x(cutoff)},${base} ${curve(cutoff, hi)} ${x(hi)},${base}" fill="#dc9d59" fill-opacity="0.52"/>
     <polyline points="${curve(lo, hi)}" fill="none" stroke="#8a3f19" stroke-width="2.5"/>
@@ -2311,9 +2313,9 @@ function mountLab(host) {
     </div>
     <div id="clt-results" hidden>
       <p id="clt-steps" role="status"></p>
-      <figure class="study">
+      <figure class="study clt-figure">
         <div class="plot-scroll" role="region" aria-label="Binomial and normal comparison plot" tabindex="0" id="clt-plot"></div>
-        <figcaption>Each bar is one unit wide. The highlighted bars make up the exact binomial probability. The shaded area under the curve starts at the dashed cutoff and approximates that probability. The plot shows a window around the center and cutoff.</figcaption>
+        <figcaption>Each bar is one unit wide. Its height is the probability of that count. The highlighted bars make up the exact binomial probability. The shaded area under the curve starts at the dashed cutoff and approximates that probability.</figcaption>
       </figure>
       <div class="facts" id="clt-numbers"></div>
       <p>Try a larger n with its starting cutoff, then move k farther into the tail. A normal approximation can still have a noticeable error, especially for small counts or far into a tail.</p>
