@@ -1300,27 +1300,25 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §VI, pp. 13–19. Pilot planning appears on pp. 16–17 and the Gaussian calculation on pp. 18–19. See also Discussion 11 and HW 13.</em></p>
 <h2 id="b10">10 · Estimating a random variable</h2>
-<p><strong>In one sentence:</strong> to guess an unseen random value G with the smallest mean squared error, use its mean if you know nothing, its conditional mean if you observe something, or the best straight line in the observation if you only know means, variances and the covariance.</p>
+<p><strong>In one sentence.</strong> To predict a hidden value G under squared error, use the mean without a reading, the conditional mean with a full probability model, or the best straight line when the problem calls for a linear prediction.</p>
 <p><strong>Facts.</strong></p>
 <ul>
-<li>Accuracy is the MSE e = E[(G − Ĝ)²]. The estimate with the smallest MSE is the <strong>MMSE</strong> estimate Ĝ∗ with error e∗.</li>
-<li><strong>Blind</strong> (no observation): Ĝ∗ = E[G], e∗ = Var[G]. For a discrete G this guess may be a value G never takes; it still minimizes MSE.</li>
-<li><strong>Given an event A:</strong> Ĝ∗ = E[G | A], e∗ = Var[G | A].</li>
-<li><strong>Given H = h:</strong> Ĝ∗(h) = E[G | H = h], e∗(h) = Var[G | H = h]. One observation can raise or lower the error, but on average E[e∗(H)] is no larger than the blind error.</li>
-<li><strong>Linear MMSE (simple linear regression from the model):</strong> Ĝ<sub>L</sub>(H) = a∗H + b∗ with a∗ = Cov[G,H]/Var[H] = ρ<sub>G,H</sub>σ<sub>G</sub>/σ<sub>H</sub> and b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>. Same thing: Ĝ<sub>L</sub>(H) = μ<sub>G</sub> + ρ(σ<sub>G</sub>/σ<sub>H</sub>)(H − μ<sub>H</sub>).</li>
-<li><strong>Its error:</strong> e∗<sub>L</sub> = σ<sub>G</sub>²(1 − ρ²). The error G − Ĝ<sub>L</sub>(H) is uncorrelated with H: E[(G − Ĝ<sub>L</sub>(H))H] = 0.</li>
-<li>ρ = 0: the line is flat at μ<sub>G</sub> and the error is the blind error. |ρ| = 1: no error.</li>
-<li>If E[G | H] is already a straight line in H, the linear estimate equals the full MMSE estimate.</li>
-<li><strong>Signal plus independent noise:</strong> R = S + N with zero means. Ŝ<sub>L</sub>(R) = (σ<sub>S</sub>²/(σ<sub>S</sub>² + σ<sub>N</sub>²)) R. Little noise: trust R. Much noise: shrink toward 0.</li>
+<li>The <strong>mean squared error (MSE)</strong> is e = E[(G − Ĝ)²]. Square each miss and average those squares. The estimate that gives the <strong>minimum MSE (MMSE)</strong> is Ĝ∗.</li>
+<li><strong>Blind estimate</strong> (no reading). Use Ĝ∗ = E[G], with MSE Var[G]. The estimate can fall between possible values of G.</li>
+<li><strong>Given an event A</strong>, use E[G | A], with MSE Var[G | A]. <strong>Given a reading H = h</strong>, use Ĝ∗(h) = E[G | H = h], with MSE e∗(h) = Var[G | H = h].</li>
+<li><strong>Best line from the population model.</strong> For Var[H] &gt; 0, use Ĝ<sub>L</sub>(H) = a∗H + b∗, where a∗ = Cov[G,H]/Var[H] and b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>. The line passes through (μ<sub>H</sub>, μ<sub>G</sub>).</li>
+<li><strong>Average error of the best line.</strong> e∗<sub>L</sub> = Var[G] − Cov[G,H]²/Var[H]. With both variances positive, that is σ<sub>G</sub>²(1 − ρ²), and a∗ = ρσ<sub>G</sub>/σ<sub>H</sub>. The error G − Ĝ<sub>L</sub>(H) has mean zero and is uncorrelated with H.</li>
+<li><strong>Compare errors over all readings.</strong> Average conditional MMSE ≤ best-line MSE ≤ blind MSE. The first inequality follows because the conditional mean can choose the best prediction separately for each h. The second follows because a flat line can give the blind prediction. When the conditional mean is already a straight line, both methods use that line and have the same average error.</li>
+<li><strong>Special cases.</strong> A constant H gives the blind prediction. A constant G can be predicted exactly. When both variances are positive, ρ = 0 gives a flat line and |ρ| = 1 gives zero MSE. A flat best line can coexist with a useful curved prediction.</li>
+<li><strong>Signal plus independent noise.</strong> If R = S + N and both means are zero, the best line is Ŝ<sub>L</sub>(R) = (σ<sub>S</sub>²/(σ<sub>S</sub>² + σ<sub>N</sub>²)) R when Var[R] &gt; 0. As the noise variance grows relative to the signal variance, the coefficient shrinks toward zero.</li>
 </ul>
-<p><strong>Recipe (linear).</strong></p>
+<p><strong>Recipe.</strong></p>
 <ol>
-<li>Write μ<sub>G</sub>, μ<sub>H</sub>, σ<sub>G</sub>², σ<sub>H</sub>², and Cov (or ρ).</li>
-<li>Slope a∗ = Cov/Var[<strong>H</strong>] — divide by the variance of the variable you <strong>observe</strong>.</li>
-<li>Intercept b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>. The line passes through (μ<sub>H</sub>, μ<sub>G</sub>).</li>
-<li>Plug in the observed h. Error: σ<sub>G</sub>²(1 − ρ²).</li>
+<li>Underline the quantity to predict, the given information and the requested error. Write one value of h for a conditional calculation, or list all readings and their probabilities for an average.</li>
+<li>With a conditional model, average the possible G values using their conditional probabilities, then use the same probabilities to average the squared misses around that mean. To get the overall MMSE, weight each reading’s MMSE by its probability. Use integrals for continuous models.</li>
+<li>For a straight line, divide covariance by the variance of the <strong>observed</strong> variable H. Find the intercept and plug in h. Use the best-line error formula for the average over the population model.</li>
 </ol>
-<p><strong>Worked example 1.</strong> μ<sub>G</sub> = 10, σ<sub>G</sub> = 2, μ<sub>H</sub> = 5, σ<sub>H</sub> = 1, ρ = 0.6. a∗ = 0.6 · 2/1 = 1.2. b∗ = 10 − 1.2 · 5 = 4. If H = 6, Ĝ = 1.2 · 6 + 4 = 11.2. Error 4(1 − 0.36) = 2.56, versus the blind error 4.</p>
+<p><strong>Worked example 1 · Predict with population moments.</strong> μ<sub>G</sub> = 10, σ<sub>G</sub> = 2, μ<sub>H</sub> = 5, σ<sub>H</sub> = 1, ρ = 0.6. The slope is 0.6 · 2/1 = 1.2 and the intercept is 10 − 1.2 · 5 = 4. At H = 6 the line predicts 11.2. Across all readings, its MSE is 4(1 − 0.36) = <strong>2.56</strong>, versus 4 for the blind estimate. To get the line’s MSE specifically at H = 6, you need the conditional distribution of G at that reading. Equivalently, use its conditional variance plus the square of the difference between its conditional mean and 11.2.</p>
 <figure class="study-figure">
 <svg viewBox="0 0 600 285" role="img" aria-label="Triangle model with the line h equals g over 2 drawn in red. Vertical dashed segments at g equals 0.3 and 0.9 show the possible H values; the best guess is the midpoint of each segment.">
 <g font-family="Segoe UI, sans-serif" fill="#183653">
@@ -1352,19 +1350,82 @@ figure.clt-figure svg { min-width: 0 }
 </figure>
 
 <p><strong>Worked example 2 (triangle model of block 2).</strong> Estimate H from G. Given G = g, H is uniform on [0, g], so Ĥ∗(g) = g/2 with error g²/12. At g = 0.3 the error is 0.0075; at g = 0.9 it is 0.0675. The average error is E[G²]/12 = (1/2)/12 = 1/24 ≈ 0.042, less than the blind error Var[H] = 1/18 ≈ 0.056. The linear formula gives a∗ = (1/36)/(1/18) = 1/2 and b∗ = 1/3 − (1/2)(2/3) = 0: the same line g/2, and e∗<sub>L</sub> = (1/18)(1 − 1/4) = 1/24. They agree because E[H | G] is linear. The lecture's air-support-roof example has the same feature (Lecture 10 p. 7).</p>
-<p class="blurt">Write the three estimates (blind, conditional, linear) with their errors, and a∗, b∗, e∗<sub>L</sub>.</p>
+<p><strong>Worked example 3 · A rare reading can have a larger MSE.</strong> A device shows a flag H. The extra time G is either 0 or 4 minutes. When H = 0, the device always finishes without extra time. When H is −1 or 1, the two times are equally likely.</p>
+<table>
+<thead>
+<tr>
+<th>Reading h</th>
+<th>P[H = h]</th>
+<th>Possible times G</th>
+<th>Best prediction</th>
+<th>MSE at this h</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>−1</td>
+<td>1/8</td>
+<td>0 or 4, equally likely</td>
+<td>(0 + 4)/2 = 2</td>
+<td>(2² + 2²)/2 = 4</td>
+</tr>
+<tr>
+<td>0</td>
+<td>3/4</td>
+<td>0 for sure</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1/8</td>
+<td>0 or 4, equally likely</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>average</strong> MMSE is (1/8) · 4 + (3/4) · 0 + (1/8) · 4 = <strong>1 minute²</strong>. With no flag, P[G = 4] = (1/4) · (1/2) = 1/8, so the blind prediction is 1/2 minute. Its MSE is E[G²] − (E[G])² = 16/8 − (1/2)² = <strong>7/4 minute²</strong>. The rare readings have conditional MMSE 4, above that blind average of 7/4. The common zero flag makes the conditional method better on average.</p>
+<p>Now fit the best line. E[H] = 0 by symmetry. The negative and positive flag contributions to E[GH] cancel: (1/8) · (−1) · 2 + (1/8) · 1 · 2 = 0. Thus Cov[G,H] = 0, giving the constant line Ĝ<sub>L</sub> = 1/2 and average MSE 7/4. The full conditional rule uses <strong>whether the flag is zero</strong>. A single straight line cannot rise by the same amount on both sides of zero.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 390 176" style="min-width:0" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Squared errors: zero for a common zero flag, four for a rare nonzero flag, and one on average using the conditional mean. The blind average is seven fourths.">
+  <rect width="390" height="176" rx="8" fill="#f1f6fb"/>
+  <g font-family="Segoe UI, sans-serif" font-size="17" fill="#18324a">
+    <text x="14" y="24" font-weight="700">Mean squared error (minutes²)</text>
+    <text x="14" y="59">Zero flag (¾)</text>
+    <text x="14" y="93">Nonzero flag (¼)</text>
+    <text x="14" y="127">Average</text>
+    <text x="169" y="59">0</text>
+    <text x="362" y="93">4</text>
+    <text x="220" y="127">1</text>
+    <text x="255" y="158">Blind avg = 7/4</text>
+  </g>
+  <line x1="160" y1="39" x2="160" y2="137" stroke="#456179" stroke-width="1.5"/>
+  <circle cx="160" cy="53" r="4" fill="#1d648f"/>
+  <rect x="160" y="76" width="192" height="22" rx="4" fill="#1d648f"/>
+  <rect x="160" y="110" width="48" height="22" rx="4" fill="#29725e"/>
+  <path d="M 244 39 V 151 H 250" fill="none" stroke="#994020" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>
+<figcaption>The nonzero flag occurs one quarter of the time. Weight its error by 1/4 to get the average error of 1.</figcaption>
+</figure>
+
+<p class="blurt">Write the blind, conditional and best-line rules. Say which MSE is for a given reading and which is an average. Explain how zero covariance can still leave useful information.</p>
 <details>
-<summary>Check 1 · Signal variance 4, independent noise variance 1, both zero mean. Give Ŝ<sub>L</sub>(R) and its error.</summary>
+<summary>Check 1 · Signal variance 4, independent noise variance 1, both zero mean. Give Ŝ<sub>L</sub>(R) and its average MSE.</summary>
 <p>a∗ = Cov[S, R]/Var[R] = 4/5 = 0.8 and b∗ = 0. Ŝ = 0.8R. ρ² = 16/(4 · 5) = 0.8, so the error is 4(1 − 0.8) = 0.8.</p>
 </details>
 <details>
 <summary>Check 2 · A coin shows 1 (heads) with probability 0.9. Best blind MSE estimate and its error?</summary>
 <p>Ĝ∗ = E[G] = 0.9, error Var[G] = 0.9 · 0.1 = 0.09. The coin never shows 0.9; if you are graded on matching exactly, guess 1 instead (Lecture 10 p. 2).</p>
 </details>
+<details>
+<summary>Check 3 · In the flag example, what is the MSE at H = 1 if you still use the blind guess of 1/2? Compare it with the best MSE at H = 1.</summary>
+<p>In this group the times 0 and 4 are equally likely. The blind guess has conditional MSE [(0 − 1/2)² + (4 − 1/2)²]/2 = <strong>25/4</strong>. Predicting 2 lowers it to <strong>4</strong> on this same group. For a fair comparison, evaluate both predictions over the same readings.</p>
+</details>
 <blockquote class="trapbox">
-<p class="trapbox"><strong>Exam trap.</strong> Estimating G from H divides by Var[H]; estimating H from G divides by Var[G]. The two lines are different, so do not invert one to get the other.</p>
+<p class="trapbox"><strong>Exam trap.</strong> For the slope, divide by the variance of the variable you actually observe. For the MSE, ask which readings are included in the average. A single difficult reading can have a larger error than the blind average even when the conditional rule improves the overall MSE.</p>
 </blockquote>
-<p><em>Lecture 10 §§I–III (pp. 1–8), Yates–Goodman §§12.1–12.2.</em></p>
+<p><em>Lecture 10 §§I–III (pp. 1–8), especially §II.B on conditional and average error and §III.B on the best line. The flag example is original.</em></p>
 <h2 id="b11">11 · Regression line from data pairs</h2>
 <p><strong>In one sentence:</strong> when you only have n observed pairs (h<sub>i</sub>, g<sub>i</sub>), replace the means, variance and covariance in block 10 with their sample estimates, which gives the least-squares straight line.</p>
 <p><strong>Facts.</strong> The lecture says this part is <strong>not in the book</strong> (Lecture 10 p. 9).</p>
