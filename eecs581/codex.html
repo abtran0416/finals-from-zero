@@ -338,7 +338,7 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b6" data-start="165" data-end="195"><input type="checkbox" aria-label="Complete 6 · Specifications, Z and program proofs"><span class="t">2:45–3:15</span><div class="w"><a href="#b6">6 · Specifications, Z and program proofs</a><small>Turn an English rule into a precise condition and trace a proof.</small></div><span class="m">30 min</span></li>
 <li data-block="b7" data-start="195" data-end="225"><input type="checkbox" aria-label="Complete 7 · Model checking and AWS"><span class="t">3:15–3:45</span><div class="w"><a href="#b7">7 · Model checking and AWS</a><small>Read a counterexample and match each method to its evidence.</small></div><span class="m">30 min</span></li>
 <li data-block="b8" data-start="225" data-end="245"><input type="checkbox" aria-label="Complete 8 · History from Turing to Agile"><span class="t">3:45–4:05</span><div class="w"><a href="#b8">8 · History from Turing to Agile</a><small>Match people and milestones to the problems they addressed.</small></div><span class="m">20 min</span></li>
-<li data-block="b9" data-start="245" data-end="265"><input type="checkbox" aria-label="Complete 9 · Architecture recap"><span class="t">4:05–4:25</span><div class="w"><a href="#b9">9 · Architecture recap</a><small>Recognize a style from who calls whom and who owns the data.</small></div><span class="m">20 min</span></li>
+<li data-block="b9" data-start="245" data-end="265"><input type="checkbox" aria-label="Complete 9 · Architecture recap"><span class="t">4:05–4:25</span><div class="w"><a href="#b9">9 · Architecture recap</a><small>Recognize a style from who calls whom and who owns the data. Tell passive from active stores and trace a gateway migration.</small></div><span class="m">20 min</span></li>
 <li data-block="b10" data-start="265" data-end="285"><input type="checkbox" aria-label="Complete 10 · Process, planning and ethics recap"><span class="t">4:25–4:45</span><div class="w"><a href="#b10">10 · Process, planning and ethics recap</a><small>Choose a development approach and explain an estimate.</small></div><span class="m">20 min</span></li>
     </ol>
     <p class="pdf-links"><a data-local-pdf="../LESSON-CODEX.pdf" href="pdf/LESSON-CODEX.pdf">Download the lesson PDF</a> · <a href="#statechart-lab">Try the statechart lab</a></p>
@@ -349,7 +349,7 @@ figure.clt-figure svg { min-width: 0 }
     <li data-block="exam2-study-guide">
       <input type="checkbox" aria-label="Complete the Exam 2 Study Guide sitting">
       <span class="t">25 min</span>
-      <div class="w"><strong>Exam 2 Study Guide: Scope &amp; Sample Questions</strong><small>Find the October 26 post in Canvas Announcements. Answer the architecture samples with a separate timer. Then use Lectures 08a–e to justify your choices and rule out close alternatives. <a href="#b9">Review architecture in Block 9</a>.</small></div>
+      <div class="w"><strong>Exam 2 Study Guide: Scope &amp; Sample Questions</strong><small>Find the October 26 post in Canvas Announcements. Answer the architecture samples with a separate timer. Then use Lectures 08a–e to justify your choices and rule out close alternatives. <a href="#b9">Review architecture in Block 9</a>, including <a href="#repo-passive-active">passive and active repositories</a> and <a href="#strangler-fig">staged migration through a gateway</a>.</small></div>
     </li>
     <li data-block="final-mock">
       <input type="checkbox" aria-label="Complete the EECS 581 final practice exam sitting">
@@ -433,7 +433,7 @@ figure.clt-figure svg { min-width: 0 }
 <td>10</td>
 <td><a href="#b9">9 · Architecture recap</a></td>
 <td>245–265 min</td>
-<td>Recognize a style from who calls whom and who owns the data.</td>
+<td>Recognize a style from who calls whom and who owns the data. Tell passive from active stores and trace a gateway migration.</td>
 </tr>
 <tr>
 <td>11</td>
@@ -1085,7 +1085,142 @@ R    return label, count
 </figure>
 
 <p><strong>Worked example.</strong> A booking screen sends requests to a rules layer, which reads and writes through a storage layer. This is the course's strict layered style. A new button that writes directly to storage bypasses the rule that limits capacity. Repair the call direction so the rules layer can enforce the limit. As another design, suppose Booking and Billing each own a store and deploy independently. Booking waits <strong>at most 2 seconds</strong> for Billing and can return “pending.” The components fit microservices. The timeout is an availability and responsiveness tactic for that call. Correctness still depends on how pending work settles, including how a later billing result is handled.</p>
-<p class="blurt">Sketch one clue for each style. Label one connector and give one example of a tactic.</p>
+<h3 id="repo-passive-active">Passive or active repository</h3>
+<p>A repository can reach its components in two ways. The difference is <strong>who starts the contact</strong> when data changes. To <strong>query</strong> is to read on demand. To <strong>poll</strong> is to reread on a schedule. A <strong>callback</strong> is a function that a component hands to the store so the store can call it later.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Passive repository</th>
+<th>Active repository</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who starts the contact</td>
+<td>Each component asks. It queries or polls the store.</td>
+<td>The store <strong>notifies</strong>. It calls every component that registered interest when the data changes.</td>
+</tr>
+<tr>
+<td>When a change is seen</td>
+<td>Only at the component's next check</td>
+<td>Right after the write</td>
+</tr>
+<tr>
+<td>Strength</td>
+<td>Simple</td>
+<td>Timely reactions</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>A stale view until the next check</td>
+<td>More machinery: callbacks and an agreed calling order</td>
+</tr>
+<tr>
+<td>Lecture example</td>
+<td>A database. The home-security alarm controller polls the store.</td>
+<td>A <strong>blackboard</strong>. The lecture calls it the Observer pattern applied to a whole system: listeners register with a subject, and the subject calls each one when its state changes.</td>
+</tr>
+</tbody>
+</table>
+<p>In both forms the store <strong>keeps facts and makes no decisions</strong>, and the components never call each other. An active store only reports that something changed. The component's own rule decides what to do about it.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 640 208" role="img" aria-label="Two timelines from 0 to 60 seconds. Passive: the sign checks at 0, 30 and 60 seconds. The last space is taken at 41 seconds and the sign sees it at 60 seconds, so it is wrong for 19 seconds. Active: the store calls the sign at 41 seconds, right after the write.">
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953">
+<text x="22" y="42" font-size="15" font-weight="600">Passive</text><text x="22" y="62" font-size="13">The sign asks</text><text x="22" y="79" font-size="13">every 30 s</text>
+<path d="M160 64 H604" fill="none" stroke="#587892" stroke-width="1.6"/>
+<circle cx="170" cy="64" r="6" fill="#e0edf8" stroke="#365d7a" stroke-width="1.6"/><circle cx="380" cy="64" r="6" fill="#e0edf8" stroke="#365d7a" stroke-width="1.6"/><circle cx="590" cy="64" r="8" fill="#d8efe9" stroke="#2f7a5d" stroke-width="2"/>
+<text x="170" y="88" text-anchor="middle" font-size="13">0 s</text><text x="380" y="88" text-anchor="middle" font-size="13">30 s</text><text x="590" y="88" text-anchor="middle" font-size="13">60 s</text>
+<path d="M457 40 V58" fill="none" stroke="#7a4f00" stroke-width="2" stroke-dasharray="4 3"/><path d="M457 58 L463 64 L457 70 L451 64 Z" fill="#fff0cf" stroke="#7a4f00" stroke-width="1.4"/>
+<text x="457" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4f00">Last space taken, 41 s</text><text x="590" y="32" text-anchor="middle" font-size="13" font-weight="600" fill="#2f6a52">Seen, 60 s</text>
+<path d="M457 98 V104 H590 V98" fill="none" stroke="#7a4f00" stroke-width="1.6"/><text x="523" y="122" text-anchor="middle" font-size="13" font-weight="600" fill="#7a4f00">Sign is wrong for 19 s</text>
+<text x="22" y="152" font-size="15" font-weight="600">Active</text><text x="22" y="172" font-size="13">The store calls</text><text x="22" y="189" font-size="13">the sign</text>
+<path d="M160 174 H604" fill="none" stroke="#587892" stroke-width="1.6"/>
+<path d="M170 169 V179 M380 169 V179 M590 169 V179" fill="none" stroke="#587892" stroke-width="1.6"/>
+<text x="170" y="198" text-anchor="middle" font-size="13">0 s</text><text x="380" y="198" text-anchor="middle" font-size="13">30 s</text><text x="590" y="198" text-anchor="middle" font-size="13">60 s</text>
+<path d="M457 150 V165" fill="none" stroke="#7a4f00" stroke-width="2" stroke-dasharray="4 3"/><circle cx="457" cy="174" r="9" fill="#d8efe9" stroke="#2f7a5d" stroke-width="2"/><path d="M457 169 L462 174 L457 179 L452 174 Z" fill="#fff0cf" stroke="#7a4f00" stroke-width="1.4"/>
+<text x="457" y="144" text-anchor="middle" font-size="13" font-weight="600" fill="#2f6a52">Last space taken and sign called, 41 s</text>
+</g>
+</svg>
+<figcaption>Polling sees a change only at the next check. Notification reacts at the write but needs callbacks and a calling order.</figcaption>
+</figure>
+
+<p><strong>Worked example.</strong> A parking garage keeps its free-space count in a shared store. The entry and exit gates write the count, and a street sign reads it. The sign polls every 30 seconds, at 0, 30 and 60 s. The last space is taken at 41 s.</p>
+<ol>
+<li><strong>Passive.</strong> The 30 s check showed 1 free space. The next check, at 60 s, shows 0. The sign is wrong from 41 s to 60 s, which is <strong>60 − 41 = 19 s</strong>. A change made just after a check can stay unseen for almost the whole 30 s.</li>
+<li><strong>Active.</strong> The sign registers a callback with the store. When the gate writes 0 at 41 s, the store calls the sign, so the sign shows FULL at <strong>41 s</strong>.</li>
+<li><strong>Cost.</strong> If the sign and an event logger both register, the designers must choose the order of the two calls, and the store must keep the list of registered callbacks. The store still reports only the new count. The sign decides to show FULL.</li>
+</ol>
+<h3 id="strangler-fig">Moving off a monolith in stages</h3>
+<p>A <strong>monolith</strong> is one application that is built and deployed as a single unit. The lecture advises starting small. A <strong>modular monolith</strong> is one deployable application with clean internal modules. Split a module out later, when it truly needs to change or scale on its own. To move from a monolith to services, the <strong>strangler fig pattern</strong> (named by Martin Fowler) replaces it piece by piece instead of rewriting everything at once.</p>
+<ol>
+<li>Put an <strong>API gateway</strong> in front of the monolith. A gateway is the single entry point that receives every client request and forwards it to the right component. At first it forwards everything to the monolith, so nothing behaves differently.</li>
+<li>Move one feature into a new service. Change the gateway's route so that feature's requests go to the new service.</li>
+<li>Repeat. The monolith shrinks. When no route sends requests to it, retire it.</li>
+</ol>
+<p>Clients send every request to the gateway's single address the whole time. Only the gateway's routes change. Move a <strong>feature</strong>, which the lecture calls a business capability, not a technical layer.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 640 268" role="img" aria-label="Strangler fig migration. Step 1: a gateway forwards every request to the monolith, which still has Search, Cart and Pay. Step 2: the gateway sends search requests to a new Search service and the rest to a smaller monolith with Cart and Pay. Step 4: the gateway sends requests to Search, Cart and Payment services and the monolith is retired.">
+<defs><marker id="arr581-9s" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#365d7a"/></marker></defs>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953">
+<text x="22" y="34" font-size="15" font-weight="600">Step 1</text><text x="22" y="51" font-size="13">Gateway first</text>
+<rect x="150" y="20" width="110" height="34" rx="7" fill="#fff0cf" stroke="#587892" stroke-width="1.4"/><text x="205" y="41.95" text-anchor="middle" font-size="15" font-weight="600">Gateway</text>
+<path d="M260 37 H296" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/>
+<rect x="298" y="20" width="312" height="34" rx="7" fill="#eff2f5" stroke="#587892" stroke-width="1.4"/><text x="454" y="41.95" text-anchor="middle" font-size="15" font-weight="600">Monolith: Search, Cart, Pay</text>
+<text x="22" y="118" font-size="15" font-weight="600">Step 2</text><text x="22" y="135" font-size="13">Move Search</text>
+<rect x="150" y="103" width="110" height="34" rx="7" fill="#fff0cf" stroke="#587892" stroke-width="1.4"/><text x="205" y="124.95" text-anchor="middle" font-size="15" font-weight="600">Gateway</text>
+<path d="M260 115 L296 99" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/><path d="M260 125 L296 141" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/>
+<rect x="298" y="82" width="150" height="30" rx="7" fill="#d8efe9" stroke="#587892" stroke-width="1.4"/><text x="373" y="102" text-anchor="middle" font-size="15" font-weight="600">Search service</text>
+<rect x="298" y="128" width="200" height="30" rx="7" fill="#eff2f5" stroke="#587892" stroke-width="1.4"/><text x="398" y="148" text-anchor="middle" font-size="15" font-weight="600">Monolith: Cart, Pay</text>
+<text x="22" y="210" font-size="15" font-weight="600">Step 4</text><text x="22" y="227" font-size="13">All features moved</text>
+<rect x="150" y="197" width="110" height="34" rx="7" fill="#fff0cf" stroke="#587892" stroke-width="1.4"/><text x="205" y="218.95" text-anchor="middle" font-size="15" font-weight="600">Gateway</text>
+<path d="M260 208 L296 185" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/><path d="M260 214 H296" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/><path d="M260 220 L296 243" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-9s)"/>
+<rect x="298" y="172" width="150" height="24" rx="6" fill="#d8efe9" stroke="#587892" stroke-width="1.4"/><text x="373" y="189" text-anchor="middle" font-size="14" font-weight="600">Search service</text>
+<rect x="298" y="202" width="150" height="24" rx="6" fill="#d8efe9" stroke="#587892" stroke-width="1.4"/><text x="373" y="219" text-anchor="middle" font-size="14" font-weight="600">Cart service</text>
+<rect x="298" y="232" width="150" height="24" rx="6" fill="#d8efe9" stroke="#587892" stroke-width="1.4"/><text x="373" y="249" text-anchor="middle" font-size="14" font-weight="600">Payment service</text>
+<rect x="470" y="202" width="140" height="24" rx="6" fill="none" stroke="#7d8b98" stroke-width="1.4" stroke-dasharray="5 4"/><text x="540" y="219" text-anchor="middle" font-size="14" fill="#4d5d6b">Monolith retired</text>
+</g>
+</svg>
+<figcaption>Clients always call the gateway. Each step changes only its routes. Step 3, moving Pay, is in the table below.</figcaption>
+</figure>
+
+<p><strong>Worked example.</strong> A campus bookstore's monolith handles <code>/search</code>, <code>/cart</code> and <code>/pay</code>. Trace which component receives each request after every step.</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Step 1 · gateway first</th>
+<th>Step 2 · move Search</th>
+<th>Step 3 · move Pay</th>
+<th>Step 4 · move Cart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/search</code></td>
+<td>Monolith</td>
+<td>Search service</td>
+<td>Search service</td>
+<td>Search service</td>
+</tr>
+<tr>
+<td><code>/pay</code></td>
+<td>Monolith</td>
+<td>Monolith</td>
+<td>Payment service</td>
+<td>Payment service</td>
+</tr>
+<tr>
+<td><code>/cart</code></td>
+<td>Monolith</td>
+<td>Monolith</td>
+<td>Monolith</td>
+<td>Cart service</td>
+</tr>
+</tbody>
+</table>
+<p>After step 4 no route reaches the monolith, so the team can retire it. During step 3, checkout code still inside the monolith may need a payment. It must call the Payment service's API, because services rely only on each other's public APIs and each service owns its data. A monolith that kept using its old payment code would split one responsibility into two copies that can disagree.</p>
+<p class="blurt">Sketch one clue for each style. Label one connector and give one example of a tactic. Say who starts the contact in a passive and in an active repository. Write the gateway's routes after each migration step.</p>
 <details>
 <summary>Check 9.1 · Three independent tools read and update the same central catalog. Which structure is the better match, repository or pipe-and-filter?</summary>
 <p><strong>Repository.</strong> The shared data store is the link. Pipe-and-filter would pass a stream from one transformation step to the next.</p>
@@ -1094,8 +1229,16 @@ R    return label, count
 <summary>Check 9.2 · An AI-generated change makes the display call the data layer directly in the course's layered example. What should you check and fix?</summary>
 <p>Trace which business rules that call skips and how the change affects tests. Route it through <strong>presentation → business logic → data access</strong> under the strict policy.</p>
 </details>
-<p class="trapbox"><strong>Exam trap.</strong> A service using HTTP can still depend on a shared database for all of its decisions. Identify independent responsibilities, deployment and data ownership before choosing microservices.</p>
-<p><em>Course evidence: L08a pp. 31–48 and 59–66, L08b–e, the course example-bundle readme and the Exam 2 guide.</em></p>
+<details>
+<summary>Check 9.3 · A grading tool rereads a shared submissions database every 5 minutes. It last checked at 10:00, and a student uploads at 10:02. Is the repository passive or active? When does the tool see the upload, and what would the other form change?</summary>
+<p><strong>Passive</strong>, because the tool asks. It sees the upload at its next check, <strong>10:05</strong>. In the active form, the database would call the registered grading tool right after the 10:02 write. That reaction is timely, but the database then needs the list of registered callbacks and a calling order. In both forms the database only stores the upload. The tool decides what to grade.</p>
+</details>
+<details>
+<summary>Check 9.4 · A clinic's monolith serves /appointments, /records and /billing behind a gateway. The gateway now sends /appointments to a new service. Where does /billing go? What changes for the phone app when /records moves next? When can the monolith be retired?</summary>
+<p><strong>/billing still goes to the monolith</strong>, which still owns billing. When /records moves, <strong>the phone app changes nothing</strong>, because it already sends every request to the gateway. Only the gateway's route for /records changes, to the new Records service. The monolith can be retired <strong>after /billing moves too</strong>, when no route reaches it and no service still calls its code or reads its data.</p>
+</details>
+<p class="trapbox"><strong>Exam trap.</strong> A service using HTTP can still depend on a shared database for all of its decisions. Identify independent responsibilities, deployment and data ownership before choosing microservices. An <strong>active</strong> repository still makes no decisions. It reports the change, and the component's own rule decides. Polling more often is still passive. A strangler migration moves <strong>features</strong>, not layers. Splitting a monolith into a UI service, a logic service and a database service makes a distributed monolith, because every feature still touches all three.</p>
+<p><em>Course evidence: L08a pp. 31–48 and 59–66, L08b–e, the course example-bundle readme and the Exam 2 guide. Passive and active repositories: L08c PDF pp. 2, 5 and 13. Gateway and staged migration: L08e PDF pp. 7, 10–11, 14 and 32 (the slide numbered 35).</em></p>
 <h2 id="b10">10 · Process, planning and ethics recap</h2>
 <p><strong>In one sentence.</strong> A development process helps a team decide what it will build, how it will coordinate, and how it will learn that a plan needs to change.</p>
 <table>
@@ -1751,6 +1894,8 @@ const cards = [
   ["Formal evidence", "What does a model check establish?", "It checks the property over behaviors of the stated model within the scope explored. Tests, traces or measurements provide further evidence about the implementation."],
   ["History and recap", "Match Turing and Harel to their contributions.", "Turing's 1936 work made computation precise using an abstract machine. Harel's 1987 statecharts paper gave state diagrams hierarchy and concurrency."],
   ["History and recap", "How do you distinguish Parnas, Boehm and the Agile Manifesto?", "Parnas hid likely-to-change decisions behind interfaces. Boehm organized cycles around risk. Agile gave priority to working software, collaboration and response to change."],
+  ["History and recap", "How do passive and active repositories differ?", "In a passive repository each component asks: it queries or polls, so it sees a change only at its next check. An active repository calls each registered component when data changes. That is timelier but needs callbacks and a calling order."],
+  ["History and recap", "What are the steps of a strangler fig migration?", "Put a gateway in front of the monolith. Move one feature to a new service and route its requests there. Repeat until no route reaches the monolith, then retire it."],
   ["History and recap", "How do you distinguish pipe-and-filter from repository architecture?", "In pipe-and-filter, outputs flow from one processing step to the next. In a repository, separate components coordinate through a shared store."],
 ];
 
@@ -1787,6 +1932,10 @@ const quiz = [
     "Harel's 1987 paper extended state diagrams to model complex reactive behavior.", "b8"],
   ["Scanner, formatter and compressor run in sequence and each sends its output to the next. Which style fits?", ["Repository", "Pipe-and-filter", "Strict layered architecture"], 1,
     "Each filter transforms the stream and passes its result to the next filter through a pipe.", "b9"],
+  ["A phone app rereads a shared bike-dock store every 20 seconds to show free docks. Which change would make this repository active?", ["The app rereads every 5 seconds instead", "The store decides which dock each rider must use", "The store calls each registered app when a dock count changes"], 2,
+    "An active repository notifies registered components when data changes. Faster polling is still passive, and the store keeps facts while components make decisions.", "b9"],
+  ["A library monolith serves /loans, /holds and /fines behind a gateway. /holds already runs as a new service. What changes when /fines moves next?", ["Every client's server address", "The gateway's route for /fines", "Nothing until every feature is rewritten at once"], 1,
+    "Clients keep calling the gateway's single address. The gateway now sends /fines to the new service, while /loans stays on the monolith until it moves.", "b9"],
   ["A team adds order tracking and then improves the tracking screen after feedback. Which change is an increment?", ["Adding order tracking", "Improving the existing screen", "Both changes are exclusively iterations"], 0,
     "Adding tracking expands what the software can do. Improving the screen is an iteration on existing work.", "b10"],
   ["Which Scrum event asks the team to improve how it collaborates?", ["Sprint review", "Product backlog refinement", "Sprint retrospective"], 2,
