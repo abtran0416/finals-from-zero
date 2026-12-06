@@ -317,7 +317,7 @@ figure.clt-figure svg { min-width: 0 }
     <p>Use one worked example at each stop. Redo one missed check from memory.</p>
   </div>
 </div>
-    <h3 id="study-schedule">5-hour 10-minute checklist</h3>
+    <h3 id="study-schedule">5-hour 30-minute checklist</h3>
     <div class="actions">
       <button type="button" id="study-start" class="btn pri">Start study timer</button>
       <button type="button" id="study-stop" class="btn" hidden>Pause study timer</button>
@@ -339,6 +339,7 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b11" data-start="260" data-end="280"><input type="checkbox" aria-label="Complete 11 · Regression line from data pairs"><span class="t">4:20–4:40</span><div class="w"><a href="#b11">11 · Regression line from data pairs</a><small>Fit the line and sum its squared residuals.</small></div><span class="m">20 min</span></li>
 <li data-block="b12" data-start="280" data-end="295"><input type="checkbox" aria-label="Complete 12 · Binary hypothesis tests"><span class="t">4:40–4:55</span><div class="w"><a href="#b12">12 · Binary hypothesis tests</a><small>False alarm, miss, and the ML and MAP thresholds.</small></div><span class="m">15 min</span></li>
 <li data-block="b13" data-start="295" data-end="310"><input type="checkbox" aria-label="Complete 13 · Counting and repeated trials"><span class="t">4:55–5:10</span><div class="w"><a href="#b13">13 · Counting and repeated trials</a><small>Combinations, at-least-one, and series and parallel systems.</small></div><span class="m">15 min</span></li>
+<li data-block="b14" data-start="310" data-end="330"><input type="checkbox" aria-label="Complete 14 · Short proofs"><span class="t">5:10–5:30</span><div class="w"><a href="#b14">14 · Short proofs</a><small>Write three short arguments from definitions and state the reason for each step.</small></div><span class="m">20 min</span></li>
     </ol>
     <p class="pdf-links"><a data-local-pdf="../LESSON-CODEX.pdf" href="pdf/LESSON-CODEX.pdf">Download the lesson PDF</a> · <a href="#clt-lab">Try the binomial and normal lab</a></p>
   </section>
@@ -701,6 +702,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lectures 5–6 (joint models, the "air support roof" region, conditionals). HW 6–9. Fall Midterm 2 Q3–Q4.</em></p>
 <h2 id="b3">3 · A new variable from one old one</h2>
+<p>Rebuild the negative-scaling and decreasing-map formulas in <a href="#b14">proofs A and B</a>.</p>
 <p><strong>In one sentence:</strong> if K = m(G), the probability that K lands in a set is the probability that G lands in all the g values that map there, so you find K's model by working backward to G.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1086,6 +1088,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><em>Lecture 8 §III (pp. 4–8), §9.5 of Yates–Goodman. Discussion 10. HW 12.</em></p>
 <div id="course-lab"></div>
 <h2 id="b7">7 · Sample mean, bounds and the law of large numbers</h2>
+<p>Rebuild the two bounds from scratch in <a href="#b14">proofs C and D</a>.</p>
 <p><strong>In one sentence:</strong> averaging n independent measurements keeps the right center but shrinks the spread by √n, and Chebyshev's inequality turns that into a guarantee that the average is close to the truth.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1160,6 +1163,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §§II–IV (pp. 2–8), §§10.1–10.3. Discussions 10–11. HW 12–13.</em></p>
 <h2 id="b8">8 · Point estimates: bias, MSE, consistency</h2>
+<p>See <a href="#b14">proof F</a> for why dividing by n − 1 corrects the bias.</p>
 <p><strong>In one sentence:</strong> an estimate is a formula applied to random data, so it has its own mean and spread; good estimates are centered on the truth (unbiased), have small mean squared error, and close in on the truth as n grows (consistent).</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1300,6 +1304,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §VI, pp. 13–19. Pilot planning appears on pp. 16–17 and the Gaussian calculation on pp. 18–19. See also Discussion 11 and HW 13.</em></p>
 <h2 id="b10">10 · Estimating a random variable</h2>
+<p>Derive the blind estimate and the best line in <a href="#b14">proofs G and H</a>.</p>
 <p><strong>In one sentence.</strong> To predict a hidden value G under squared error, use the mean without a reading, the conditional mean with a full probability model, or the best straight line when the problem calls for a linear prediction.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1427,6 +1432,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 10 §§I–III (pp. 1–8), especially §II.B on conditional and average error and §III.B on the best line. The flag example is original.</em></p>
 <h2 id="b11">11 · Regression line from data pairs</h2>
+<p>Derive the two shortcut sums in <a href="#b14">proof I</a>.</p>
 <p><strong>In one sentence.</strong> If you only have observed pairs (h<sub>i</sub>, g<sub>i</sub>), fit the straight line that makes the squared vertical gaps to those points add up to the smallest total.</p>
 <p><strong>Facts.</strong> The input h<sub>i</sub> and the observed outcome g<sub>i</sub> come from the same pair i. A <strong>fitted value</strong> ĝ<sub>i</sub> = âh<sub>i</sub> + b̂ is the line's prediction there. A <strong>residual</strong> is the signed gap e<sub>i</sub> = g<sub>i</sub> − ĝ<sub>i</sub>. The <strong>sum of squared residuals</strong>, or SSE, is Σe<sub>i</sub>². Least squares chooses â and b̂ to minimize that sum on the observed pairs.</p>
 <ul>
@@ -1704,6 +1710,573 @@ figure.clt-figure svg { min-width: 0 }
 <p class="trapbox"><strong>Exam trap.</strong> "At least one" is almost always 1 − P[none]. Adding the single-trial probabilities (0.2 × 4 = 0.8) double-counts and can even exceed 1.</p>
 </blockquote>
 <p><em>Lectures 1–3. HW 1–3. Discussions 2–3. Spring and Fall Midterm 1 counting questions.</em></p>
+<h2 id="b14">14 · Short proofs from the lecture Exercises</h2>
+<p><strong>In one sentence.</strong> A short proof is a chain of steps from a definition to the result, where every step names the rule that allows it.</p>
+<p>The Sep 30 and Nov 3 midterm notices said a short proof based on a lecture exercise could appear. The final format is pending. <strong>For a 20-minute drill,</strong> spend 4 minutes on the recipe and 10 minutes on D, G and A, three short proofs with different starting moves. Spend the last 6 minutes on the BLURT and one check. Return to the other examples when one of their steps gives you trouble.</p>
+<p><strong>Facts · the toolkit you may cite without proving it.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Statement</th>
+<th>What it needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDF and density</td>
+<td>F<sub>G</sub>(g) = P[G ≤ g]. A PDF can be found from f<sub>G</sub> = dF<sub>G</sub>/dg where the CDF is smooth.</td>
+<td>A continuous model with a density for the PDF rule</td>
+</tr>
+<tr>
+<td>Definitions</td>
+<td>E[G] = ∫ g f<sub>G</sub>(g) dg, or a sum for a PMF. Var[G] = E[(G − μ<sub>G</sub>)²], Cov[G,H] = E[(G − μ<sub>G</sub>)(H − μ<sub>H</sub>)] and e = E[(G − Ĝ)²].</td>
+<td>The integrals or sums must exist.</td>
+</tr>
+<tr>
+<td>Linearity</td>
+<td>E[aG + bH + c] = aE[G] + bE[H] + c.</td>
+<td>Finite means</td>
+</tr>
+<tr>
+<td>Shortcut forms</td>
+<td>Var[G] = E[G²] − μ<sub>G</sub>² and Cov[G,H] = E[GH] − μ<sub>G</sub>μ<sub>H</sub>.</td>
+<td>Finite second moments, meaning finite E[G²] and E[H²]</td>
+</tr>
+<tr>
+<td>Independence</td>
+<td>E[GH] = E[G]E[H], so Cov[G,H] = 0 and Var[G + H] = Var[G] + Var[H].</td>
+<td>Independence and finite second moments here. The variance rule also holds whenever Cov = 0.</td>
+</tr>
+<tr>
+<td>Same event</td>
+<td>Two descriptions of the same set of outcomes have the same probability.</td>
+<td>Check the "if and only if" in both directions.</td>
+</tr>
+<tr>
+<td>Complement</td>
+<td>P[G ≥ x] = 1 − F<sub>G</sub>(x).</td>
+<td>Continuous G, so P[G = x] = 0.</td>
+</tr>
+<tr>
+<td>Integrals</td>
+<td>Over a smaller range, a nonnegative integrand gives a smaller or equal integral. If u ≥ v on a range, then ∫u ≥ ∫v there.</td>
+<td>A nonnegative integrand for the first rule</td>
+</tr>
+<tr>
+<td>Calculus</td>
+<td>Chain rule: d/dk F(n(k)) = f(n(k)) · n′(k). A bowl-shaped quadratic is smallest where its derivative is 0.</td>
+<td>Differentiable functions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recipe · write a proof in five moves.</strong></p>
+<ol>
+<li>Write your <strong>given facts</strong> and <strong>target</strong> in course symbols. Put each assumption with the given facts, such as a &lt; 0, G ≥ 0, i.i.d., n ≥ 2 or Var[H] &gt; 0.</li>
+<li>Start from the <strong>definition</strong> of the left side. Never start from the result you are asked to show.</li>
+<li>Write one step per line. After each =, ≤ or "same event", give the reason in a few words, such as "linearity", "independence" or "dividing by a &lt; 0 flips ≤".</li>
+<li>Mark the line where each assumption is used. If an assumption is never used, recheck your steps. Either one is wrong or the result holds more generally.</li>
+<li>End on the exact target expression. If time remains, test it on one small numerical example.</li>
+</ol>
+<h3 id="a-scaling-by-a-negative-number">A · Scaling by a negative number</h3>
+<p>Lecture 7 p. 3 leaves this as an Exercise. <strong>Given:</strong> G is continuous with PDF f<sub>G</sub>, a &lt; 0 and K = aG. <strong>Show:</strong> f<sub>K</sub>(k) = (1/&#124;a&#124;) f<sub>G</sub>(k/a).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>F<sub>K</sub>(k) = P[aG ≤ k]</td>
+<td>Definition of the CDF of K</td>
+</tr>
+<tr>
+<td>2</td>
+<td>= P[G ≥ k/a]</td>
+<td>Divide both sides by a. Because <strong>a &lt; 0</strong>, ≤ flips to ≥.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>= 1 − F<sub>G</sub>(k/a)</td>
+<td>Complement. P[G = k/a] = 0 because G is continuous.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>f<sub>K</sub>(k) = −f<sub>G</sub>(k/a) · (1/a)</td>
+<td>Differentiate. Chain rule, with d(k/a)/dk = 1/a.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>= (1/&#124;a&#124;) f<sub>G</sub>(k/a)</td>
+<td>−1/a = 1/&#124;a&#124; because a &lt; 0</td>
+</tr>
+</tbody>
+</table>
+<p>Number check: G is uniform on [0, 2] and a = −2. K lives on [−4, 0] with density (1/2) · (1/2) = 1/4, and the area is 4 · 1/4 = 1.</p>
+<h3 id="b-a-decreasing-change-of-variable">B · A decreasing change of variable</h3>
+<p>Lecture 7 p. 6 proves the increasing case and leaves this one as an exercise. Suppose G has a density and K = m(G) with m strictly decreasing. Let n be the inverse of m, so G = n(K). Show f<sub>K</sub>(k) = f<sub>G</sub>(n(k)) · &#124;n′(k)&#124; at interior k where n is differentiable and F<sub>G</sub> is differentiable at n(k).</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>F<sub>K</sub>(k) = P[m(G) ≤ k]</td>
+<td>Definition</td>
+</tr>
+<tr>
+<td>2</td>
+<td>= P[G ≥ n(k)]</td>
+<td>Apply n to both sides. The inverse of a <strong>decreasing</strong> function is decreasing, so ≤ flips.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>= 1 − F<sub>G</sub>(n(k))</td>
+<td>Complement, G continuous</td>
+</tr>
+<tr>
+<td>4</td>
+<td>f<sub>K</sub>(k) = −f<sub>G</sub>(n(k)) · n′(k)</td>
+<td>Chain rule</td>
+</tr>
+<tr>
+<td>5</td>
+<td>= f<sub>G</sub>(n(k)) · &#124;n′(k)&#124;</td>
+<td>n is decreasing, so n′(k) ≤ 0 and −n′(k) = &#124;n′(k)&#124;.</td>
+</tr>
+</tbody>
+</table>
+<p>The lecture's own route uses thin strips. A strip of k values and its matching strip of g values are the same event, so f<sub>K</sub>(k) · Δk ≈ f<sub>G</sub>(g) · &#124;Δg&#124;. Divide by Δk and let the strip shrink. Lecture 7 p. 7 applies the formula for either direction to K = aG with a ≠ 0. The inverse is n(k) = k/a, so &#124;n′(k)&#124; = 1/&#124;a&#124; and f<sub>K</sub>(k) = (1/&#124;a&#124;) f<sub>G</sub>(k/a).</p>
+<p><strong>Example.</strong> G is Exponential(1) and K = e<sup>−G</sup>, which decreases as G increases. Then n(k) = −ln k and n′(k) = −1/k. For 0 &lt; k &lt; 1, f<sub>K</sub>(k) = e<sup>ln k</sup> · (1/k) = <strong>1</strong>. The density is zero outside [0, 1], so K is Uniform(0, 1). The absolute value keeps the density positive.</p>
+<figure class="study-figure">
+<div class="plot-scroll">
+<svg viewBox="0 0 600 296" role="img" aria-label="The decreasing curve k equals e to the minus g. The blue strip of g values from 0.5 to 0.7 maps to the orange strip from e to the minus 0.7 to e to the minus 0.5, with the order reversed. Both events have probability about 0.110. The inverse has a negative derivative and the density uses its absolute value. The density of K is 1 between 0 and 1, so K is uniform.">
+<g font-family="Segoe UI, sans-serif" fill="#183653">
+<rect x="126.5" y="26" width="25" height="190" fill="#c5e4eb"/>
+<rect x="64" y="106.2" width="250" height="19.9" fill="#f3d9c9" fill-opacity="0.75"/>
+<line x1="64" y1="216" x2="314" y2="216" stroke="#183653" stroke-width="1.4"/>
+<line x1="64" y1="26" x2="64" y2="216" stroke="#183653" stroke-width="1.4"/>
+<line x1="64" y1="216" x2="64" y2="221" stroke="#183653"/><text x="64" y="236" text-anchor="middle" font-size="13">0</text>
+<line x1="126.5" y1="216" x2="126.5" y2="221" stroke="#183653"/><text x="126.5" y="236" text-anchor="middle" font-size="13">0.5</text>
+<line x1="189" y1="216" x2="189" y2="221" stroke="#183653"/><text x="189" y="236" text-anchor="middle" font-size="13">1</text>
+<line x1="251.5" y1="216" x2="251.5" y2="221" stroke="#183653"/><text x="251.5" y="236" text-anchor="middle" font-size="13">1.5</text>
+<line x1="314" y1="216" x2="314" y2="221" stroke="#183653"/><text x="314" y="236" text-anchor="middle" font-size="13">2</text>
+<line x1="59" y1="216" x2="64" y2="216" stroke="#183653"/><text x="56" y="220" text-anchor="end" font-size="13">0</text>
+<line x1="59" y1="125.5" x2="64" y2="125.5" stroke="#183653"/><text x="56" y="129.5" text-anchor="end" font-size="13">0.5</text>
+<line x1="59" y1="35" x2="64" y2="35" stroke="#183653"/><text x="56" y="39" text-anchor="end" font-size="13">1</text>
+<text x="314" y="252" text-anchor="end" font-size="14">g</text>
+<text x="70" y="20" font-size="14">k = m(g) = e<tspan baseline-shift="super" font-size="10">−g</tspan></text>
+<polyline points="64,35 66.1,38 68.2,41 70.2,43.9 72.3,46.7 74.4,49.5 76.5,52.3 78.6,55 80.7,57.6 82.8,60.3 84.8,62.8 86.9,65.4 89,67.8 91.1,70.3 93.2,72.7 95.2,75.1 97.3,77.4 99.4,79.7 101.5,81.9 103.6,84.2 105.7,86.3 107.8,88.5 109.8,90.6 111.9,92.7 114,94.7 116.1,96.7 118.2,98.7 120.2,100.6 122.3,102.5 124.4,104.4 126.5,106.2 128.6,108.1 130.7,109.8 132.8,111.6 134.8,113.3 136.9,115 139,116.7 141.1,118.3 143.2,119.9 145.2,121.5 147.3,123.1 149.4,124.6 151.5,126.1 153.6,127.6 155.7,129.1 157.8,130.5 159.8,131.9 161.9,133.3 164,134.7 166.1,136 168.2,137.4 170.2,138.7 172.3,139.9 174.4,141.2 176.5,142.4 178.6,143.6 180.7,144.8 182.8,146 184.8,147.2 186.9,148.3 189,149.4 191.1,150.5 193.2,151.6 195.2,152.7 197.3,153.7 199.4,154.8 201.5,155.8 203.6,156.8 205.7,157.7 207.8,158.7 209.8,159.7 211.9,160.6 214,161.5 216.1,162.4 218.2,163.3 220.2,164.2 222.3,165 224.4,165.9 226.5,166.7 228.6,167.5 230.7,168.3 232.8,169.1 234.8,169.9 236.9,170.6 239,171.4 241.1,172.1 243.2,172.8 245.2,173.6 247.3,174.3 249.4,174.9 251.5,175.6 253.6,176.3 255.7,176.9 257.8,177.6 259.8,178.2 261.9,178.9 264,179.5 266.1,180.1 268.2,180.7 270.2,181.2 272.3,181.8 274.4,182.4 276.5,182.9 278.6,183.5 280.7,184 282.8,184.6 284.8,185.1 286.9,185.6 289,186.1 291.1,186.6 293.2,187.1 295.2,187.5 297.3,188 299.4,188.5 301.5,188.9 303.6,189.4 305.7,189.8 307.8,190.3 309.8,190.7 311.9,191.1 314,191.5" fill="none" stroke="#183653" stroke-width="2.2"/>
+<line x1="126.5" y1="216" x2="126.5" y2="106.2" stroke="#5284a4" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="151.5" y1="216" x2="151.5" y2="126.1" stroke="#5284a4" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="64" y1="106.2" x2="126.5" y2="106.2" stroke="#b5543c" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="64" y1="126.1" x2="151.5" y2="126.1" stroke="#b5543c" stroke-width="1.3" stroke-dasharray="4 3"/>
+<text x="70" y="100.2" font-size="12.5" text-anchor="start" fill="#b5543c">0.607</text>
+<text x="70" y="141.1" font-size="12.5" text-anchor="start" fill="#b5543c">0.497</text>
+<text x="139" y="208" font-size="13" text-anchor="middle" fill="#5284a4" font-weight="700">Δg</text>
+<text x="360" y="44" font-size="13.5" text-anchor="start" fill="#183653">g = 0.5 → k ≈ 0.607 (top)</text>
+<text x="360" y="64" font-size="13.5" text-anchor="start" fill="#183653">g = 0.7 → k ≈ 0.497 (bottom)</text>
+<text x="360" y="92" font-size="13.5" text-anchor="start" fill="#183653" font-weight="700">Same event, same probability:</text>
+<text x="360" y="112" font-size="13.5" text-anchor="start" fill="#5284a4">P[0.5 ≤ G ≤ 0.7] ≈ 0.110</text>
+<text x="360" y="132" font-size="13.5" text-anchor="start" fill="#b5543c">P[e<tspan baseline-shift="super" font-size="10">−0.7</tspan> ≤ K ≤ e<tspan baseline-shift="super" font-size="10">−0.5</tspan>] ≈ 0.110</text>
+<text x="360" y="160" font-size="13.5" text-anchor="start" fill="#183653">The order flips, so n′(k) < 0.</text>
+<text x="360" y="180" font-size="13.5" text-anchor="start" fill="#183653">Widths are positive:</text>
+<text x="360" y="200" font-size="13.5" text-anchor="start" fill="#183653">f<tspan baseline-shift="sub" font-size="10">K</tspan> Δk ≈ f<tspan baseline-shift="sub" font-size="10">G</tspan> |Δg|.</text>
+<text x="22" y="280" font-size="14.5" text-anchor="start" fill="#183653" font-weight="700">f<tspan baseline-shift="sub" font-size="11">K</tspan>(k) = f<tspan baseline-shift="sub" font-size="11">G</tspan>(n(k)) · |n′(k)| = k · (1/k) = 1 for 0 &lt; k &lt; 1. K is Uniform(0, 1).</text>
+</g></svg>
+</div>
+<figcaption>The interval from 0.5 to 0.7 for G maps to the interval from e<sup>−0.7</sup> to e<sup>−0.5</sup> for K. The endpoints swap order. The two events have the same probability, about 0.110.</figcaption>
+</figure>
+
+<h3 id="c-markovs-inequality">C · Markov's inequality</h3>
+<p>Lecture 9 p. 4 starts this proof. <strong>Given:</strong> P[G &lt; 0] = 0, G is continuous with PDF f<sub>G</sub>, and c &gt; 0. <strong>Show:</strong> P[G ≥ c²] ≤ E[G]/c².</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>E[G] = ∫<sub>0</sub><sup>∞</sup> g f<sub>G</sub>(g) dg</td>
+<td>Definition. The density is 0 below 0 because <strong>G ≥ 0</strong>.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>≥ ∫<sub>c²</sub><sup>∞</sup> g f<sub>G</sub>(g) dg</td>
+<td>Drop the piece from 0 to c². Its integrand g f<sub>G</sub>(g) is ≥ 0 because <strong>G ≥ 0</strong>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>≥ ∫<sub>c²</sub><sup>∞</sup> c² f<sub>G</sub>(g) dg</td>
+<td>On this range, g ≥ c².</td>
+</tr>
+<tr>
+<td>4</td>
+<td>= c² P[G ≥ c²]</td>
+<td>Take out the constant. The integral of f<sub>G</sub> from c² up is the probability.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P[G ≥ c²] ≤ E[G]/c²</td>
+<td>Divide by c² &gt; 0.</td>
+</tr>
+</tbody>
+</table>
+<p>The same argument works for a PMF by replacing integrals with sums. One way to cover any distribution is to multiply c² by the indicator of G ≥ c². An indicator equals 1 if its event happens and 0 otherwise. In either case, G is at least that product. Taking the average gives E[G] ≥ c²P[G ≥ c²]. The c² threshold will make the substitution in D simpler.</p>
+<figure class="study-figure">
+<div class="plot-scroll">
+<svg viewBox="0 0 600 282" role="img" aria-label="Markov's proof drawn as areas for an Exponential 1 variable. The area under g times f of g is the mean, 1. The tail from c squared equals 2 has area about 0.406. Inside it, the area under 2 times f of g is 2 times P of G at least 2, or about 0.271. The tail areas extend beyond the plotted range. The bound is one half and the actual probability is about 0.135.">
+<g font-family="Segoe UI, sans-serif" fill="#183653">
+<polygon points="62,200 62,200 64.1,179.5 66.2,161.1 68.3,144.5 70.3,129.6 72.4,116.3 74.5,104.4 76.6,93.9 78.7,84.7 80.8,76.6 82.9,69.6 84.9,63.6 87,58.4 89.1,54.1 91.2,50.5 93.3,47.7 95.4,45.4 97.5,43.8 99.5,42.7 101.6,42 103.7,41.8 105.8,42 107.9,42.6 110,43.4 112.1,44.6 114.1,46 116.2,47.7 118.3,49.5 120.4,51.5 122.5,53.7 124.6,56.1 126.7,58.5 128.7,61.1 130.8,63.7 132.9,66.5 135,69.2 137.1,72.1 139.2,74.9 141.3,77.8 143.3,80.7 145.4,83.6 147.5,86.5 149.6,89.4 151.7,92.3 153.8,95.2 155.9,98 157.9,100.8 160,103.6 162.1,106.4 164.2,109.1 166.3,111.8 168.4,114.4 170.5,117 172.5,119.5 174.6,122 176.7,124.4 178.8,126.8 180.9,129.1 183,131.4 185.1,133.6 187.1,135.8 189.2,137.9 191.3,139.9 193.4,142 195.5,143.9 197.6,145.8 199.7,147.7 201.7,149.5 203.8,151.2 205.9,152.9 208,154.6 210.1,156.2 212.2,157.7 214.3,159.2 216.3,160.7 218.4,162.1 220.5,163.4 222.6,164.8 224.7,166.1 226.8,167.3 228.9,168.5 230.9,169.7 233,170.8 235.1,171.9 237.2,172.9 239.3,173.9 241.4,174.9 243.5,175.9 245.5,176.8 247.6,177.7 249.7,178.5 251.8,179.3 253.9,180.1 256,180.9 258.1,181.6 260.1,182.3 262.2,183 264.3,183.7 266.4,184.3 268.5,184.9 270.6,185.5 272.7,186.1 274.7,186.6 276.8,187.2 278.9,187.7 281,188.2 283.1,188.6 285.2,189.1 287.3,189.5 289.3,189.9 291.4,190.3 293.5,190.7 295.6,191.1 297.7,191.5 299.8,191.8 301.9,192.1 303.9,192.4 306,192.8 308.1,193.1 310.2,193.3 312.3,193.6 314.4,193.9 316.5,194.1 318.5,194.4 320.6,194.6 322.7,194.8 324.8,195 326.9,195.2 329,195.4 331.1,195.6 333.1,195.8 335.2,196 337.3,196.1 339.4,196.3 341.5,196.5 343.6,196.6 345.7,196.7 347.7,196.9 349.8,197 351.9,197.1 354,197.3 354,200" fill="#e3edf5" fill-opacity="1" stroke="none"/>
+<polygon points="145.4,200 145.4,83.6 147.5,86.5 149.6,89.4 151.7,92.3 153.8,95.2 155.9,98 157.9,100.8 160,103.6 162.1,106.4 164.2,109.1 166.3,111.8 168.4,114.4 170.5,117 172.5,119.5 174.6,122 176.7,124.4 178.8,126.8 180.9,129.1 183,131.4 185.1,133.6 187.1,135.8 189.2,137.9 191.3,139.9 193.4,142 195.5,143.9 197.6,145.8 199.7,147.7 201.7,149.5 203.8,151.2 205.9,152.9 208,154.6 210.1,156.2 212.2,157.7 214.3,159.2 216.3,160.7 218.4,162.1 220.5,163.4 222.6,164.8 224.7,166.1 226.8,167.3 228.9,168.5 230.9,169.7 233,170.8 235.1,171.9 237.2,172.9 239.3,173.9 241.4,174.9 243.5,175.9 245.5,176.8 247.6,177.7 249.7,178.5 251.8,179.3 253.9,180.1 256,180.9 258.1,181.6 260.1,182.3 262.2,183 264.3,183.7 266.4,184.3 268.5,184.9 270.6,185.5 272.7,186.1 274.7,186.6 276.8,187.2 278.9,187.7 281,188.2 283.1,188.6 285.2,189.1 287.3,189.5 289.3,189.9 291.4,190.3 293.5,190.7 295.6,191.1 297.7,191.5 299.8,191.8 301.9,192.1 303.9,192.4 306,192.8 308.1,193.1 310.2,193.3 312.3,193.6 314.4,193.9 316.5,194.1 318.5,194.4 320.6,194.6 322.7,194.8 324.8,195 326.9,195.2 329,195.4 331.1,195.6 333.1,195.8 335.2,196 337.3,196.1 339.4,196.3 341.5,196.5 343.6,196.6 345.7,196.7 347.7,196.9 349.8,197 351.9,197.1 354,197.3 354,200" fill="#c5e4eb" fill-opacity="1" stroke="none"/>
+<polygon points="145.4,200 145.4,83.6 147.5,89.3 149.6,94.7 151.7,99.8 153.8,104.7 155.9,109.4 157.9,113.8 160,118 162.1,122 164.2,125.8 166.3,129.4 168.4,132.8 170.5,136.1 172.5,139.2 174.6,142.2 176.7,145 178.8,147.7 180.9,150.3 183,152.7 185.1,155 187.1,157.2 189.2,159.3 191.3,161.3 193.4,163.1 195.5,164.9 197.6,166.7 199.7,168.3 201.7,169.8 203.8,171.3 205.9,172.7 208,174 210.1,175.3 212.2,176.5 214.3,177.6 216.3,178.7 218.4,179.8 220.5,180.8 222.6,181.7 224.7,182.6 226.8,183.4 228.9,184.2 230.9,185 233,185.7 235.1,186.4 237.2,187.1 239.3,187.7 241.4,188.3 243.5,188.9 245.5,189.4 247.6,190 249.7,190.4 251.8,190.9 253.9,191.4 256,191.8 258.1,192.2 260.1,192.6 262.2,192.9 264.3,193.3 266.4,193.6 268.5,193.9 270.6,194.2 272.7,194.5 274.7,194.8 276.8,195 278.9,195.3 281,195.5 283.1,195.7 285.2,195.9 287.3,196.1 289.3,196.3 291.4,196.5 293.5,196.7 295.6,196.8 297.7,197 299.8,197.1 301.9,197.3 303.9,197.4 306,197.5 308.1,197.6 310.2,197.8 312.3,197.9 314.4,198 316.5,198.1 318.5,198.2 320.6,198.3 322.7,198.3 324.8,198.4 326.9,198.5 329,198.6 331.1,198.6 333.1,198.7 335.2,198.8 337.3,198.8 339.4,198.9 341.5,198.9 343.6,199 345.7,199 347.7,199.1 349.8,199.1 351.9,199.2 354,199.2 354,200" fill="#f3d9c9" fill-opacity="1" stroke="none"/>
+<line x1="62" y1="200" x2="354" y2="200" stroke="#183653" stroke-width="1.4"/>
+<line x1="62" y1="28" x2="62" y2="200" stroke="#183653" stroke-width="1.4"/>
+<line x1="62" y1="200" x2="62" y2="205" stroke="#183653"/><text x="62" y="220" text-anchor="middle" font-size="13">0</text>
+<line x1="103.7" y1="200" x2="103.7" y2="205" stroke="#183653"/><text x="103.7" y="220" text-anchor="middle" font-size="13">1</text>
+<line x1="145.4" y1="200" x2="145.4" y2="205" stroke="#183653"/><text x="145.4" y="220" text-anchor="middle" font-size="13">2</text>
+<line x1="187.1" y1="200" x2="187.1" y2="205" stroke="#183653"/><text x="187.1" y="220" text-anchor="middle" font-size="13">3</text>
+<line x1="228.9" y1="200" x2="228.9" y2="205" stroke="#183653"/><text x="228.9" y="220" text-anchor="middle" font-size="13">4</text>
+<line x1="270.6" y1="200" x2="270.6" y2="205" stroke="#183653"/><text x="270.6" y="220" text-anchor="middle" font-size="13">5</text>
+<line x1="312.3" y1="200" x2="312.3" y2="205" stroke="#183653"/><text x="312.3" y="220" text-anchor="middle" font-size="13">6</text>
+<line x1="354" y1="200" x2="354" y2="205" stroke="#183653"/><text x="354" y="220" text-anchor="middle" font-size="13">7</text>
+<line x1="57" y1="200" x2="62" y2="200" stroke="#183653"/><text x="54" y="204" text-anchor="end" font-size="13">0</text>
+<line x1="57" y1="157" x2="62" y2="157" stroke="#183653"/><text x="54" y="161" text-anchor="end" font-size="13">0.1</text>
+<line x1="57" y1="114" x2="62" y2="114" stroke="#183653"/><text x="54" y="118" text-anchor="end" font-size="13">0.2</text>
+<line x1="57" y1="71" x2="62" y2="71" stroke="#183653"/><text x="54" y="75" text-anchor="end" font-size="13">0.3</text>
+<line x1="57" y1="28" x2="62" y2="28" stroke="#183653"/><text x="54" y="32" text-anchor="end" font-size="13">0.4</text>
+<text x="354" y="236" text-anchor="end" font-size="14">g</text>
+<polyline points="62,200 64.1,179.5 66.2,161.1 68.3,144.5 70.3,129.6 72.4,116.3 74.5,104.4 76.6,93.9 78.7,84.7 80.8,76.6 82.9,69.6 84.9,63.6 87,58.4 89.1,54.1 91.2,50.5 93.3,47.7 95.4,45.4 97.5,43.8 99.5,42.7 101.6,42 103.7,41.8 105.8,42 107.9,42.6 110,43.4 112.1,44.6 114.1,46 116.2,47.7 118.3,49.5 120.4,51.5 122.5,53.7 124.6,56.1 126.7,58.5 128.7,61.1 130.8,63.7 132.9,66.5 135,69.2 137.1,72.1 139.2,74.9 141.3,77.8 143.3,80.7 145.4,83.6 147.5,86.5 149.6,89.4 151.7,92.3 153.8,95.2 155.9,98 157.9,100.8 160,103.6 162.1,106.4 164.2,109.1 166.3,111.8 168.4,114.4 170.5,117 172.5,119.5 174.6,122 176.7,124.4 178.8,126.8 180.9,129.1 183,131.4 185.1,133.6 187.1,135.8 189.2,137.9 191.3,139.9 193.4,142 195.5,143.9 197.6,145.8 199.7,147.7 201.7,149.5 203.8,151.2 205.9,152.9 208,154.6 210.1,156.2 212.2,157.7 214.3,159.2 216.3,160.7 218.4,162.1 220.5,163.4 222.6,164.8 224.7,166.1 226.8,167.3 228.9,168.5 230.9,169.7 233,170.8 235.1,171.9 237.2,172.9 239.3,173.9 241.4,174.9 243.5,175.9 245.5,176.8 247.6,177.7 249.7,178.5 251.8,179.3 253.9,180.1 256,180.9 258.1,181.6 260.1,182.3 262.2,183 264.3,183.7 266.4,184.3 268.5,184.9 270.6,185.5 272.7,186.1 274.7,186.6 276.8,187.2 278.9,187.7 281,188.2 283.1,188.6 285.2,189.1 287.3,189.5 289.3,189.9 291.4,190.3 293.5,190.7 295.6,191.1 297.7,191.5 299.8,191.8 301.9,192.1 303.9,192.4 306,192.8 308.1,193.1 310.2,193.3 312.3,193.6 314.4,193.9 316.5,194.1 318.5,194.4 320.6,194.6 322.7,194.8 324.8,195 326.9,195.2 329,195.4 331.1,195.6 333.1,195.8 335.2,196 337.3,196.1 339.4,196.3 341.5,196.5 343.6,196.6 345.7,196.7 347.7,196.9 349.8,197 351.9,197.1 354,197.3" fill="none" stroke="#183653" stroke-width="2.2"/>
+<polyline points="145.4,83.6 147.5,89.3 149.6,94.7 151.7,99.8 153.8,104.7 155.9,109.4 157.9,113.8 160,118 162.1,122 164.2,125.8 166.3,129.4 168.4,132.8 170.5,136.1 172.5,139.2 174.6,142.2 176.7,145 178.8,147.7 180.9,150.3 183,152.7 185.1,155 187.1,157.2 189.2,159.3 191.3,161.3 193.4,163.1 195.5,164.9 197.6,166.7 199.7,168.3 201.7,169.8 203.8,171.3 205.9,172.7 208,174 210.1,175.3 212.2,176.5 214.3,177.6 216.3,178.7 218.4,179.8 220.5,180.8 222.6,181.7 224.7,182.6 226.8,183.4 228.9,184.2 230.9,185 233,185.7 235.1,186.4 237.2,187.1 239.3,187.7 241.4,188.3 243.5,188.9 245.5,189.4 247.6,190 249.7,190.4 251.8,190.9 253.9,191.4 256,191.8 258.1,192.2 260.1,192.6 262.2,192.9 264.3,193.3 266.4,193.6 268.5,193.9 270.6,194.2 272.7,194.5 274.7,194.8 276.8,195 278.9,195.3 281,195.5 283.1,195.7 285.2,195.9 287.3,196.1 289.3,196.3 291.4,196.5 293.5,196.7 295.6,196.8 297.7,197 299.8,197.1 301.9,197.3 303.9,197.4 306,197.5 308.1,197.6 310.2,197.8 312.3,197.9 314.4,198 316.5,198.1 318.5,198.2 320.6,198.3 322.7,198.3 324.8,198.4 326.9,198.5 329,198.6 331.1,198.6 333.1,198.7 335.2,198.8 337.3,198.8 339.4,198.9 341.5,198.9 343.6,199 345.7,199 347.7,199.1 349.8,199.1 351.9,199.2 354,199.2" fill="none" stroke="#b5543c" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="145.4" y1="200" x2="145.4" y2="45.2" stroke="#b5543c" stroke-width="1.6" stroke-dasharray="3 3"/>
+<text x="149.4" y="41.2" font-size="13" text-anchor="start" fill="#b5543c" font-weight="700">c² = 2</text>
+<text x="170.5" y="96.8" font-size="13" text-anchor="start" fill="#183653">g·f(g)</text>
+<text x="241.4" y="149" font-size="13" text-anchor="start" fill="#b5543c">2·f(g)</text>
+<text x="372" y="44" font-size="13.5" text-anchor="start" fill="#183653" font-weight="700">G is Exponential(1), so f(g) = e<tspan baseline-shift="super" font-size="10">−g</tspan></text>
+<text x="372" y="72" font-size="13.5" text-anchor="start" fill="#183653">Whole area under g·f(g) = E[G] = 1</text>
+<text x="372" y="100" font-size="13.5" text-anchor="start" fill="#183653">Tail beyond 2, blue + orange: ≈ 0.406</text>
+<text x="372" y="128" font-size="13.5" text-anchor="start" fill="#b5543c">Orange part under 2·f(g):</text>
+<text x="372" y="146" font-size="13.5" text-anchor="start" fill="#b5543c">2 · P[G ≥ 2] ≈ 0.271</text>
+<text x="372" y="174" font-size="13.5" text-anchor="start" fill="#183653">On the tail g ≥ 2, so the blue</text>
+<text x="372" y="192" font-size="13.5" text-anchor="start" fill="#183653">curve is never below the orange one.</text>
+<text x="22" y="266" font-size="14.5" text-anchor="start" fill="#183653" font-weight="700">The orange area is at most 1, so P[G ≥ 2] ≤ 1/2. The actual probability is about 0.135.</text>
+</g></svg>
+</div>
+<figcaption>In this Exponential(1) example, cut the area under g · f<sub>G</sub>(g) at 2. On the right, replacing g by 2 can only shrink the area. The areas include the tail beyond the right edge of the plot.</figcaption>
+</figure>
+
+<h3 id="d-chebyshev-from-markov">D · Chebyshev from Markov</h3>
+<p>Lecture 9 p. 5 says "In the Markov Inequality, let G = ___". <strong>Given:</strong> H has mean μ<sub>H</sub> and variance Var[H], and c &gt; 0. <strong>Show:</strong> P[&#124;H − μ<sub>H</sub>&#124; ≥ c] ≤ Var[H]/c².</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Let G = (H − μ<sub>H</sub>)². Then G ≥ 0.</td>
+<td>A square is never negative, so Markov applies.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P[(H − μ<sub>H</sub>)² ≥ c²] ≤ E[(H − μ<sub>H</sub>)²]/c²</td>
+<td>Markov with this G</td>
+</tr>
+<tr>
+<td>3</td>
+<td>= Var[H]/c²</td>
+<td>Definition of variance</td>
+</tr>
+<tr>
+<td>4</td>
+<td _="≥" _wzxhzdk:678_H="&#124;H" c="c" μ_wzxhzdk:676_H_wzxhzdk:677_wzxhzdk:679_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P[&#124;H − μ<sub>H</sub>&#124; ≥ c] ≤ Var[H]/c²</td>
+<td>Steps 2–4</td>
+</tr>
+</tbody>
+</table>
+<p>Number check: H takes −2, 0 and 2 with probabilities 1/8, 3/4 and 1/8, so μ<sub>H</sub> = 0 and Var[H] = 1. With c = 2 the bound is 1/4, and P[&#124;H&#124; ≥ 2] is exactly 1/4. No better bound can hold for every variable with this mean and variance.</p>
+<h3 id="e-mean-and-variance-of-the-sample-mean">E · Mean and variance of the sample mean</h3>
+<p>Lecture 9 p. 3 builds this from "sums of i.i.d. RVs". <strong>Given:</strong> G<sub>1</sub>, …, G<sub>n</sub> are i.i.d. copies of G with mean μ<sub>G</sub> and variance σ<sub>G</sub>². <strong>Show:</strong> E[M<sub>n</sub>(G)] = μ<sub>G</sub> and Var[M<sub>n</sub>(G)] = σ<sub>G</sub>²/n.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>E[M<sub>n</sub>(G)] = (1/n)(E[G<sub>1</sub>] + … + E[G<sub>n</sub>])</td>
+<td>Linearity</td>
+</tr>
+<tr>
+<td>2</td>
+<td>= (1/n)(nμ<sub>G</sub>) = μ<sub>G</sub></td>
+<td>Identically distributed</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Var[M<sub>n</sub>(G)] = (1/n²) Var[G<sub>1</sub> + … + G<sub>n</sub>]</td>
+<td>Var[aX] = a²Var[X] with a = 1/n</td>
+</tr>
+<tr>
+<td>4</td>
+<td>= (1/n²)(Var[G<sub>1</sub>] + … + Var[G<sub>n</sub>])</td>
+<td><strong>Independent</strong>, so every covariance term is 0.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>= (1/n²)(nσ<sub>G</sub>²) = σ<sub>G</sub>²/n</td>
+<td>Identically distributed</td>
+</tr>
+</tbody>
+</table>
+<p>Apply proof D to H = M<sub>n</sub>(G) and you get the law-of-large-numbers bound of block 7 (Check 2).</p>
+<h3 id="f-the-unbiased-sample-variance">F · The unbiased sample variance</h3>
+<p>Lecture 9 p. 12 leaves a blank "Proof:" under V′<sub>n</sub>(G). <strong>Given:</strong> n ≥ 2 and E[V<sub>n</sub>(G)] = ((n − 1)/n) Var[G], which the lecture states and the book derives. <strong>Show:</strong> E[V′<sub>n</sub>(G)] = Var[G].</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>V′<sub>n</sub>(G) = (n/(n − 1)) V<sub>n</sub>(G)</td>
+<td>Same sum of squares, divided by n − 1 instead of n</td>
+</tr>
+<tr>
+<td>2</td>
+<td>E[V′<sub>n</sub>(G)] = (n/(n − 1)) E[V<sub>n</sub>(G)]</td>
+<td>Linearity. n/(n − 1) is a constant, defined because <strong>n ≥ 2</strong>.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>= (n/(n − 1)) · ((n − 1)/n) Var[G] = Var[G]</td>
+<td>The given fact</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Stretch: where (n − 1)/n comes from.</strong> Write G<sub>i</sub> − μ<sub>G</sub> = (G<sub>i</sub> − M<sub>n</sub>) + (M<sub>n</sub> − μ<sub>G</sub>), square it and add over i. The cross term is 2(M<sub>n</sub> − μ<sub>G</sub>) Σ(G<sub>i</sub> − M<sub>n</sub>) = 0, because deviations from the sample mean add to 0. So Σ(G<sub>i</sub> − M<sub>n</sub>)² = Σ(G<sub>i</sub> − μ<sub>G</sub>)² − n(M<sub>n</sub> − μ<sub>G</sub>)². By proof E, its mean is nσ<sub>G</sub>² − n · σ<sub>G</sub>²/n = (n − 1)σ<sub>G</sub>². Divide by n. Number check with the lecture's Discrete Uniform(1, 4) model: Var = 5/4. Averaging V<sub>2</sub> over all 16 equally likely pairs gives 5/8, and averaging V′<sub>2</sub> gives 5/4.</p>
+<h3 id="g-the-best-blind-estimate-is-the-mean">G · The best blind estimate is the mean</h3>
+<p>Lecture 10 p. 2 (Theorem 3.13) gives a proof outline with blanks. <strong>Given:</strong> G has mean μ<sub>G</sub> and finite E[G²], and ĝ is any constant. <strong>Show:</strong> ĝ = μ<sub>G</sub> gives the smallest e(ĝ) = E[(G − ĝ)²], and that smallest value is Var[G].</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>e(ĝ) = E[G²] − 2ĝμ<sub>G</sub> + ĝ²</td>
+<td>Expand the square. Linearity, with ĝ a constant.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>de/dĝ = −2μ<sub>G</sub> + 2ĝ = 0, so ĝ = μ<sub>G</sub></td>
+<td>Set the derivative to 0 and solve.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>d²e/dĝ² = 2 &gt; 0</td>
+<td>So this point is a minimum.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>e(μ<sub>G</sub>) = E[G²] − μ<sub>G</sub>² = Var[G]</td>
+<td>Substitute. Shortcut form of the variance.</td>
+</tr>
+</tbody>
+</table>
+<p>Check 3 gives a version without calculus.</p>
+<h3 id="h-the-best-line-then-parts-i-and-ii">H · The best line, then parts (i) and (ii)</h3>
+<p>Lecture 10 p. 6 asks you to solve for a∗ and b∗, then prove two properties of the best line. Suppose G and H have finite second moments and Var[H] &gt; 0. Minimize e(a, b) = E[(G − aH − b)²]. The targets are a∗ = Cov[G,H]/Var[H], b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>, (i) the minimum error and (ii) E[H(G − Ĝ<sup>∗</sup><sub>Lin</sub>(H))] = 0. Here Ĝ<sup>∗</sup><sub>Lin</sub>(H) = a∗H + b∗. A partial derivative varies one input while holding the other fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>∂e/∂b = −2E[G − aH − b] = 0, so b = μ<sub>G</sub> − aμ<sub>H</sub></td>
+<td>Differentiate inside E, then linearity.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>∂e/∂a = −2E[H(G − aH − b)] = 0, so E[GH] − aE[H²] − bμ<sub>H</sub> = 0</td>
+<td>Same, with the factor H from the chain rule</td>
+</tr>
+<tr>
+<td>3</td>
+<td>(E[GH] − μ<sub>G</sub>μ<sub>H</sub>) − a(E[H²] − μ<sub>H</sub>²) = 0</td>
+<td>Put step 1 into step 2: −bμ<sub>H</sub> = −μ<sub>G</sub>μ<sub>H</sub> + aμ<sub>H</sub>².</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cov[G,H] − a Var[H] = 0, so a∗ = Cov[G,H]/Var[H]</td>
+<td>Shortcut forms. Divide by <strong>Var[H] &gt; 0</strong>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub></td>
+<td>Step 1 at a = a∗</td>
+</tr>
+</tbody>
+</table>
+<p>For fixed a, the b² coefficient is 1, so step 1 gives the minimizing b. After plugging in this b, the a² coefficient is Var[H] &gt; 0 (see the expansion in part (i) below). The remaining quadratic has a unique minimum at the slope in step 4.</p>
+<p><strong>(ii) The error is orthogonal to H.</strong> Let W = G − a∗H − b∗. Then E[HW] = E[GH] − a∗E[H²] − b∗μ<sub>H</sub>. This is step 2's left side at (a∗, b∗), so it equals <strong>0</strong>. Step 1 also gives E[W] = 0, so Cov[H, W] = E[HW] − μ<sub>H</sub> · 0 = 0. The error is both orthogonal to H and uncorrelated with it.</p>
+<p><strong>(i) The minimum error.</strong> At b = μ<sub>G</sub> − aμ<sub>H</sub>, the error is (G − μ<sub>G</sub>) − a(H − μ<sub>H</sub>). Square it and take E to get Var[G] − 2aCov[G,H] + a²Var[H]. Substitute a∗ to get Var[G] − Cov[G,H]²/Var[H]. When Var[G] &gt; 0, replace Cov[G,H] by ρ<sub>G,H</sub>σ<sub>G</sub>σ<sub>H</sub> to get σ<sub>G</sub>²(1 − ρ<sub>G,H</sub>²). When Var[G] = 0, G is constant and the minimum error is zero. In that case ρ is undefined.</p>
+<h3 id="i-the-regression-shortcut">I · The regression shortcut</h3>
+<p>Lecture 10 p. 10 works the numerator and leaves the denominator as an Exercise. <strong>Show:</strong> Σ(h<sub>i</sub> − h̄)² = Σh<sub>i</sub>² − (Σh<sub>i</sub>)²/n, where h̄ = (Σh<sub>i</sub>)/n.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Line</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Σ(h<sub>i</sub> − h̄)² = Σh<sub>i</sub>² − 2h̄Σh<sub>i</sub> + nh̄²</td>
+<td>Expand each square. h̄ is the same constant in all n terms.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>= Σh<sub>i</sub>² − 2nh̄² + nh̄²</td>
+<td>Σh<sub>i</sub> = nh̄</td>
+</tr>
+<tr>
+<td>3</td>
+<td>= Σh<sub>i</sub>² − nh̄² = Σh<sub>i</sub>² − (Σh<sub>i</sub>)²/n</td>
+<td>nh̄² = (Σh<sub>i</sub>)²/n</td>
+</tr>
+</tbody>
+</table>
+<p>The same steps give Σ(h<sub>i</sub> − h̄)(g<sub>i</sub> − ḡ) = Σh<sub>i</sub>g<sub>i</sub> − (Σh<sub>i</sub>)(Σg<sub>i</sub>)/n. Multiply the top and bottom of â by n to get block 11's formula. Number check with block 11's table: 55 − 15²/5 = <strong>10</strong> and 941 − 15 · 300/5 = <strong>41</strong>, as in its Check 2.</p>
+<h3 id="earlier-lectures-one-line-proofs">Earlier lectures · one-line proofs</h3>
+<p>Use these earlier lecture exercises to review the algebra behind the proofs.</p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Where</th>
+<th>One-line proof</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E[aY + b] = aE[Y] + b</td>
+<td>L3 p. 20, Theorem 3.12</td>
+<td>Σ(ay + b)P<sub>Y</sub>(y) = aΣyP<sub>Y</sub>(y) + bΣP<sub>Y</sub>(y) = aμ<sub>Y</sub> + b, because a PMF sums to 1.</td>
+</tr>
+<tr>
+<td>Var[aY + b] = a²Var[Y]</td>
+<td>L3 p. 23, Theorem 3.15</td>
+<td>Use the lecture's hint. Let D = aY + b, so μ<sub>D</sub> = aμ<sub>Y</sub> + b and E[D²] = a²E[Y²] + 2abμ<sub>Y</sub> + b². Subtract μ<sub>D</sub>² = a²μ<sub>Y</sub>² + 2abμ<sub>Y</sub> + b² to get a²(E[Y²] − μ<sub>Y</sub>²).</td>
+</tr>
+<tr>
+<td>Bernoulli(p) has mean p and variance p(1 − p)</td>
+<td>L3 p. 23</td>
+<td>E[Y] = 0 · (1 − p) + 1 · p = p. Y² = Y, so E[Y²] = p and Var[Y] = p − p².</td>
+</tr>
+<tr>
+<td>E[a<sub>1</sub>G + a<sub>2</sub>H] = a<sub>1</sub>E[G] + a<sub>2</sub>E[H]</td>
+<td>L5 p. 18</td>
+<td>ΣΣ(a<sub>1</sub>g + a<sub>2</sub>h)P<sub>G,H</sub>(g,h) splits into two double sums. Summing out the other variable leaves each marginal.</td>
+</tr>
+<tr>
+<td>Cov[G,H] = E[GH] − μ<sub>G</sub>μ<sub>H</sub>, and Var[G + H] = Var[G] + Var[H] + 2Cov[G,H]</td>
+<td>L5 pp. 19–20, Theorem 5.12</td>
+<td>Expand (G − μ<sub>G</sub>)(H − μ<sub>H</sub>) and use linearity. For the sum, expand ((G − μ<sub>G</sub>) + (H − μ<sub>H</sub>))².</td>
+</tr>
+<tr>
+<td>Orthogonal, E[GH] = 0, gives E[(G + H)²] = E[G²] + E[H²]</td>
+<td>L5 p. 25</td>
+<td>Expand to E[G²] + 2E[GH] + E[H²]. The middle term is 0.</td>
+</tr>
+<tr>
+<td>Uncorrelated gives Var[G + H] = Var[G] + Var[H] and E[GH] = E[G]E[H]</td>
+<td>L5 p. 26</td>
+<td>Put Cov = 0 into the two formulas two rows up.</td>
+</tr>
+<tr>
+<td>Independent gives uncorrelated</td>
+<td>L5 p. 26</td>
+<td>E[GH] = ΣΣ gh P<sub>G</sub>(g)P<sub>H</sub>(h) = (Σ gP<sub>G</sub>(g))(Σ hP<sub>H</sub>(h)) = μ<sub>G</sub>μ<sub>H</sub>, so Cov = 0.</td>
+</tr>
+<tr>
+<td>Uncorrelated does not give independent</td>
+<td>L5 p. 27</td>
+<td>G is Uniform(−1, 1) and H = G². E[GH] = E[G³] = 0 = μ<sub>G</sub>μ<sub>H</sub>. Yet P[G &gt; 1/2, H &lt; 1/4] = 0, while P[G &gt; 1/2] · P[H &lt; 1/4] = (1/4)(1/2) = 1/8.</td>
+</tr>
+</tbody>
+</table>
+<p class="blurt">Close the page. Write proofs D and G with a reason on every line, then the toolkit rows they used. Then write proof A and circle the step that uses a &lt; 0.</p>
+<details>
+<summary>Check 1 · Which lines of proof C use G ≥ 0? Give a G for which Markov's conclusion fails without that assumption.</summary>
+<p>Steps 1 and 2. Dropping the piece below c² is safe only when its integrand g f<sub>G</sub>(g) cannot be negative. Take G = −10 or 10, each with probability 1/2. Then E[G] = 0, so Markov would claim P[G ≥ 1] ≤ 0/1 = 0. In fact P[G ≥ 1] = 1/2.</p>
+</details>
+<details>
+<summary>Check 2 · Prove the finite-n law of large numbers bound P[&#124;M<sub>n</sub>(G) − μ<sub>G</sub>&#124; ≥ c] ≤ σ<sub>G</sub>²/(nc²).</summary>
+<p>Apply proof D to H = M<sub>n</sub>(G). By proof E, μ<sub>H</sub> = μ<sub>G</sub> and Var[H] = σ<sub>G</sub>²/n. Substitute: the bound is (σ<sub>G</sub>²/n)/c² = σ<sub>G</sub>²/(nc²). Number check: σ<sub>G</sub>² = 9, n = 4 and c = 3 give 1/4.</p>
+</details>
+<details>
+<summary>Check 3 · Without calculus, show e(ĝ) = Var[G] + (μ<sub>G</sub> − ĝ)². Why does that prove that the best blind estimate is μ<sub>G</sub>?</summary>
+<p>Write G − ĝ = (G − μ<sub>G</sub>) + (μ<sub>G</sub> − ĝ). Square and take E: E[(G − μ<sub>G</sub>)²] + 2(μ<sub>G</sub> − ĝ)E[G − μ<sub>G</sub>] + (μ<sub>G</sub> − ĝ)². The middle term is 0 because E[G − μ<sub>G</sub>] = 0. So e(ĝ) = Var[G] + (μ<sub>G</sub> − ĝ)². The second term is never negative and is 0 only at ĝ = μ<sub>G</sub>. So the mean is the only best constant, and its error is Var[G].</p>
+</details>
+<details>
+<summary>Check 4 · Exam-style written part (6 practice points). G and H are uncorrelated. Prove Var[G + H] = Var[G] + Var[H]. Then use the pair with probability 1/2 at (g, h) = (0, 1) and 1/2 at (1, 0) to show that orthogonal alone is not enough.</summary>
+<p><strong>Given:</strong> Cov[G,H] = 0. <strong>Show:</strong> Var[G + H] = Var[G] + Var[H].</p>
+<ol>
+<li>Var[G + H] = E[((G + H) − (μ<sub>G</sub> + μ<sub>H</sub>))²], by the definition and linearity for the mean of G + H.</li>
+<li>= E[((G − μ<sub>G</sub>) + (H − μ<sub>H</sub>))²], by regrouping.</li>
+<li>= E[(G − μ<sub>G</sub>)²] + 2E[(G − μ<sub>G</sub>)(H − μ<sub>H</sub>)] + E[(H − μ<sub>H</sub>)²], by expanding and then linearity.</li>
+<li>= Var[G] + 2Cov[G,H] + Var[H], by the definitions.</li>
+<li>= Var[G] + Var[H], because Cov[G,H] = 0 is given.</li>
+</ol>
+<p>For the pair, every outcome has g · h = 0, so E[GH] = 0 and G and H are orthogonal. Also G + H = 1 on both outcomes, so Var[G + H] = 0. The individual variances sum to 1/4 + 1/4 = 1/2, and the covariance is 0 − (1/2)(1/2) = −1/4. The orthogonality test sets E[GH] to 0. The zero-covariance test sets E[GH] to μ<sub>G</sub>μ<sub>H</sub>. The tests coincide when that product is zero.</p>
+<p>Score your work out of 6. Give yourself 1 point for the assumptions and target, 3 for steps 1–4 with reasons, 1 for using Cov = 0 and 1 for the counterexample.</p>
+</details>
+<blockquote class="trapbox">
+<p class="trapbox"><strong>Exam trap.</strong> Start from the definition and work toward the target. For a sum of two variables, the means add by linearity and the variances add when Cov = 0. Dividing by a negative value or applying a decreasing function flips an inequality. Before you use Markov, check that the variable you put into it is nonnegative.</p>
+</blockquote>
+<p><em>Midterm notices of Sep 30 and Nov 3. Lecture 3 pp. 20–23, Lecture 5 pp. 18–27, Lecture 7 pp. 3–7, Lecture 9 pp. 3–5 and 12, and Lecture 10 pp. 2, 5–6 and 10.</em></p>
 <h2 id="rehearse">Rehearse on paper</h2>
 <p>Set a 50-minute timer. Write each answer fully, then open its check. These are original, exam-shaped items: most have one number as the answer, like the midterms' multiple choice, and four need a short written setup.</p>
 <ol>
@@ -2337,6 +2910,9 @@ const quiz = [
     ["0.28", "0.11", "0.17"], 1, "Weight each error by the chance its hypothesis is true. The result is 0.75 × 0.08 + 0.25 × 0.20.", "b12"],
   ["Each of three independent trials succeeds with probability 0.20. What is P[at least one success]?",
     ["0.488", "0.600", "0.512"], 0, "Use one minus the probability that all three fail: 1 − 0.8³ = 0.488.", "b13"],
+  ["Write a short proof of P[|H − μ_H| ≥ c] ≤ Var[H]/c² for c > 0 and H with finite variance. Start from Markov. Which choice gives the requested bound?",
+    ["Use |H − μ_H| and cutoff c.", "Use (H − μ_H)² and cutoff c².", "Use (H − μ_H)² and cutoff c."], 1,
+    "Set W = (H − μ_H)². This square is nonnegative. Since c > 0, |H − μ_H| ≥ c describes exactly the event W ≥ c². Markov gives P[W ≥ c²] ≤ E[W]/c². The definition of variance gives E[W] = Var[H]. Using the absolute deviation with cutoff c gives a bound based on E[|H − μ_H|] instead.", "b14"],
 ];
 
 const trialProbability = 1 / 3;
