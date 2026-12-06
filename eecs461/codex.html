@@ -260,6 +260,8 @@ figure.clt-figure svg { min-width: 0 }
   .bar nav { gap: .1rem }
   .bar nav a { padding-inline: .4rem }
   .sched li { grid-template-columns: 24px 5.6rem 1fr; gap: .4rem; padding-inline: .55rem }
+  .sched.sittings.stacked li { grid-template-columns: 24px minmax(0, 1fr) }
+  .sched.sittings.stacked .w { grid-column: 2 }
   .sched .t { font-size: .78rem }
   .paths { grid-template-columns: 1fr }
   .wrap { padding-inline: 12px }
@@ -771,9 +773,9 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Facts.</strong></p>
 <ul>
 <li><strong>Discrete:</strong> P<sub>K</sub>(k) = Σ P<sub>G</sub>(g) over every g with m(g) = k. Several g can map to the same k; add them. With two inputs, P<sub>K</sub>(k) = Σ P<sub>G,H</sub>(g,h) over every pair with m(g,h) = k.</li>
-<li><strong>Continuous, general (CDF method):</strong> F<sub>K</sub>(k) = P[m(G) ≤ k]. Rewrite the event in terms of G, compute it, then f<sub>K</sub>(k) = dF<sub>K</sub>/dk.</li>
-<li><strong>Linear:</strong> K = aG + b with a ≠ 0 gives f<sub>K</sub>(k) = (1/|a|) f<sub>G</sub>((k − b)/a). A uniform stays uniform, and a Gaussian stays Gaussian with mean aμ + b and standard deviation |a|σ.</li>
-<li><strong>Strictly monotonic m (one-to-one):</strong> with inverse g = n(k), f<sub>K</sub>(k) = f<sub>G</sub>(n(k)) · |n′(k)|. This shortcut skips the CDF (Lecture 7 §III.B.2).</li>
+<li><strong>Continuous, general (CDF method):</strong> F<sub>K</sub>(k) = P[m(G) ≤ k]. Rewrite the event in terms of G, compute it, then <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">d</mi><msub><mi>F</mi><mi>K</mi></msub></mrow><mrow><mi mathvariant="normal">d</mi><mi>k</mi></mrow></mfrac></mrow></math>.</li>
+<li><strong>Linear:</strong> K = aG + b with a ≠ 0 gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mo>&#124;</mo><mi>a</mi><mo>&#124;</mo></mrow></mfrac><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mi>b</mi></mrow><mrow><mi>a</mi></mrow></mfrac><mo>)</mo></mrow></math>. A uniform stays uniform, and a Gaussian stays Gaussian with mean aμ + b and standard deviation |a|σ.</li>
+<li><strong>Strictly monotonic m (one-to-one):</strong> with inverse g = n(k), <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mi>n</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>)</mo><mo>·</mo><mo>&#124;</mo><mi>n′</mi><mo>(</mo><mi>k</mi><mo>)</mo><mo>&#124;</mo></mrow></math>. This shortcut skips the CDF (Lecture 7 §III.B.2).</li>
 <li><strong>Not monotonic:</strong> split G's range into pieces where m is increasing, decreasing or flat. Add the shortcut's contribution from every piece that reaches k. A flat piece puts a <strong>point mass</strong> on one value of K, so K becomes <strong>mixed</strong> (part PMF, part PDF).</li>
 <li><strong>Inverse-CDF sampling:</strong> if U is Uniform(0,1) and F<sub>G</sub> is strictly increasing, G = F<sub>G</sub><sup>−1</sup>(U) has CDF F<sub>G</sub>. For Exponential(λ), g = −(1/λ) ln(1 − u).</li>
 </ul>
@@ -823,8 +825,8 @@ figure.clt-figure svg { min-width: 0 }
 
 <p><strong>Worked example.</strong> G is Uniform(−1, 2), so f<sub>G</sub> = 1/3 there. Find the PDF of K = G². The range of K is [0, 4].</p>
 <ul>
-<li>Case 0 ≤ k ≤ 1: {G² ≤ k} = {−√k ≤ G ≤ √k}, and both ends are inside [−1, 2]. F<sub>K</sub>(k) = 2√k/3, so f<sub>K</sub>(k) = 1/(3√k).</li>
-<li>Case 1 ≤ k ≤ 4: the left end −√k is below −1, so the event is {−1 ≤ G ≤ √k}. F<sub>K</sub>(k) = (√k + 1)/3, so f<sub>K</sub>(k) = 1/(6√k).</li>
+<li>Case 0 ≤ k ≤ 1: {G² ≤ k} = {−√k ≤ G ≤ √k}, and both ends are inside [−1, 2]. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mrow><mn>2</mn><msqrt><mrow><mi>k</mi></mrow></msqrt></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>, so <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mn>3</mn><msqrt><mrow><mi>k</mi></mrow></msqrt></mrow></mrow></mfrac></mrow></math>.</li>
+<li>Case 1 ≤ k ≤ 4: the left end −√k is below −1, so the event is {−1 ≤ G ≤ √k}. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>F</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mrow><msqrt><mrow><mi>k</mi></mrow></msqrt><mo>+</mo><mn>1</mn></mrow></mrow><mrow><mn>3</mn></mrow></mfrac></mrow></math>, so <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mrow><mn>6</mn><msqrt><mrow><mi>k</mi></mrow></msqrt></mrow></mrow></mfrac></mrow></math>.</li>
 <li>Checks: both cases give F<sub>K</sub>(1) = 2/3, and F<sub>K</sub>(4) = 1. The shortcut agrees: for k &lt; 1 two roots ±√k each contribute (1/3)·1/(2√k).</li>
 </ul>
 <p>Two more quick ones. Monotonic: G is Exponential(1) and K = 3G + 1, so n(k) = (k − 1)/3, |n′(k)| = 1/3 and f<sub>K</sub>(k) = (1/3)e<sup>−(k−1)/3</sup> for k ≥ 1. Sampling: to turn u = 0.75 into an Exponential(λ = 2) sample, g = −(1/2) ln(0.25) = 0.693.</p>
@@ -852,8 +854,17 @@ figure.clt-figure svg { min-width: 0 }
 <li><strong>General:</strong> F<sub>K</sub>(k) = ∬<sub>m(g,h) ≤ k</sub> f<sub>G,H</sub>(g,h) dg dh, then differentiate.</li>
 <li><strong>Max:</strong> {max(G,H) ≤ k} = {G ≤ k and H ≤ k}, so F<sub>K</sub>(k) = F<sub>G,H</sub>(k,k). Independent: F<sub>G</sub>(k)F<sub>H</sub>(k).</li>
 <li><strong>Min (not the same!):</strong> {min(G,H) &gt; w} = {G &gt; w and H &gt; w}, so F<sub>W</sub>(w) = 1 − P[G &gt; w, H &gt; w]. Independent: 1 − (1 − F<sub>G</sub>(w))(1 − F<sub>H</sub>(w)). The minimum of independent Exponential(λ<sub>1</sub>) and Exponential(λ<sub>2</sub>) is Exponential(λ<sub>1</sub> + λ<sub>2</sub>).</li>
-<li><strong>Sum K = G + H:</strong> f<sub>K</sub>(k) = ∫ f<sub>G,H</sub>(g, k − g) dg = ∫ f<sub>G,H</sub>(k − h, h) dh.</li>
-<li><strong>Independent sum = convolution:</strong> f<sub>K</sub>(k) = ∫ f<sub>G</sub>(k − h) f<sub>H</sub>(h) dh = ∫ f<sub>G</sub>(g) f<sub>H</sub>(k − g) dg. If both densities are bounded (no point masses), f<sub>K</sub> is continuous: the pieces must join.</li>
+<li>
+<p><strong>Sum K = G + H.</strong> Take either variable as the integration variable.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mrow><mi>G</mi><mo>,</mo><mi>H</mi></mrow></msub><mo>(</mo><mi>g</mi><mo>,</mo><mi>k</mi><mo>−</mo><mi>g</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>g</mi></mrow></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mrow><mi>G</mi><mo>,</mo><mi>H</mi></mrow></msub><mo>(</mo><mi>k</mi><mo>−</mo><mi>h</mi><mo>,</mo><mi>h</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>h</mi></mrow></math></p>
+</li>
+<li>
+<p><strong>Independent sum = convolution.</strong> Replace the joint density with the product of its marginals.</p>
+<p><math display="block" style="font-size: 0.88em" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mi>g</mi><mo>)</mo><msub><mi>f</mi><mi>H</mi></msub><mo>(</mo><mi>k</mi><mo>−</mo><mi>g</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>g</mi></mrow></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mi>k</mi><mo>−</mo><mi>h</mi><mo>)</mo><msub><mi>f</mi><mi>H</mi></msub><mo>(</mo><mi>h</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>h</mi></mrow></math></p>
+<p>If both densities are bounded, the resulting density is continuous, so the pieces must join.</p>
+</li>
 </ul>
 <p><strong>Flip-and-slide recipe</strong> (Lecture 7 §III.C.3).</p>
 <ol>
@@ -993,7 +1004,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Facts.</strong> For T<sub>n</sub> = G<sub>1</sub> + … + G<sub>n</sub>:</p>
 <ul>
 <li>E[T<sub>n</sub>] = E[G<sub>1</sub>] + … + E[G<sub>n</sub>], with or without independence.</li>
-<li>Var[T<sub>n</sub>] = Σ<sub>i</sub> Var[G<sub>i</sub>] + 2 Σ<sub>i&lt;j</sub> Cov[G<sub>i</sub>, G<sub>j</sub>].</li>
+<li><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable columnalign="left" rowspacing="0.25em"><mtr><mtd><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><msub><mi>T</mi><mi>n</mi></msub><mo>]</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi></mrow></munder><mi mathvariant="normal">Var</mi><mo>[</mo><msub><mi>G</mi><mi>i</mi></msub><mo>]</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>+</mo><mn>2</mn><munder><mo>∑</mo><mrow><mi>i</mi><mo>&lt;</mo><mi>j</mi></mrow></munder><mi mathvariant="normal">Cov</mi><mo>[</mo><msub><mi>G</mi><mi>i</mi></msub><mo>,</mo><msub><mi>G</mi><mi>j</mi></msub><mo>]</mo></mrow></mtd></mtr></mtable></mrow></math></li>
 <li>Uncorrelated (in particular independent) terms: Var[T<sub>n</sub>] = Σ Var[G<sub>i</sub>].</li>
 <li>i.i.d. (independent, identically distributed) with mean μ and variance σ²: E[T<sub>n</sub>] = nμ, Var[T<sub>n</sub>] = nσ², standard deviation σ√n.</li>
 <li>Two terms with weights: Var[aG + bH] = a²Var[G] + b²Var[H] + 2ab Cov[G,H].</li>
@@ -1043,10 +1054,14 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>In one sentence:</strong> add up many independent copies of almost any random variable and the total is close to Gaussian, so one normal-table lookup answers questions about sums, averages and binomial counts.</p>
 <p><strong>Facts.</strong></p>
 <ul>
-<li><strong>CLT:</strong> for i.i.d. G<sub>i</sub> with mean μ and variance σ², the standardized sum (T<sub>n</sub> − nμ)/(σ√n) has a CDF that approaches Φ as n → ∞.</li>
-<li><strong>Use:</strong> P[T<sub>n</sub> ≤ t] ≈ Φ((t − nμ)/(σ√n)). For the average, M<sub>n</sub> is approximately Gaussian with mean μ and standard deviation σ/√n.</li>
+<li><strong>CLT:</strong> for i.i.d. G<sub>i</sub> with mean μ and finite positive variance σ², the standardized sum <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msub><mi>T</mi><mi>n</mi></msub><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mrow><mi>σ</mi><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mrow></mfrac></mrow></math> has a CDF that approaches Φ as n → ∞.</li>
+<li><strong>Use:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><msub><mi>T</mi><mi>n</mi></msub><mo>≤</mo><mi>t</mi><mo>]</mo><mo>≈</mo><mi>Φ</mi><mo>(</mo><mfrac><mrow><mi>t</mi><mo>−</mo><mi>n</mi><mi>μ</mi></mrow><mrow><mrow><mi>σ</mi><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mrow></mfrac><mo>)</mo></mrow></math>. For the average, M<sub>n</sub> is approximately Gaussian with mean μ and standard deviation σ/√n.</li>
 <li>A <strong>Binomial(n, p)</strong> count is a sum of n Bernoulli(p) trials: mean np, variance np(1 − p).</li>
-<li><strong>De Moivre–Laplace (DM-L) correction</strong> for an integer-valued T: P[t<sub>1</sub> ≤ T ≤ t<sub>2</sub>] ≈ Φ((t<sub>2</sub> + 0.5 − np)/√(np(1−p))) − Φ((t<sub>1</sub> − 0.5 − np)/√(np(1−p))). Each integer owns the strip from −0.5 to +0.5 around it. The same idea works for Poisson or Pascal counts with their own mean and variance (Lecture 8 p. 8).</li>
+<li>
+<p><strong>De Moivre–Laplace (DM-L) correction</strong> for an integer-valued T: each integer owns the strip from −0.5 to +0.5 around it. For a binomial count, first compute its standard deviation <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>σ</mi><mi>T</mi></msub><mo>=</mo><msqrt><mrow><mi>n</mi><mi>p</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo>)</mo></mrow></msqrt></mrow></math>. Apply the correction to both ends before standardizing.</p>
+<p><math display="block" style="font-size: 0.88em" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable columnalign="left" rowspacing="0.25em"><mtr><mtd><mrow><msub><mi>z</mi><mi>lo</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>−</mo><mn>0.5</mn><mo>−</mo><mi>n</mi><mi>p</mi></mrow><mrow><msub><mi>σ</mi><mi>T</mi></msub></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><msub><mi>z</mi><mi>hi</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>+</mo><mn>0.5</mn><mo>−</mo><mi>n</mi><mi>p</mi></mrow><mrow><msub><mi>σ</mi><mi>T</mi></msub></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mi>P</mi><mo>[</mo><msub><mi>t</mi><mn>1</mn></msub><mo>≤</mo><mi>T</mi><mo>≤</mo><msub><mi>t</mi><mn>2</mn></msub><mo>]</mo><mo>≈</mo><mi>Φ</mi><mo>(</mo><msub><mi>z</mi><mi>hi</mi></msub><mo>)</mo><mo>−</mo><mi>Φ</mi><mo>(</mo><msub><mi>z</mi><mi>lo</mi></msub><mo>)</mo></mrow></mtd></mtr></mtable></mrow></math></p>
+<p>The same idea works for Poisson or Pascal counts with their own mean and variance (Lecture 8 p. 8).</p>
+</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
@@ -1156,11 +1171,11 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>In one sentence:</strong> averaging n independent measurements keeps the right center but shrinks the spread by √n, and Chebyshev's inequality turns that into a guarantee that the average is close to the truth.</p>
 <p><strong>Facts.</strong></p>
 <ul>
-<li><strong>Sample mean</strong> M<sub>n</sub>(G) = (G<sub>1</sub> + … + G<sub>n</sub>)/n from n i.i.d. copies of G. It is itself a random variable.</li>
-<li>E[M<sub>n</sub>(G)] = μ<sub>G</sub> and Var[M<sub>n</sub>(G)] = σ<sub>G</sub>²/n. Its standard deviation σ<sub>G</sub>/√n is the <strong>standard error</strong>.</li>
-<li><strong>Markov</strong> (only for G ≥ 0): P[G ≥ c²] ≤ E[G]/c². The lecture writes the threshold as c²; any positive threshold works. Uses only the mean.</li>
-<li><strong>Chebyshev</strong> (any G with a variance): P[|H − μ<sub>H</sub>| ≥ c] ≤ Var[H]/c². With c = kσ<sub>H</sub>: ≤ 1/k². Uses mean and variance, so it is usually tighter than Markov.</li>
-<li><strong>Weak law of large numbers (finite n):</strong> P[|M<sub>n</sub>(G) − μ<sub>G</sub>| ≥ c] ≤ σ<sub>G</sub>²/(nc²), equivalently P[|M<sub>n</sub>(G) − μ<sub>G</sub>| &lt; c] ≥ 1 − σ<sub>G</sub>²/(nc²).</li>
+<li><strong>Sample mean</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>G</mi><mn>1</mn></msub><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>G</mi><mi>n</mi></msub></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math> from n i.i.d. copies of G. It is itself a random variable.</li>
+<li>E[M<sub>n</sub>(G)] = μ<sub>G</sub> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>]</mo><mo>=</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>. Its standard deviation <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></mrow></math> is the <strong>standard error</strong>.</li>
+<li><strong>Markov</strong> (only for G ≥ 0): <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>G</mi><mo>≥</mo><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo><mo>≤</mo><mfrac><mrow><mi>E</mi><mo>[</mo><mi>G</mi><mo>]</mo></mrow><mrow><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. The lecture writes the threshold as c²; any positive threshold works. Uses only the mean.</li>
+<li><strong>Chebyshev</strong> (any G with a variance): <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>&#124;</mo><mi>H</mi><mo>−</mo><msub><mi>μ</mi><mi>H</mi></msub><mo>&#124;</mo><mo>≥</mo><mi>c</mi><mo>]</mo><mo>≤</mo><mfrac><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow><mrow><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. With c = kσ<sub>H</sub>: ≤ 1/k². Uses mean and variance, so it is usually tighter than Markov.</li>
+<li><strong>Weak law of large numbers (finite n):</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>&#124;</mo><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>−</mo><msub><mi>μ</mi><mi>G</mi></msub><mo>&#124;</mo><mo>≥</mo><mi>c</mi><mo>]</mo><mo>≤</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><mi>n</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math>, equivalently P[|M<sub>n</sub>(G) − μ<sub>G</sub>| &lt; c] ≥ 1 − σ<sub>G</sub>²/(nc²).</li>
 <li><strong>In the limit:</strong> the first probability → 0 and the second → 1 for every c &gt; 0. This is <strong>convergence in probability</strong>.</li>
 <li><strong>Relative frequency:</strong> the fraction of n trials in which event A occurs is P̂<sub>n</sub>(A) = M<sub>n</sub>(indicator of A). Its mean is P[A] and its variance is P[A] · (1 − P[A])/n ≤ 1/(4n).</li>
 <li><strong>Chernoff bound:</strong> listed in the lecture but skipped, because it needs the moment generating function.</li>
@@ -1168,7 +1183,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Recipe for "how many samples".</strong></p>
 <ol>
 <li>Write the closeness c and the required probability 1 − α.</li>
-<li>Set σ²/(nc²) ≤ α, so n ≥ σ²/(αc²). If σ is given as a fraction of c, cancel it. For an unknown P[A], use the worst case 1/4.</li>
+<li>Set σ²/(nc²) ≤ α, so <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≥</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><mi>α</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math>. If σ is given as a fraction of c, cancel it. For an unknown P[A], use the worst case 1/4.</li>
 <li>Round <strong>up</strong> to an integer.</li>
 </ol>
 <figure class="study-figure">
@@ -1233,12 +1248,26 @@ figure.clt-figure svg { min-width: 0 }
 <ul>
 <li>Parameter r: a fixed, unknown number (such as μ<sub>G</sub>). Estimate R̂: computed from data, so it is random.</li>
 <li><strong>Unbiased:</strong> E[R̂] = r. <strong>Asymptotically unbiased:</strong> E[R̂<sub>n</sub>] → r as n → ∞.</li>
-<li><strong>Mean squared error:</strong> e = E[(R̂ − r)²] = Var[R̂] + (E[R̂] − r)². For an unbiased estimate, e = Var[R̂].</li>
-<li><strong>Consistent:</strong> for every ε &gt; 0, P[|R̂<sub>n</sub> − r| ≥ ε] → 0. Quick test: unbiased and Var[R̂<sub>n</sub>] → 0 ⇒ consistent (Chebyshev).</li>
+<li>
+<p><strong>Mean squared error:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><mo>=</mo><mi>E</mi><mo>[</mo><msup><mrow><mo>(</mo><mi>R̂</mi><mo>−</mo><mi>r</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo></mrow></math>. This is the variance plus the squared bias.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>e</mi><mo>=</mo><mi mathvariant="normal">Var</mi><mo>[</mo><mi>R̂</mi><mo>]</mo><mo>+</mo><msup><mrow><mo>(</mo><mi>E</mi><mo>[</mo><mi>R̂</mi><mo>]</mo><mo>−</mo><mi>r</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></p>
+<p>For an unbiased estimate, e = Var[R̂].</p>
+</li>
+<li>
+<p><strong>Consistent:</strong> for every ε &gt; 0, P[|R̂<sub>n</sub> − r| ≥ ε] → 0. Quick test: unbiased and Var[R̂<sub>n</sub>] → 0 ⇒ consistent (Chebyshev).</p>
+</li>
 <li>The <strong>sample mean</strong> is unbiased for μ<sub>G</sub>, has MSE σ<sub>G</sub>²/n, and is consistent.</li>
-<li><strong>Sample variance</strong> V<sub>n</sub>(G) = (1/n) Σ (G<sub>i</sub> − M<sub>n</sub>(G))². It is <strong>biased low</strong>: E[V<sub>n</sub>(G)] = ((n − 1)/n) Var[G]. It is asymptotically unbiased.</li>
-<li><strong>Unbiased version</strong> V′<sub>n</sub>(G) = (1/(n − 1)) Σ (G<sub>i</sub> − M<sub>n</sub>(G))² = (n/(n − 1)) V<sub>n</sub>(G).</li>
-<li>Shortcut for the sum of squares: Σ (g<sub>i</sub> − m)² = Σ g<sub>i</sub>² − n m².</li>
+<li>
+<p><strong>Sample variance</strong> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>n</mi></mrow></mfrac><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mrow><mi>n</mi></mrow></munderover><msup><mrow><mo>(</mo><msub><mi>G</mi><mi>i</mi></msub><mo>−</mo><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></math></p>
+<p>It is <strong>biased low</strong>: E[V<sub>n</sub>(G)] = ((n − 1)/n) Var[G]. It is asymptotically unbiased.</p>
+</li>
+<li>
+<p><strong>Unbiased version</strong> for n ≥ 2, divide the same sum of squares by n − 1.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V′</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>n</mi></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><msub><mi>V</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo></mrow></math></p>
+</li>
+<li>
+<p>Shortcut for the sum of squares: Σ (g<sub>i</sub> − m)² = Σ g<sub>i</sub>² − n m².</p>
+</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
@@ -1283,10 +1312,10 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Facts.</strong> Use n independent measurements from the same distribution, with finite variance σ². The confidence level is 1 − α, so for 95% set α = 0.05.</p>
 <ul>
 <li>The event |M<sub>n</sub>(G) − μ<sub>G</sub>| &lt; c means that μ<sub>G</sub> is between M<sub>n</sub>(G) − c and M<sub>n</sub>(G) + c. The interval changes with the sample. The true mean is fixed.</li>
-<li><strong>Chebyshev, known σ².</strong> With any distribution shape, P[|M<sub>n</sub> − μ| &lt; c] ≥ 1 − σ²/(nc²). Set c = σ/√(nα) to guarantee at least 1 − α coverage. The same lower bound holds if you include the endpoints.</li>
-<li><strong>Gaussian, known σ².</strong> If G is Gaussian, the coverage is exactly 2Φ(c√n/σ) − 1 = 1 − 2Q(c√n/σ). Use c = zσ/√n with Φ(z) = 1 − α/2. The rounded z values are 1.645 for 90%, 1.96 for 95% and 2.576 for 99%. If you use the central limit theorem (CLT) for a non-Gaussian G, the coverage calculation is approximate.</li>
+<li><strong>Chebyshev, known σ².</strong> With any distribution shape, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>&#124;</mo><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>−</mo><msub><mi>μ</mi><mi>G</mi></msub><mo>&#124;</mo><mo>&lt;</mo><mi>c</mi><mo>]</mo><mo>≥</mo><mn>1</mn><mo>−</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><mi>n</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math>. Set <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><msqrt><mrow><mi>n</mi><mi>α</mi></mrow></msqrt></mrow></mfrac></mrow></math> to guarantee at least 1 − α coverage. The same lower bound holds if you include the endpoints.</li>
+<li><strong>Gaussian, known σ².</strong> If G is Gaussian, the coverage is exactly <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>Φ</mi><mo>(</mo><mfrac><mrow><mrow><mi>c</mi><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mrow><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow></mfrac><mo>)</mo><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>Q</mi><mo>(</mo><mfrac><mrow><mrow><mi>c</mi><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mrow><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow></mfrac><mo>)</mo></mrow></math>. Use <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mfrac><mrow><mi>z</mi><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><msqrt><mrow><mi>n</mi></mrow></msqrt></mrow></mfrac></mrow></math> with <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Φ</mi><mo>(</mo><mi>z</mi><mo>)</mo><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><mrow><mi>α</mi></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>. The rounded z values are 1.645 for 90%, 1.96 for 95% and 2.576 for 99%. If you use the central limit theorem (CLT) for a non-Gaussian G, the coverage calculation is approximate.</li>
 <li><strong>Unknown σ².</strong> Lecture 9 substitutes the sample variance estimate V′<sub>n</sub>(G) from block 8. State the target confidence and label the result a plug-in estimate. The coverage guarantees above require the true variance.</li>
-<li><strong>Choosing n for a target c.</strong> Solve n ≥ σ²/(αc²) for Chebyshev or n ≥ (zσ/c)² for the Gaussian calculation. Round n up. With unknown variance, use a small first sample (a pilot) to plan n, then check the margin again with the new data.</li>
+<li><strong>Choosing n for a target c.</strong> Solve <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≥</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><mi>α</mi><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math> for Chebyshev or <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≥</mo><msup><mrow><mrow><mo>(</mo><mfrac><mrow><mi>z</mi><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mi>c</mi></mrow></mfrac><mo>)</mo></mrow></mrow><mrow><mn>2</mn></mrow></msup></mrow></math> for the Gaussian calculation. Round n up. With unknown variance, use a small first sample (a pilot) to plan n, then check the margin again with the new data.</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
@@ -1340,14 +1369,14 @@ figure.clt-figure svg { min-width: 0 }
 
 <p><strong>Worked example 1 · Known variance.</strong> For n = 25 readings, M<sub>25</sub> = 12.0 and Var[G] = 9. Target 95%.</p>
 <ul>
-<li>Chebyshev gives c = √(9/(25 · 0.05)) = √7.2. The exact interval is [12 − √7.2, 12 + √7.2]. To keep the 95% guarantee at two decimal places, use <strong>[9.31, 14.69]</strong>.</li>
+<li>Chebyshev gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>9</mn></mrow><mrow><mn>25</mn><mo>·</mo><mn>0.05</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>7.2</mn></mrow></msqrt></mrow></math>. The exact interval is [12 − √7.2, 12 + √7.2]. To keep the 95% guarantee at two decimal places, use <strong>[9.31, 14.69]</strong>.</li>
 <li>If the readings are Gaussian, c = 1.96 · 3/5 = 1.176. The interval is <strong>[10.824, 13.176]</strong>, or [10.82, 13.18] rounded outward. Using the Gaussian shape gives a smaller margin.</li>
 <li>To get c ≤ 0.5 at 95%, Chebyshev needs n ≥ 9/(0.05 · 0.25) = <strong>720</strong>. Under the Gaussian model, n ≥ (1.96 · 3/0.5)² ≈ 138.30, so use <strong>139</strong> readings.</li>
 </ul>
 <p><strong>Worked example 2 · Plan with a pilot.</strong> You want a Chebyshev margin of at most 2 with target 95% confidence. You do not know the population variance.</p>
 <ol>
 <li>The first 20 readings give V′<sub>20</sub>(G) = 8. Plan for n ≥ 8/(0.05 · 2²) = <strong>40 total</strong>. If you keep the pilot readings, collect 20 more.</li>
-<li>At n = 40, the new variance estimate is 10. The estimated margin is √(10/(40 · 0.05)) = √5 ≈ 2.24. It exceeds 2. Replan using 10/(0.05 · 2²) = <strong>50 total</strong>, so collect 10 more.</li>
+<li>At n = 40, the new variance estimate is 10. The estimated margin is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mfrac><mrow><mn>10</mn></mrow><mrow><mn>40</mn><mo>·</mo><mn>0.05</mn></mrow></mfrac></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>≈</mo><mn>2.24</mn></mrow></math>. It exceeds 2. Replan using 10/(0.05 · 2²) = <strong>50 total</strong>, so collect 10 more.</li>
 <li>Suppose the 50 readings give M<sub>50</sub>(G) = 31 and V′<sub>50</sub>(G) = 9. The estimated margin is √(9/(50 · 0.05)) ≈ 1.90. The plug-in interval is about <strong>[29.10, 32.90]</strong>, with 95% as the target. The new margin meets the width goal. The true coverage depends on the population.</li>
 </ol>
 <p class="blurt">Write both interval formulas and both sample-size formulas. Explain why the pilot plan went from 40 to 50.</p>
@@ -1375,11 +1404,11 @@ figure.clt-figure svg { min-width: 0 }
 <li>The <strong>mean squared error (MSE)</strong> is e = E[(G − Ĝ)²]. Square each miss and average those squares. The estimate that gives the <strong>minimum MSE (MMSE)</strong> is Ĝ∗.</li>
 <li><strong>Blind estimate</strong> (no reading). Use Ĝ∗ = E[G], with MSE Var[G]. The estimate can fall between possible values of G.</li>
 <li><strong>Given an event A</strong>, use E[G | A], with MSE Var[G | A]. <strong>Given a reading H = h</strong>, use Ĝ∗(h) = E[G | H = h], with MSE e∗(h) = Var[G | H = h].</li>
-<li><strong>Best line from the population model.</strong> For Var[H] &gt; 0, use Ĝ<sub>L</sub>(H) = a∗H + b∗, where a∗ = Cov[G,H]/Var[H] and b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>. The line passes through (μ<sub>H</sub>, μ<sub>G</sub>).</li>
-<li><strong>Average error of the best line.</strong> e∗<sub>L</sub> = Var[G] − Cov[G,H]²/Var[H]. With both variances positive, that is σ<sub>G</sub>²(1 − ρ²), and a∗ = ρσ<sub>G</sub>/σ<sub>H</sub>. The error G − Ĝ<sub>L</sub>(H) has mean zero and is uncorrelated with H.</li>
+<li><strong>Best line from the population model.</strong> For Var[H] &gt; 0, use Ĝ<sub>L</sub>(H) = a∗H + b∗, where <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>a</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math> and b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>. The line passes through (μ<sub>H</sub>, μ<sub>G</sub>).</li>
+<li><strong>Average error of the best line.</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>e</mi><mi>L</mi><mo>∗</mo></msubsup><mo>=</mo><mi mathvariant="normal">Var</mi><mo>[</mo><mi>G</mi><mo>]</mo><mo>−</mo><mfrac><mrow><msup><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math>. With both variances positive, that is σ<sub>G</sub>²(1 − ρ²), and a∗ = ρσ<sub>G</sub>/σ<sub>H</sub>. The error G − Ĝ<sub>L</sub>(H) has mean zero and is uncorrelated with H.</li>
 <li><strong>Compare errors over all readings.</strong> Average conditional MMSE ≤ best-line MSE ≤ blind MSE. The first inequality follows because the conditional mean can choose the best prediction separately for each h. The second follows because a flat line can give the blind prediction. When the conditional mean is already a straight line, both methods use that line and have the same average error.</li>
 <li><strong>Special cases.</strong> A constant H gives the blind prediction. A constant G can be predicted exactly. When both variances are positive, ρ = 0 gives a flat line and |ρ| = 1 gives zero MSE. A flat best line can coexist with a useful curved prediction.</li>
-<li><strong>Signal plus independent noise.</strong> If R = S + N and both means are zero, the best line is Ŝ<sub>L</sub>(R) = (σ<sub>S</sub>²/(σ<sub>S</sub>² + σ<sub>N</sub>²)) R when Var[R] &gt; 0. As the noise variance grows relative to the signal variance, the coefficient shrinks toward zero.</li>
+<li><strong>Signal plus independent noise.</strong> If R = S + N and both means are zero, the best line is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ŝ</mi><mi>L</mi></msub><mo>(</mo><mi>R</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>S</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mrow><msup><mrow><msub><mi>σ</mi><mi>S</mi></msub></mrow><mrow><mn>2</mn></mrow></msup><mo>+</mo><msup><mrow><msub><mi>σ</mi><mi>N</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac><mi>R</mi></mrow></math> when Var[R] &gt; 0. As the noise variance grows relative to the signal variance, the coefficient shrinks toward zero.</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
@@ -1501,7 +1530,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Facts.</strong> The input h<sub>i</sub> and the observed outcome g<sub>i</sub> come from the same pair i. A <strong>fitted value</strong> ĝ<sub>i</sub> = âh<sub>i</sub> + b̂ is the line's prediction there. A <strong>residual</strong> is the signed gap e<sub>i</sub> = g<sub>i</sub> − ĝ<sub>i</sub>. The <strong>sum of squared residuals</strong>, or SSE, is Σe<sub>i</sub>². Least squares chooses â and b̂ to minimize that sum on the observed pairs.</p>
 <ul>
 <li>Sample covariance (unbiased for independent draws from the same joint distribution with finite variances): (1/(n − 1)) Σ (g<sub>i</sub> − M<sub>n</sub>(G))(h<sub>i</sub> − M<sub>n</sub>(H)).</li>
-<li>Slope: â = Ĉov[G,H]/V′[H]. The n − 1 cancels, leaving â = [n Σ h<sub>i</sub>g<sub>i</sub> − (Σ h<sub>i</sub>)(Σ g<sub>i</sub>)] / [n Σ h<sub>i</sub>² − (Σ h<sub>i</sub>)²].</li>
+<li>Slope: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>â</mi><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Ĉov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><msub><mi>V′</mi><mi>n</mi></msub><mo>(</mo><mi>H</mi><mo>)</mo></mrow></mfrac></mrow></math>. The n − 1 cancels, leaving <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>â</mi><mo>=</mo><mfrac><mrow><mrow><mi>n</mi><mo>∑</mo><msub><mi>h</mi><mi>i</mi></msub><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><mo>(</mo><mo>∑</mo><msub><mi>h</mi><mi>i</mi></msub><mo>)</mo><mo>(</mo><mo>∑</mo><msub><mi>g</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow><mrow><mrow><mi>n</mi><mo>∑</mo><msup><mrow><msub><mi>h</mi><mi>i</mi></msub></mrow><mrow><mn>2</mn></mrow></msup><mo>−</mo><msup><mrow><mo>(</mo><mo>∑</mo><msub><mi>h</mi><mi>i</mi></msub><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></math>.</li>
 <li>Intercept: b̂ = ḡ − â h̄, where ḡ and h̄ are the sample means. The line passes through (h̄, ḡ).</li>
 <li>The five quantities n, Σh, Σg, Σh² and Σhg give the fitted line when at least two h values differ. If all h values are the same, the slope denominator is zero. Predict the sample mean ḡ at that input. The observations leave the slope undetermined.</li>
 <li><strong>Plot first.</strong> If all g values are positive and the plot looks like exponential decay, the lecture suggests fitting ln g on h and then using ĝ = e<sup>âh + b̂</sup>. In that fit, least squares uses residuals on the log scale.</li>
@@ -1562,7 +1591,10 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 </tbody>
 </table>
-<p><strong>Worked example.</strong> â = (5 · 941 − 15 · 300)/(5 · 55 − 15²) = (4705 − 4500)/(275 − 225) = 205/50 = 4.1. b̂ = 300/5 − 4.1 · 15/5 = 60 − 12.3 = 47.7. At h = 6, the line predicts 4.1 · 6 + 47.7 = 72.3. This is extrapolation because the observed range is 1 to 5 hours.</p>
+<p><strong>Worked example.</strong> </p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable columnalign="left" rowspacing="0.25em"><mtr><mtd><mrow><mi>â</mi><mo>=</mo><mfrac><mrow><mn>5</mn><mo>·</mo><mn>941</mn><mo>−</mo><mn>15</mn><mo>·</mo><mn>300</mn></mrow><mrow><mrow><mn>5</mn><mo>·</mo><mn>55</mn><mo>−</mo><msup><mrow><mn>15</mn></mrow><mrow><mn>2</mn></mrow></msup></mrow></mrow></mfrac></mrow></mtd></mtr><mtr><mtd><mrow><mo>=</mo><mfrac><mrow><mn>4705</mn><mo>−</mo><mn>4500</mn></mrow><mrow><mn>275</mn><mo>−</mo><mn>225</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>205</mn></mrow><mrow><mn>50</mn></mrow></mfrac><mo>=</mo><mn>4.1</mn></mrow></mtd></mtr></mtable></mrow></math>
+
+<p>b̂ = 300/5 − 4.1 · 15/5 = 60 − 12.3 = 47.7. At h = 6, the line predicts 4.1 · 6 + 47.7 = 72.3. This is extrapolation because the observed range is 1 to 5 hours.</p>
 <figure class="study-figure">
 <svg viewBox="0 0 600 265" role="img" aria-label="The fitted line is solid from 1 to 5 hours, the observed range, and dashed outside it. The open circle at 6 hours marks a prediction of 72.3.">
 <g font-family="Segoe UI, sans-serif" fill="#183653">
@@ -1663,11 +1695,11 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>Read the two kinds of error.</strong></p>
 <ul>
 <li>A<sub>1</sub> is where you say H<sub>1</sub>. A<sub>0</sub> is where you say H<sub>0</sub>.</li>
-<li>A <strong>false alarm</strong> means you say “faulty” on a healthy case. P<sub>FA</sub> = P[X ∈ A<sub>1</sub> | H<sub>0</sub>].</li>
-<li>A <strong>miss</strong> means you say “healthy” on a faulty case. P<sub>MISS</sub> = P[X ∈ A<sub>0</sub> | H<sub>1</sub>].</li>
-<li>The <strong>prior</strong> π<sub>i</sub> = P[H<sub>i</sub>] is the chance of model i before the reading. Total error is P<sub>ERR</sub> = π<sub>0</sub>P<sub>FA</sub> + π<sub>1</sub>P<sub>MISS</sub>.</li>
+<li>A <strong>false alarm</strong> means you say “faulty” on a healthy case. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi mathvariant="normal">FA</mi></msub><mo>=</mo><mi>P</mi><mo>[</mo><mi>X</mi><mo>∈</mo><msub><mi>A</mi><mn>1</mn></msub><mo>&#124;</mo><msub><mi>H</mi><mn>0</mn></msub><mo>]</mo></mrow></math>.</li>
+<li>A <strong>miss</strong> means you say “healthy” on a faulty case. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi mathvariant="normal">MISS</mi></msub><mo>=</mo><mi>P</mi><mo>[</mo><mi>X</mi><mo>∈</mo><msub><mi>A</mi><mn>0</mn></msub><mo>&#124;</mo><msub><mi>H</mi><mn>1</mn></msub><mo>]</mo></mrow></math>.</li>
+<li>The <strong>prior</strong> π<sub>i</sub> = P[H<sub>i</sub>] is the chance of model i before the reading. Total error is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi mathvariant="normal">ERR</mi></msub><mo>=</mo><msub><mi>π</mi><mn>0</mn></msub><msub><mi>P</mi><mi mathvariant="normal">FA</mi></msub><mo>+</mo><msub><mi>π</mi><mn>1</mn></msub><msub><mi>P</mi><mi mathvariant="normal">MISS</mi></msub></mrow></math>.</li>
 </ul>
-<p><strong>Choose a region with a likelihood ratio.</strong> Let L<sub>i</sub>(x) be the probability mass at x under H<sub>i</sub> for a discrete reading, or the density height there for a continuous reading. The ratio Λ(x) = L<sub>1</sub>(x)/L<sub>0</sub>(x) measures how strongly x favors H<sub>1</sub> over H<sub>0</sub>.</p>
+<p><strong>Choose a region with a likelihood ratio.</strong> Let L<sub>i</sub>(x) be the probability mass at x under H<sub>i</sub> for a discrete reading, or the density height there for a continuous reading. The ratio <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>L</mi><mn>1</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><msub><mi>L</mi><mn>0</mn></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow></mfrac></mrow></math> measures how strongly x favors H<sub>1</sub> over H<sub>0</sub>.</p>
 <table>
 <thead>
 <tr>
@@ -1682,11 +1714,11 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td><strong>MAP</strong> (maximum posterior probability) minimizes the chance of a wrong call</td>
-<td>π<sub>1</sub>L<sub>1</sub>(x) &gt; π<sub>0</sub>L<sub>0</sub>(x), or Λ(x) &gt; π<sub>0</sub>/π<sub>1</sub>. Equal priors give the ML rule.</td>
+<td>π<sub>1</sub>L<sub>1</sub>(x) &gt; π<sub>0</sub>L<sub>0</sub>(x), or <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mfrac><mrow><msub><mi>π</mi><mn>0</mn></msub></mrow><mrow><msub><mi>π</mi><mn>1</mn></msub></mrow></mfrac></mrow></math>. Equal priors give the ML rule.</td>
 </tr>
 <tr>
 <td><strong>Minimum cost</strong> with zero cost for correct calls and positive costs C<sub>FA</sub>, C<sub>MISS</sub> for the two errors</td>
-<td>π<sub>1</sub>L<sub>1</sub>(x)C<sub>MISS</sub> &gt; π<sub>0</sub>L<sub>0</sub>(x)C<sub>FA</sub>, or Λ(x) &gt; π<sub>0</sub>C<sub>FA</sub>/(π<sub>1</sub>C<sub>MISS</sub>).</td>
+<td>π<sub>1</sub>L<sub>1</sub>(x)C<sub>MISS</sub> &gt; π<sub>0</sub>L<sub>0</sub>(x)C<sub>FA</sub>, or <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Λ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>&gt;</mo><mfrac><mrow><msub><mi>π</mi><mn>0</mn></msub><msub><mi>C</mi><mi mathvariant="normal">FA</mi></msub></mrow><mrow><msub><mi>π</mi><mn>1</mn></msub><msub><mi>C</mi><mi mathvariant="normal">MISS</mi></msub></mrow></mfrac></mrow></math>.</td>
 </tr>
 </tbody>
 </table>
@@ -1727,10 +1759,14 @@ figure.clt-figure svg { min-width: 0 }
 </figure>
 
 <h3 id="worked-example-one-cutoff-for-two-gaussian-models">Worked example · One cutoff for two Gaussian models</h3>
-<p>H<sub>0</sub> gives X with Gaussian mean 0 and variance 1. H<sub>1</sub> gives mean 2 and the same variance. In the density ratio, the common factor cancels. The exponent is x²/2 − (x − 2)²/2 = 2x − 2, so Λ(x) = e<sup>2x − 2</sup> increases with x. A<sub>1</sub> is a right tail.</p>
+<p>H<sub>0</sub> gives X with Gaussian mean 0 and variance 1. H<sub>1</sub> gives mean 2 and the same variance. In the density ratio, the common factor cancels. The exponent is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msup><mrow><mi>x</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>−</mo><mfrac><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>2</mn></mrow></math>, so Λ(x) = e<sup>2x − 2</sup> increases with x. A<sub>1</sub> is a right tail.</p>
 <ul>
 <li><strong>ML.</strong> e<sup>2x − 2</sup> &gt; 1 gives x &gt; 1. P<sub>FA</sub> = Q(1) ≈ 0.1587 and P<sub>MISS</sub> = Φ(1 − 2) ≈ 0.1587. Total error is about 0.1587 for any priors, since the two rates are equal.</li>
-<li><strong>MAP.</strong> With π<sub>0</sub> = 0.8 and π<sub>1</sub> = 0.2, compare Λ with 4. Taking logs gives x &gt; c with <strong>c = 1 + (ln 4)/2</strong> ≈ 1.693147. Use c in both tails. P<sub>FA</sub> = Q(c) ≈ 0.04521 and P<sub>MISS</sub> = Φ(c − 2) ≈ 0.37948. Total error is 0.8 Q(c) + 0.2 Φ(c − 2) ≈ <strong>0.11207</strong>. The MAP rule makes fewer errors for these priors.</li>
+<li>
+<p><strong>MAP.</strong> With π<sub>0</sub> = 0.8 and π<sub>1</sub> = 0.2, compare Λ with 4. Taking logs gives x &gt; c with <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>c</mi><mo>=</mo><mn>1</mn><mo>+</mo><mfrac><mrow><mi mathvariant="normal">ln</mi><mn>4</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></strong> ≈ 1.693147. Use c in both tails. P<sub>FA</sub> = Q(c) ≈ 0.04521 and P<sub>MISS</sub> = Φ(c − 2) ≈ 0.37948. The total error is about <strong>0.11207</strong>.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>P</mi><mi mathvariant="normal">ERR</mi></msub><mo>=</mo><mn>0.8</mn><mi>Q</mi><mo>(</mo><mi>c</mi><mo>)</mo><mo>+</mo><mn>0.2</mn><mi>Φ</mi><mo>(</mo><mi>c</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></math></p>
+<p>The MAP rule makes fewer errors for these priors.</p>
+</li>
 </ul>
 <h3 id="b12-scores">Worked example · Two separated scores and a false-alarm budget</h3>
 <p>Suppose a fault can push a score up or down. Divide the H<sub>1</sub> mass by the H<sub>0</sub> mass at each score.</p>
@@ -2035,7 +2071,7 @@ figure.clt-figure svg { min-width: 0 }
 </figure>
 
 <h3 id="proof-c">C · Markov's inequality</h3>
-<p>Lecture 9 p. 4 starts this proof. <strong>Given:</strong> P[G &lt; 0] = 0, G is continuous with PDF f<sub>G</sub>, and c &gt; 0. <strong>Show:</strong> P[G ≥ c²] ≤ E[G]/c².</p>
+<p>Lecture 9 p. 4 starts this proof. <strong>Given:</strong> P[G &lt; 0] = 0, G is continuous with PDF f<sub>G</sub>, and c &gt; 0. <strong>Show:</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>G</mi><mo>≥</mo><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo><mo>≤</mo><mfrac><mrow><mi>E</mi><mo>[</mo><mi>G</mi><mo>]</mo></mrow><mrow><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>.</p>
 <table>
 <thead>
 <tr>
@@ -2067,7 +2103,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>5</td>
-<td>P[G ≥ c²] ≤ E[G]/c²</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>G</mi><mo>≥</mo><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup><mo>]</mo><mo>≤</mo><mfrac><mrow><mi>E</mi><mo>[</mo><mi>G</mi><mo>]</mo></mrow><mrow><msup><mrow><mi>c</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math></td>
 <td>Divide by c² &gt; 0.</td>
 </tr>
 </tbody>
@@ -2143,7 +2179,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td _="≥" _wzxhzdk:719_H="&#124;H" c="c" μ_wzxhzdk:717_H_wzxhzdk:718_wzxhzdk:720_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td _="≥" _wzxhzdk:996_H="&#124;H" c="c" μ_wzxhzdk:994_H_wzxhzdk:995_wzxhzdk:997_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
 <td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -2155,7 +2191,7 @@ figure.clt-figure svg { min-width: 0 }
 </table>
 <p>Number check: H takes −2, 0 and 2 with probabilities 1/8, 3/4 and 1/8, so μ<sub>H</sub> = 0 and Var[H] = 1. With c = 2 the bound is 1/4, and P[&#124;H&#124; ≥ 2] is exactly 1/4. No better bound can hold for every variable with this mean and variance.</p>
 <h3 id="proof-e">E · Mean and variance of the sample mean</h3>
-<p>Lecture 9 p. 3 builds this from "sums of i.i.d. RVs". <strong>Given:</strong> G<sub>1</sub>, …, G<sub>n</sub> are i.i.d. copies of G with mean μ<sub>G</sub> and variance σ<sub>G</sub>². <strong>Show:</strong> E[M<sub>n</sub>(G)] = μ<sub>G</sub> and Var[M<sub>n</sub>(G)] = σ<sub>G</sub>²/n.</p>
+<p>Lecture 9 p. 3 builds this from "sums of i.i.d. RVs". <strong>Given:</strong> G<sub>1</sub>, …, G<sub>n</sub> are i.i.d. copies of G with mean μ<sub>G</sub> and variance σ<sub>G</sub>². <strong>Show:</strong> E[M<sub>n</sub>(G)] = μ<sub>G</sub> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><msub><mi>M</mi><mi>n</mi></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>]</mo><mo>=</mo><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math>.</p>
 <table>
 <thead>
 <tr>
@@ -2257,7 +2293,7 @@ figure.clt-figure svg { min-width: 0 }
 </table>
 <p>Check 3 gives a version without calculus.</p>
 <h3 id="proof-h">H · The best line, then parts (i) and (ii)</h3>
-<p>Lecture 10 p. 6 asks you to solve for a∗ and b∗, then prove two properties of the best line. Suppose G and H have finite second moments and Var[H] &gt; 0. Minimize e(a, b) = E[(G − aH − b)²]. The targets are a∗ = Cov[G,H]/Var[H], b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>, (i) the minimum error and (ii) E[H(G − Ĝ<sup>∗</sup><sub>Lin</sub>(H))] = 0. Here Ĝ<sup>∗</sup><sub>Lin</sub>(H) = a∗H + b∗. A partial derivative varies one input while holding the other fixed.</p>
+<p>Lecture 10 p. 6 asks you to solve for a∗ and b∗, then prove two properties of the best line. Suppose G and H have finite second moments and Var[H] &gt; 0. Minimize e(a, b) = E[(G − aH − b)²]. The targets are <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>a</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math>, b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>, (i) the minimum error and (ii) E[H(G − Ĝ<sup>∗</sup><sub>Lin</sub>(H))] = 0. Here Ĝ<sup>∗</sup><sub>Lin</sub>(H) = a∗H + b∗. A partial derivative varies one input while holding the other fixed.</p>
 <table>
 <thead>
 <tr>
@@ -2284,7 +2320,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td>Cov[G,H] − a Var[H] = 0, so a∗ = Cov[G,H]/Var[H]</td>
+<td>Cov[G,H] − a Var[H] = 0, so <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>a</mi></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math></td>
 <td>Shortcut forms. Divide by <strong>Var[H] &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -2740,12 +2776,12 @@ figure.clt-figure svg { min-width: 0 }
 <tr>
 <td>1 ≤ k ≤ 2</td>
 <td>[−(k − 1), k − 1]</td>
-<td>(k − 1)/2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>2 &lt; k &lt; 4</td>
 <td>[−(k − 1), 1]</td>
-<td>k/4</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>k ≥ 4</td>
@@ -2761,7 +2797,9 @@ figure.clt-figure svg { min-width: 0 }
 <summary>Q2 · Sum of two independent readings (14 points)</summary>
 <p><strong>(a) A.</strong> The smallest and largest sums are 1 + 2 = 3 and 3 + 5 = 8. Every intermediate sum is possible.</p>
 <p><strong>(b) C.</strong> With k = 5.5, any g in [1, 3] gives k − g in [2, 5]. The density is the length 2 times (1/2) · (1/3), or <strong>1/3</strong>.</p>
-<p><strong>(c)</strong> In f<sub>K</sub>(k) = ∫ f<sub>G</sub>(g) f<sub>H</sub>(k − g) dg, the first factor requires 1 ≤ g ≤ 3. The second requires 2 ≤ k − g ≤ 5, or k − 5 ≤ g ≤ k − 2. The product is 1/6 on the overlap. Write the interval as [max(1, k − 5), min(3, k − 2)] and use zero when it is empty.</p>
+<p><strong>(c)</strong> Start with the convolution integral.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mi>g</mi><mo>)</mo><msub><mi>f</mi><mi>H</mi></msub><mo>(</mo><mi>k</mi><mo>−</mo><mi>g</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>g</mi></mrow></math>
+<p>The first factor requires 1 ≤ g ≤ 3. The second requires 2 ≤ k − g ≤ 5, or k − 5 ≤ g ≤ k − 2. The product is 1/6 on the overlap. Write the interval as [max(1, k − 5), min(3, k − 2)] and use zero when it is empty.</p>
 <table>
 <thead>
 <tr>
@@ -2774,7 +2812,7 @@ figure.clt-figure svg { min-width: 0 }
 <tr>
 <td>3 ≤ k ≤ 5</td>
 <td>[1, k − 2]</td>
-<td>(k − 3)/6</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi><mo>−</mo><mn>3</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>5 &lt; k ≤ 6</td>
@@ -2784,7 +2822,7 @@ figure.clt-figure svg { min-width: 0 }
 <tr>
 <td>6 &lt; k ≤ 8</td>
 <td>[k − 5, 3]</td>
-<td>(8 − k)/6</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>8</mn><mo>−</mo><mi>k</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>Otherwise</td>
@@ -2793,7 +2831,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 </tbody>
 </table>
-<p>Above 7, only the thin right-hand triangle contributes. Its base is 1 and its height is f<sub>K</sub>(7) = 1/6, giving <strong>P[K &gt; 7] = 1/12</strong>.</p>
+<p>Above 7, only the thin right-hand triangle contributes. Its base is 1 and its height is f<sub>K</sub>(7) = 1/6, giving <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>K</mi><mo>&gt;</mo><mn>7</mn><mo>]</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac></mrow></math></strong>.</p>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 117" role="img" aria-label="The density rises from zero at 3 to one third at 5, stays level to 6, and falls to zero at 8. The area from 7 to 8 is shaded.">
 <path d="M328 85V56L392 85Z" fill="#c3deeb"/>
@@ -2815,9 +2853,12 @@ figure.clt-figure svg { min-width: 0 }
 <p><strong>(b) B.</strong> The count 67 is included. Its unit-width band runs from 66.5 to 67.5, so start the right tail at <strong>66.5</strong>.</p>
 <p><strong>(c)</strong> The central limit theorem supports the normal approximation to this sum of independent, identically distributed trials. There are 60 expected successes and 90 expected failures.</p>
 <ul>
-<li>Standardize the corrected boundary. z = (66.5 − 60)/6 ≈ 1.08.</li>
-<li>The event is above the boundary. P[T ≥ 67] ≈ 1 − Φ(1.08) = 1 − 0.8599 = <strong>0.1401</strong>.</li>
-<li>The exact answer is ∑<sub>t=67</sub><sup>150</sup> C(150, t) · 0.4<sup>t</sup> · 0.6<sup>150−t</sup>, where C(150, t) counts the ways to choose t successes. The half-unit correction belongs only to the continuous approximation.</li>
+<li>Standardize the corrected boundary. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>66.5</mn><mo>−</mo><mn>60</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>≈</mo><mn>1.08</mn></mrow></math>.</li>
+<li>The event is above the boundary. Using the table at z = 1.08 gives P[T ≥ 67] ≈ 1 − Φ(1.08) = 1 − 0.8599 = <strong>0.1401</strong>.</li>
+<li>
+<p>For the exact answer, C(150, t) counts the ways to choose t successes. The half-unit correction belongs only to the continuous approximation.</p>
+<p><math display="block" style="font-size: 0.88em" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>67</mn></mrow><mrow><mn>150</mn></mrow></munderover><mi>C</mi><mo>(</mo><mn>150</mn><mo>,</mo><mi>t</mi><mo>)</mo><mo>·</mo><msup><mrow><mn>0.4</mn></mrow><mrow><mi>t</mi></mrow></msup><mo>·</mo><msup><mrow><mn>0.6</mn></mrow><mrow><mn>150</mn><mo>−</mo><mi>t</mi></mrow></msup></mrow></math></p>
+</li>
 </ul>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 124" role="img" aria-label="Normal curve centered at 60 with the right tail beyond 66.5 shaded. The discrete count 67 is included in that tail.">
@@ -2834,18 +2875,20 @@ figure.clt-figure svg { min-width: 0 }
 </details>
 <details>
 <summary>Q4 · Confidence intervals for a mean (14 points)</summary>
-<p><strong>(a) C.</strong> The sample mean has variance σ<sub>G</sub>²/n = 196/49 = 4, so its standard error is <strong>2</strong>.</p>
-<p><strong>(b) A.</strong> Since the deviations use the observed sample mean, the unbiased variance estimate divides by n − 1. Thus V′<sub>49</sub>(G) = 6720/48 = <strong>140</strong>. The value 196 is the known population variance. A sample estimate can differ from it.</p>
+<p><strong>(a) C.</strong> The sample mean has variance <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>196</mn></mrow><mrow><mn>49</mn></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></math>, so its standard error is <strong>2</strong>.</p>
+<p><strong>(b) A.</strong> Since the deviations use the observed sample mean, the unbiased variance estimate divides by n − 1. Thus <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V′</mi><mn>49</mn></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>6720</mn></mrow><mrow><mn>48</mn></mrow></mfrac><mo>=</mo><mn>140</mn></mrow></math>. The value 196 is the known population variance. A sample estimate can differ from it.</p>
 <p><strong>(c)</strong> With Gaussian observations and known σ<sub>G</sub>, M<sub>49</sub>(G) is exactly Gaussian with standard deviation 2. A central 95% interval has half-width about 1.96 · 2 = 3.92, so the interval is approximately <strong>[38.08, 45.92]</strong> after rounding the critical value.</p>
-<p>Without normality, independence still gives Var[M<sub>49</sub>(G)] = 4. Chebyshev gives P[|M<sub>49</sub>(G) − μ<sub>G</sub>| ≥ w] ≤ 4/w². Set 4/w² = 0.05 to obtain w = √80. The interval <strong>[42 − √80, 42 + √80]</strong> gives at least 95% coverage. For decimal endpoints that preserve the guarantee, round outward to <strong>[33.05, 50.95]</strong>.</p>
+<p>Without normality, independence still gives Var[M<sub>49</sub>(G)] = 4. Chebyshev gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>&#124;</mo><msub><mi>M</mi><mn>49</mn></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>−</mo><msub><mi>μ</mi><mi>G</mi></msub><mo>&#124;</mo><mo>≥</mo><mi>w</mi><mo>]</mo><mo>≤</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. Set 4/w² = 0.05 to obtain <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><msqrt><mrow><mn>80</mn></mrow></msqrt></mrow></math>. The interval <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>42</mn><mo>−</mo><msqrt><mrow><mn>80</mn></mrow></msqrt><mo>,</mo><mn>42</mn><mo>+</mo><msqrt><mrow><mn>80</mn></mrow></msqrt><mo>]</mo></mrow></math></strong> gives at least 95% coverage. For decimal endpoints that preserve the guarantee, round outward to <strong>[33.05, 50.95]</strong>.</p>
 <p>Across fresh samples the center moves. The fixed mean lies in 95% of intervals from the Gaussian procedure, up to rounding of the critical value, and in at least 95% from the Chebyshev procedure. The latter needs less information about the population shape and gives a wider interval here.</p>
 <p><em>Award 2 pts for the normal interval, 2 for the Chebyshev bound and interval, and 2 for the repeated-sampling interpretation.</em></p>
 </details>
 <h3 class="print-sheet" id="mock-solutions-c">Solutions · Prediction and regression</h3>
 <details>
 <summary>Q5 · Predict a random quantity from a reading (14 points)</summary>
-<p><strong>(a) A.</strong> Under squared error the best constant is the mean. G is an indicator, so E[G] = P[G = 1] = (1/4)(3/4) + (1/2)(1/4) + (1/4)(3/4) = <strong>1/2</strong>. Its blind-estimation MSE is Var[G] = (1/2)(1/2) = 1/4.</p>
-<p><strong>(b) D.</strong> The reading has mean zero and variance 2. To get E[GH], average h · E[G | H = h] over H. The h = −2 and h = 2 terms cancel, and h = 0 contributes zero. So Cov[G,H] = 0 and the best linear slope Cov[G,H]/Var[H] is 0. The intercept is E[G] = 1/2.</p>
+<p><strong>(a) A.</strong> Under squared error the best constant is the mean. G is an indicator, so E[G] = P[G = 1]. Weight each conditional chance by the chance of its reading.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>[</mo><mi>G</mi><mo>]</mo><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>
+<p>Its blind-estimation MSE is Var[G] = (1/2)(1/2) = 1/4.</p>
+<p><strong>(b) D.</strong> The reading has mean zero and variance 2. To get E[GH], average h · E[G | H = h] over H. The h = −2 and h = 2 terms cancel, and h = 0 contributes zero. So Cov[G,H] = 0 and the best linear slope <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math> is 0. The intercept is E[G] = 1/2.</p>
 <p><strong>(c)</strong> For each value of H, use its own conditional mean for minimum squared error.</p>
 <table>
 <thead>
@@ -2920,7 +2963,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 </tbody>
 </table>
-<p>The products sum to −10 and the squares to 5. Thus â = −10/5 = −2, and b̂ = ḡ − âh̄ = 6 − (−2)(2.5) = 11. The squared residuals sum to 0 + 1 + 4 + 1 = <strong>6</strong>.</p>
+<p>The products sum to −10 and the squares to 5. Thus <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>â</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>10</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b̂</mi><mo>=</mo><mi>ḡ</mi><mo>−</mo><mi>â</mi><mi>h̄</mi></mrow></math>, which gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>−</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>2.5</mn><mo>)</mo><mo>=</mo><mn>11</mn></mrow></math>. The squared residuals sum to 0 + 1 + 4 + 1 = <strong>6</strong>.</p>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 132" role="img" aria-label="Fitted line from 9 at h equals 1 to 3 at h equals 4. The observed values are 9, 6, 7 and 2. Vertical segments connect the observations to the fit.">
 <path d="M32 106H350M45 112V12M41 26H49M41 53H49M41 80H49" fill="none" stroke="#728194" stroke-width="1.5"/>
@@ -2945,9 +2988,9 @@ figure.clt-figure svg { min-width: 0 }
 <thead>
 <tr>
 <th>Rule</th>
-<th>False alarm probability</th>
-<th>Miss probability</th>
-<th>Overall error</th>
+<th>False alarm</th>
+<th>Miss</th>
+<th>Total error</th>
 </tr>
 </thead>
 <tbody>
@@ -2955,16 +2998,18 @@ figure.clt-figure svg { min-width: 0 }
 <td>I</td>
 <td>1/8</td>
 <td>1/2</td>
-<td>(3/4)(1/8) + (1/4)(1/2) = 7/32</td>
+<td>7/32</td>
 </tr>
 <tr>
 <td>II</td>
 <td>3/8</td>
 <td>1/8</td>
-<td>(3/4)(3/8) + (1/4)(1/8) = 5/16</td>
+<td>5/16</td>
 </tr>
 </tbody>
 </table>
+<p>Rule I total: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>32</mn></mrow></mfrac></mrow></math></p>
+<p>Rule II total: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>16</mn></mrow></mfrac></mrow></math></p>
 <p><strong>Rule I</strong> makes fewer errors on average. Rule II catches more faults, but the extra false alarms occur in the more common healthy population.</p>
 <p><em>Award 1 pt for Rule II's conditional errors, 1 per weighted total, and 1 for choosing Rule I using those totals.</em></p>
 </details>
@@ -2972,7 +3017,7 @@ figure.clt-figure svg { min-width: 0 }
 <summary>Q8 · Read a joint probability table (10 points)</summary>
 <p><strong>(a) C.</strong> Restrict the calculation to the alarm column. Of its total probability 0.06 + 0.24 = 0.30, the high-load cell has 0.24. Thus P[G = 1 given H = 1] = 0.24/0.30 = <strong>0.80</strong>.</p>
 <p><strong>(b) A.</strong> GH is 1 only in the bottom-right cell, so E[GH] = 0.24. Both variables are indicators. Their means equal the probabilities of a 1. The row for G = 1 gives E[G] = 0.40 and the column for H = 1 gives E[H] = 0.30. Then Cov[G,H] = 0.24 − (0.40)(0.30) = <strong>0.12</strong>.</p>
-<p><strong>(c)</strong> They are dependent because P[G = 1, H = 1] = 0.24 differs from P[G = 1] · P[H = 1] = 0.12. Use the indicator variance p · (1 − p). Var[G] = (0.40)(0.60) = 0.24 and Var[H] = (0.30)(0.70) = 0.21. Divide the covariance by the product of standard deviations. ρ<sub>G,H</sub> = 0.12/√(0.24 · 0.21) ≈ <strong>0.535</strong>. Lecture 5 calls E[GH] the correlation and ρ the correlation coefficient.</p>
+<p><strong>(c)</strong> They are dependent because P[G = 1, H = 1] = 0.24 differs from P[G = 1] · P[H = 1] = 0.12. Use the indicator variance p · (1 − p). Var[G] = (0.40)(0.60) = 0.24 and Var[H] = (0.30)(0.70) = 0.21. Divide the covariance by the product of standard deviations. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ρ</mi><mrow><mi>G</mi><mo>,</mo><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.12</mn></mrow><mrow><msqrt><mrow><mn>0.24</mn><mo>·</mo><mn>0.21</mn></mrow></msqrt></mrow></mfrac><mo>≈</mo><mn>0.535</mn></mrow></math>. Lecture 5 calls E[GH] the correlation and ρ the correlation coefficient.</p>
 <p><em>Award 2 pts for the independence test and conclusion, 1 for the variances, and 1 for the coefficient.</em></p>
 </details>
 <h4 id="mock-where-to-review">Where to review</h4>
