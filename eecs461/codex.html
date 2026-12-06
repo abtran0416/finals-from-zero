@@ -1046,7 +1046,82 @@ figure.clt-figure svg { min-width: 0 }
 <p>From 2.5 to 3 the density falls in a straight line from 1/3 to zero. Its area is ½ × ½ × ⅓ = <strong>1/12</strong>. The number 1/3 is the density at 2.5. Integrate over the requested range to get the probability.</p>
 </details>
 <p><em>Lecture 7 §III.C.2.a (p. 11). The example, diagram and check are original.</em></p>
-<p class="blurt">Write the max and min CDF rules and the independent convolution recipe. For a dependent sum, sketch the joint region and mark the g limits of the line g + h = k.</p>
+<h3 id="b4-dependent-max">Worked example · When the maximum’s square hits the support</h3>
+<p>Two delays G and H each run from 0 to 2 seconds, and together they take at most 3 seconds. Suppose their joint density is constant across those allowed pairs and zero outside. The support is the 2-by-2 square with a triangle of legs 1 cut off, so its area is 7/2 and the density is 2/7. The delays are dependent. Each can exceed 1.5 seconds, but both cannot do so together.</p>
+<p>For K = max(G,H), the statement K ≤ k means <strong>both</strong> delays are at most k. On the g,h axes, keep the part of the square from (0,0) to (k,k) that lies inside the support.</p>
+<figure class="study-figure" id="dependent-max-figure">
+<svg viewBox="0 0 310 145" style="min-width:0;max-width:400px" role="img" aria-label="Two plots with G on the horizontal axis and H on the vertical axis. At k equals 1, the dashed square lies within the support. At k equals 7 over 4, the slanted support edge g plus h equals 3 cuts off the hatched upper-right corner. The solid blue area counts in both plots.">
+<defs>
+<pattern id="max-corner-hatch" width="4" height="4" patternUnits="userSpaceOnUse">
+<path d="M0 4L4 0" stroke="#923c20" stroke-width="1.2"/>
+</pattern>
+</defs>
+<rect x="1" y="1" width="308" height="143" rx="5" fill="#f1f6fb"/>
+<g fill="#e5eaf1">
+<path d="M22 121H100V82L61 43H22Z"/>
+<path d="M175 121H253V82L214 43H175Z"/>
+</g>
+<g fill="#82c5da" stroke="#216384" stroke-width="1">
+<path d="M22 121V82H61V121Z"/>
+<path d="M175 121V52.75H223.75L243.25 72.25V121Z"/>
+</g>
+<path d="M223.75 52.75H243.25V72.25Z" fill="#f4ddd0"/>
+<path d="M223.75 52.75H243.25V72.25Z" fill="url(#max-corner-hatch)"/>
+<g fill="none" stroke="#203c54" stroke-width="1.2">
+<path d="M22 121H106M22 121V39M22 43H61L100 82V121"/>
+<path d="M175 121H259M175 121V39M175 43H214L253 82V121"/>
+</g>
+<g fill="none" stroke="#234a6e" stroke-width="1.3" stroke-dasharray="4 3">
+<path d="M22 82H61V121"/>
+<path d="M175 52.75H243.25V121"/>
+</g>
+<path d="M253 53L239 58" stroke="#923c20" stroke-width="1.2"/>
+<g fill="#182e42" font-family="Segoe UI, sans-serif" font-size="13.5">
+<text x="16" y="22" font-weight="700">k = 1</text>
+<text x="173" y="22" font-weight="700">k = 7/4</text>
+<text x="10" y="36">h</text><text x="163" y="36">h</text>
+<text x="9" y="48">2</text><text x="162" y="48">2</text>
+<text x="9" y="87">1</text>
+<text x="57" y="137">1</text><text x="96" y="137">2</text>
+<text x="110" y="125">g</text><text x="263" y="125">g</text>
+<text x="249" y="137">2</text>
+<text x="77" y="54">g + h = 3</text>
+<text x="258" y="51" fill="#763215">cut</text>
+</g>
+</svg>
+<figcaption>The dashed edges mark the deadline k. Count the solid blue area. The hatched corner of the right square falls past g + h = 3.</figcaption>
+</figure>
+
+<ol>
+<li><strong>Up to the first cutoff.</strong> The square’s far corner (k,k) is allowed when 2k ≤ 3. So from 0 to 3/2 its full area k² counts.</li>
+<li><strong>After the first cutoff.</strong> From 3/2 to 2, the line g + h = 3 meets each far edge at 3 − k on that edge’s axis. The removed right triangle has legs k − (3 − k) = 2k − 3. Subtract half the square of that leg.</li>
+<li><strong>At the ends.</strong> Below zero the probability is 0. At 2 or higher it is 1 because every allowed pair fits.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Deadline k</th>
+<th>F<sub>K</sub>(k) = density × kept area</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ≤ k ≤ 3/2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>2</mn><msup><mi>k</mi><mn>2</mn></msup></mrow><mn>7</mn></mfrac></math></td>
+</tr>
+<tr>
+<td>3/2 ≤ k ≤ 2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>2</mn><msup><mi>k</mi><mn>2</mn></msup><mo>−</mo><msup><mrow><mo>(</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow><mn>7</mn></mfrac></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Boundary checks.</strong> At 0 the first formula gives 0. At 3/2 both give 9/14 because the cut triangle has zero area. At 2 the second gives (8 − 1)/7 = 1. If asked for the PDF, differentiate inside each interval. The slopes are 4k/7 and (12 − 4k)/7, respectively, and the density is zero outside [0,2].</p>
+<details>
+<summary>Check · Find the chance both delays are at most 7/4 seconds.</summary>
+<p>The square has area 49/16. Each cut leg is 2(7/4) − 3 = 1/2, so the cut area is 1/8. Multiply the kept area by 2/7 to get <strong>47/56</strong>.</p>
+</details>
+<p><em>Lecture 7 §III.C.1 (pp. 9–10), Theorems 6.6–6.7. The delay model, diagram and check are original.</em></p>
+<p class="blurt">Write the max and min CDF rules and the independent convolution recipe. For a dependent max, sketch the deadline square and mark where it first hits the support edge. For a dependent sum, sketch the joint region and mark the g limits of the line g + h = k.</p>
 <details>
 <summary>Check 1 · G and H are independent Exponential(1). Find the PDF of K = G + H and P[K ≤ 1].</summary>
 <p>f<sub>K</sub>(k) = ∫<sub>0</sub><sup>k</sup> e<sup>−g</sup> e<sup>−(k−g)</sup> dg = k e<sup>−k</sup> for k ≥ 0. The limits are 0 to k because both factors must be non-zero. P[K ≤ 1] = 1 − 2e<sup>−1</sup> ≈ 0.264.</p>
@@ -1055,8 +1130,8 @@ figure.clt-figure svg { min-width: 0 }
 <summary>Check 2 · Three independent Uniform(0,1) bulbs. P[the longest-lived lasts at most 0.8]? P[the first failure comes after 0.8]?</summary>
 <p>Max: 0.8³ = 0.512. Min: P[all &gt; 0.8] = 0.2³ = 0.008.</p>
 </details>
-<blockquote class="trapbox">
-<p class="trapbox"><strong>Exam trap.</strong> Writing F<sub>min</sub>(w) = F<sub>G</sub>(w)F<sub>H</sub>(w) is the most common error (Discussion 9 says "NOT THE SAME FOR THE MINIMUM"). And in a convolution, the limits are the overlap, not the full range of either variable.</p>
+<blockquote>
+<p><strong>Exam traps.</strong> For a dependent maximum, multiply the density by the area inside both the deadline square and the support when the density is constant. Keep the joint CDF for dependent variables. Writing F<sub>min</sub>(w) = F<sub>G</sub>(w)F<sub>H</sub>(w) is the most common error (Discussion 9 says "NOT THE SAME FOR THE MINIMUM"). And in a convolution, the limits are the overlap, not the full range of either variable.</p>
 </blockquote>
 <p><em>Lecture 7 §III.C (pp. 9–14), Theorems 6.6–6.7. HW 11. Discussion 9.</em></p>
 <h2 id="b5">5 · Sums of many: mean and variance</h2>
@@ -2239,7 +2314,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td _="≥" _wzxhzdk:999_H="&#124;H" c="c" μ_wzxhzdk:997_H_wzxhzdk:998_wzxhzdk:1000_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td _="≥" _wzxhzdk:1001_H="&#124;H" c="c" μ_wzxhzdk:999_H_wzxhzdk:1000_wzxhzdk:1002_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
 <td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -3166,6 +3241,9 @@ const quiz = [
   ["In the block 4 joint model, 0 ≤ g ≤ 2, 0 ≤ h ≤ 1 and h ≤ g. Which g values can give K = G + H = 2.5?",
     ["0.5 to 2", "1.25 to 2", "1.5 to 2"], 2,
     "Set h = 2.5 − g. The condition h ≤ 1 forces g ≥ 1.5, which also meets g ≥ 1.25 from h ≤ g. The cap on g then gives the range 1.5 to 2.", "b4-dependent-sum"],
+  ["In the block 4 delay model, both readings run from 0 to 2 and g + h ≤ 3. At what deadline k does the square’s far corner first reach the slanted support edge?",
+    ["1", "1.5", "2"], 1,
+    "At the square’s far corner, g = h = k. Set 2k = 3 to get 1.5. Any larger k up to 2 loses a triangular corner.", "b4-dependent-max"],
 ];
 
 const trialProbability = 1 / 3;
