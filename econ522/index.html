@@ -363,7 +363,10 @@ input[type=radio]{accent-color:var(--accent)}
   </section>
   <section class="view" id="v-lesson" aria-labelledby="lesson-title">
     <h1 id="lesson-title">The lesson from zero</h1>
-    <h2 id="exam">What the final is</h2>
+    <p><em>Claude lane, A2c (2026-12-05 05:36). B0–B10 are all full blocks (B8–B10 compact). Written for a reader who has never taken macro. Slide
+references look like [ch11 p15]: chapter 11 lecture slides, page 15 of the PDF. HW numbers are the course's
+"HW for Final" list, which uses the 5th edition of the textbook.</em></p>
+<h2 id="exam">What the final is</h2>
 <table>
 <thead>
 <tr>
@@ -544,9 +547,8 @@ interest rate, the interest rate moves spending and output, and output moves inf
 </ul>
 <h3 id="the-exact-facts">The exact facts</h3>
 <p><strong>1. Short-run output Ỹ ("Y-tilde")</strong> = the percentage gap between actual and potential output [ch9 p6]:</p>
-<blockquote>
-<p>Ỹ<sub>t</sub> = (Y<sub>t</sub> − Ȳ<sub>t</sub>) / Ȳ<sub>t</sub></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>Y</mi><mi>t</mi></msub><mo>−</mo><msub><mi>Ȳ</mi><mi>t</mi></msub></mrow><msub><mi>Ȳ</mi><mi>t</mi></msub></mfrac></mrow></math>
+
 <ul>
 <li>Ỹ &gt; 0: a <strong>boom</strong> (producing above normal). Ỹ &lt; 0: output is below potential. Ỹ = 0: the economy is at potential.</li>
 <li>Ỹ is a <strong>percentage</strong>, not dollars. US Ỹ has mostly stayed between −4% and +4% since 1950 [ch9 p8].</li>
@@ -569,14 +571,13 @@ interest rate, the interest rate moves spending and output, and output moves inf
 
 <p><strong>2. Okun's law</strong> links output to jobs [ch9 p22–23]. The <strong>natural rate of unemployment ū</strong> is the long-run normal
 rate. <strong>Cyclical unemployment</strong> is u − ū.</p>
-<blockquote>
-<p>u<sub>t</sub> − ū = −½ Ỹ<sub>t</sub></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>u</mi><mi>t</mi></msub><mo>−</mo><mi>ū</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Ỹ</mi><mi>t</mi></msub></mrow></math>
+
 <p>Every 2 percentage points of lost output adds about 1 point of extra unemployment.</p>
 <p><strong>3. The Fisher equation</strong> separates two kinds of interest rate [ch12 p7]:</p>
-<blockquote>
-<p>i<sub>t</sub> = R<sub>t</sub> + π<sub>t</sub> &nbsp;&nbsp;so&nbsp;&nbsp; R<sub>t</sub> = i<sub>t</sub> − π<sub>t</sub></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>=</mo><msub><mi>R</mi><mi>t</mi></msub><mo>+</mo><msub><mi>π</mi><mi>t</mi></msub></mrow></math>
+
+<p>So <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><msub><mi>i</mi><mi>t</mi></msub><mo>−</mo><msub><mi>π</mi><mi>t</mi></msub></mrow></math>.</p>
 <ul>
 <li><strong>i = nominal interest rate</strong>: the rate you see posted at the bank.</li>
 <li><strong>π (pi) = inflation</strong>: the percent rise in the overall price level per year.</li>
@@ -585,9 +586,9 @@ rate. <strong>Cyclical unemployment</strong> is u − ū.</p>
   by the same amount. <em>That is the only reason the Fed can control the real rate.</em></li>
 </ul>
 <p><strong>4. The Phillips curve</strong> links output to inflation [ch12 p20, p23]:</p>
-<blockquote>
-<p>π<sub>t</sub> = π<sub>t−1</sub> + v̄ Ỹ<sub>t</sub> + ō &nbsp;&nbsp;or&nbsp;&nbsp; Δπ<sub>t</sub> = v̄ Ỹ<sub>t</sub> + ō</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><msub><mi>π</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub><mo>+</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>
+
+<p>Equivalently, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>Δ</mi><msub><mi>π</mi><mi>t</mi></msub></mrow><mo>=</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>.</p>
 <ul>
 <li>Δπ ("change in inflation") = this year's inflation minus last year's.</li>
 <li>With ō = 0, a positive gap makes inflation <strong>rise</strong> and a negative gap makes it <strong>fall</strong>. The gap affects the change in inflation. Start with last year’s inflation to find this year’s inflation.</li>
@@ -739,18 +740,20 @@ government purchases, exports, minus imports). The model makes each piece a shar
 </table>
 <p><strong>The IS curve</strong> [ch11 p13–15]. Divide Y = C + I + G + EX − IM by Ȳ, substitute the shares, and subtract 1 from
 both sides (Y/Ȳ − 1 is exactly Ỹ):</p>
-<blockquote>
-<p>Ỹ<sub>t</sub> = ā − b̄(R<sub>t</sub> − r̄), &nbsp;&nbsp; where &nbsp; ā = ā<sub>c</sub> + ā<sub>i</sub> + ā<sub>g</sub> + ā<sub>ex</sub> − ā<sub>im</sub> − 1</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>=</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mrow><mo>(</mo><msub><mi>R</mi><mi>t</mi></msub><mo>−</mo><mi>r̄</mi><mo>)</mo></mrow></mrow></math>
+
+<p>where</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ā</mi><mo>=</mo><msub><mi>ā</mi><mi>c</mi></msub><mo>+</mo><msub><mi>ā</mi><mi>i</mi></msub><mo>+</mo><msub><mi>ā</mi><mi>g</mi></msub><mo>+</mo><msub><mi>ā</mi><mi>ex</mi></msub><mo>−</mo><msub><mi>ā</mi><mi>im</mi></msub><mo>−</mo><mn>1</mn></mrow></math>
+
 <ul>
 <li><strong>ā = the aggregate demand shock.</strong> Normally ā = 0. Anything that raises desired spending at a given R raises ā.</li>
 <li><strong>b̄ = how strongly spending reacts to the interest rate.</strong> Larger b̄ → <strong>flatter</strong> IS curve [ch11 p20–21].</li>
 <li>When ā = 0 and R = r̄, Ỹ = 0: the economy is at potential.</li>
 </ul>
 <p><strong>Solved for R</strong> (to draw it with R on the vertical axis):</p>
-<blockquote>
-<p>R<sub>t</sub> = r̄ + ā/b̄ − (1/b̄) Ỹ<sub>t</sub> &nbsp;&nbsp; slope = −1/b̄</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>R</mi><mi>t</mi></msub><mo>=</mo><mi>r̄</mi><mo>+</mo><mfrac><mi>ā</mi><mi>b̄</mi></mfrac><mo>−</mo><mfrac><mn>1</mn><mi>b̄</mi></mfrac><msub><mi>Ỹ</mi><mi>t</mi></msub></mrow></math>
+
+<p>The slope is <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mfrac><mn>1</mn><mi>b̄</mi></mfrac></mrow></math>.</p>
 <p><strong>Move along or shift?</strong> [ch11 p18, p24] A change in <strong>R</strong> is a <strong>movement along</strong> the IS curve. A change in
 <strong>anything else</strong> (ā<sub>c</sub>, ā<sub>i</sub>, ā<sub>g</sub>, ā<sub>ex</sub>, ā<sub>im</sub>, r̄) <strong>shifts</strong> it.</p>
 <figure>
@@ -992,10 +995,12 @@ along the bottom, it is a <strong>horizontal line</strong>.</p>
   <strong>R = r̄ + ā/b̄</strong> (from <a href="#b1">B1</a>) [p14–15].</li>
 </ul>
 <p><strong>3. The Phillips curve</strong> [p19–23]:</p>
-<blockquote>
-<p>π<sub>t</sub> = π<sup>e</sup><sub>t</sub> + v̄Ỹ<sub>t</sub> + ō, &nbsp; with <strong>adaptive expectations</strong> π<sup>e</sup><sub>t</sub> = π<sub>t−1</sub> &nbsp; ⟹ &nbsp;
-π<sub>t</sub> = π<sub>t−1</sub> + v̄Ỹ<sub>t</sub> + ō, &nbsp; i.e. &nbsp; <strong>Δπ<sub>t</sub> = v̄Ỹ<sub>t</sub> + ō</strong></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><msubsup><mi>π</mi><mi>t</mi><mi>e</mi></msubsup><mo>+</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>
+
+<p>With <strong>adaptive expectations</strong>, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msubsup><mi>π</mi><mi>t</mi><mi>e</mi></msubsup><mo>=</mo><msub><mi>π</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub></mrow></math>, so</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><msub><mi>π</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub><mo>+</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>
+
+<p>Equivalently, <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>Δ</mi><msub><mi>π</mi><mi>t</mi></msub></mrow><mo>=</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>.</p>
 <ul>
 <li>Adaptive expectations: firms expect this year's inflation to equal last year's, so they adjust slowly [p19].</li>
 <li>The ch 12 Phillips graph puts <strong>Δπ</strong> (the change in inflation) up the side and Ỹ along the bottom: an upward line
@@ -1382,9 +1387,11 @@ period's Ỹ and π [ch13 p2–18].</p>
 <p><strong>1. The policy rule</strong> [p4]: <strong>R<sub>t</sub> − r̄ = m̄(π<sub>t</sub> − π̄)</strong>. m̄ &gt; 0 measures how aggressively the Fed
 fights inflation. π̄ is the Fed's inflation target.</p>
 <p><strong>2. AD</strong>: put the rule into the IS curve Ỹ<sub>t</sub> = ā − b̄(R<sub>t</sub> − r̄) [p5]:</p>
-<blockquote>
-<p><strong>Ỹ<sub>t</sub> = ā − b̄m̄(π<sub>t</sub> − π̄)</strong> &nbsp;&nbsp; or, solved for π: &nbsp; π<sub>t</sub> = π̄ + (ā − Ỹ<sub>t</sub>)/(b̄m̄)</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>=</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mi>m̄</mi><mrow><mo>(</mo><msub><mi>π</mi><mi>t</mi></msub><mo>−</mo><mi>π̄</mi><mo>)</mo></mrow></mrow></math>
+
+<p>Solved for inflation,</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><mi>π̄</mi><mo>+</mo><mfrac><mrow><mi>ā</mi><mo>−</mo><msub><mi>Ỹ</mi><mi>t</mi></msub></mrow><mrow><mi>b̄</mi><mi>m̄</mi></mrow></mfrac></mrow></math>
+
 <ul>
 <li>Slope −1/(b̄m̄). A more aggressive Fed (larger m̄) makes AD <strong>flatter</strong> [p10].</li>
 <li><strong>Move along AD:</strong> inflation changes and the rule responds [p6–7, p9].</li>
@@ -1457,9 +1464,8 @@ fights inflation. π̄ is the Fed's inflation target.</p>
 </figure>
 
 <p><strong>3. AS</strong> [p12–14]:</p>
-<blockquote>
-<p><strong>π<sub>t</sub> = π<sub>t−1</sub> + v̄Ỹ<sub>t</sub> + ō</strong></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><msub><mi>π</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub><mo>+</mo><mi>v̄</mi><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>+</mo><mi>ō</mi></mrow></math>
+
 <ul>
 <li>An upward line with slope v̄. At Ỹ = 0 it passes through <strong>π<sub>t−1</sub> + ō</strong>.</li>
 <li><strong>Shift AS:</strong> last period's inflation π<sub>t−1</sub> (which is this period's expected inflation) and price shocks ō
@@ -1468,14 +1474,17 @@ fights inflation. π̄ is the Fed's inflation target.</p>
 <p><strong>4. Steady state</strong> [p16–17]: no shocks (ā = 0, ō = 0) and constant inflation. The AS curve then forces Ỹ = 0, and
 the AD curve then forces π = π̄. So the steady state is <strong>Ỹ = 0 and π = π̄</strong>.</p>
 <p><strong>5. Solving one period</strong> (two equations, two unknowns). Put AD into AS and solve for π:</p>
-<blockquote>
-<p>π<sub>t</sub> = [π<sub>t−1</sub> + v̄ā + v̄b̄m̄π̄ + ō] / (1 + v̄b̄m̄), &nbsp; then &nbsp; Ỹ<sub>t</sub> = ā − b̄m̄(π<sub>t</sub> − π̄)</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>π</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>π</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub><mo>+</mo><mi>v̄</mi><mi>ā</mi><mo>+</mo><mi>v̄</mi><mi>b̄</mi><mi>m̄</mi><mi>π̄</mi><mo>+</mo><mi>ō</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>v̄</mi><mi>b̄</mi><mi>m̄</mi></mrow></mfrac></mrow></math>
+
+<p>Then use the AD equation.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>=</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mi>m̄</mi><mrow><mo>(</mo><msub><mi>π</mi><mi>t</mi></msub><mo>−</mo><mi>π̄</mi><mo>)</mo></mrow></mrow></math>
+
 <p><strong>Fast "gap" version</strong> of the same algebra (5th-ed instructor's manual, ch 13 ex 16). Call gap = π − π̄, using the
 target in force <em>now</em>:</p>
-<blockquote>
-<p>gap<sub>t</sub> = (gap<sub>t−1</sub> + v̄ā + ō) / (1 + v̄b̄m̄), &nbsp; Ỹ<sub>t</sub> = ā − b̄m̄ × gap<sub>t</sub></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>gap</mi><mi>t</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>gap</mi><mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></mi></msub><mo>+</mo><mi>v̄</mi><mi>ā</mi><mo>+</mo><mi>ō</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>v̄</mi><mi>b̄</mi><mi>m̄</mi></mrow></mfrac></mrow></math>
+
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>Ỹ</mi><mi>t</mi></msub><mo>=</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mi>m̄</mi><mo>×</mo><msub><mi>gap</mi><mi>t</mi></msub></mrow></math>
+
 <p>With no shocks, the inflation gap shrinks by the same fraction every period. So the economy moves back fastest
 when it is furthest away [p25].</p>
 <p><strong>6. The three events</strong> [p19–37]. All numbers below use b̄ = 2, m̄ = 1, v̄ = ½, r̄ = 2% and π̄ = 2%. Then
@@ -2212,9 +2221,8 @@ textbook; the others are in the 5th-ed instructor's manual, ch 13 exercises.</p>
 </figure>
 
 <p><strong>When the policy rule works:</strong> It sets the real policy rate by R<sup>ff</sup> − r̄ = m̄(π − π̄), where <strong>m̄</strong> measures the Fed's response to inflation and <strong>π̄</strong> is its target. Add the premium to get R − r̄ = m̄(π − π̄) + f̄. Substitute into IS:</p>
-<blockquote>
-<p><strong>Ỹ = ā − b̄f̄ − b̄m̄(π − π̄)</strong></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Ỹ</mi><mo>=</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mi>f̄</mi><mo>−</mo><mi>b̄</mi><mi>m̄</mi><mrow><mo>(</mo><mi>π</mi><mo>−</mo><mi>π̄</mi><mo>)</mo></mrow></mrow></math>
+
 <p>At each inflation rate, the new demand term <strong>ā − b̄f̄</strong> gives the horizontal shift in AD relative to ā = f̄ = 0. A housing bust and rising risk premium push AD left together. With the Fed still able to follow the rule, actual inflation and output fall on impact. In later periods lower inherited inflation shifts AS down. [ch14 pp9–13]</p>
 <p><strong>When nominal cuts run out:</strong> The <strong>zero lower bound</strong> (ZLB) is the floor <strong>i = 0</strong> in these problems. There <strong>R<sup>ff</sup> = −πᵉ</strong> and <strong>R = f̄ − πᵉ</strong>. <strong>Deflation</strong> means overall prices are falling (π &lt; 0). <strong>Disinflation</strong> means inflation is declining, so prices can still be rising. At a fixed i and f̄, falling expected inflation raises R. With zero premium, i = 0 and πᵉ = 3%, R = −3%. At πᵉ = −2%, R = +2%. If a project earns an extra <strong>1%</strong> from an extra unit of capital (<strong>MPK</strong>, marginal product of capital), the project is worth financing in the first case and gets shelved in the second. The lecture calls the weak-investment case at the floor a <strong>liquidity trap</strong>. [ch14 pp14–18]</p>
 <h3 id="how-to-answer-this-kind-of-question_4">How to answer this kind of question</h3>
@@ -2618,9 +2626,9 @@ textbook; the others are in the 5th-ed instructor's manual, ch 13 exercises.</p>
 </tbody>
 </table>
 <p><strong>The multiplier</strong> [ch11 p31–35]. If consumption also responds to the gap, C/Ȳ = ā<sub>c</sub> + x̄Ỹ with 0 &lt; x̄ &lt; 1, then</p>
-<blockquote>
-<p><strong>Ỹ = [1/(1 − x̄)] × [ā − b̄(R − r̄)]</strong> &nbsp; (the multiplier times the original IS curve)</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>Ỹ</mi><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>−</mo><mi>x̄</mi></mrow></mfrac><mo>×</mo><mrow><mo>(</mo><mi>ā</mi><mo>−</mo><mi>b̄</mi><mrow><mo>(</mo><mi>R</mi><mo>−</mo><mi>r̄</mi><mo>)</mo></mrow><mo>)</mo></mrow></mrow></math>
+
+<p>Multiply the original IS curve by the spending multiplier.</p>
 <p>Solved for R, the slope is −(1 − x̄)/b̄. That is smaller in size than −1/b̄, so the IS curve is <strong>flatter</strong> (HW ex 8): a change in R now moves output more, because the first fall in investment also cuts income and then consumption.</p>
 <p><strong>Investment</strong> [ch11 p36–38]. I/Ȳ = ā<sub>i</sub> − b̄(R − r̄). At the firm level, investment depends mainly on two things: the <strong>gap between R and the MPK r̄</strong>, and <strong>cash flow</strong>, the money a firm earns from its own sales that it can invest without borrowing. The return on capital is the MPK minus depreciation. Corporate income taxes, investment tax credits and depreciation allowances also change it [p37]. Borrowing costs more than spending your own cash flow because of <strong>agency problems</strong>: the lender knows less than the borrower (<em>asymmetric information</em>) [p38].</p>
 <ul>
@@ -2826,14 +2834,13 @@ textbook; the others are in the 5th-ed instructor's manual, ch 13 exercises.</p>
 </ul>
 <h3 id="the-exact-facts_7">The exact facts</h3>
 <p><strong>1. The policy rule in nominal terms</strong> [ch13 p39]. Put the rule R<sub>t</sub> − r̄ = m̄(π<sub>t</sub> − π̄) into the Fisher equation i<sub>t</sub> = R<sub>t</sub> + π<sub>t</sub>:</p>
-<blockquote>
-<p><strong>i<sub>t</sub> = r̄ + π<sub>t</sub> + m̄(π<sub>t</sub> − π̄)</strong></p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>=</mo><mi>r̄</mi><mo>+</mo><msub><mi>π</mi><mi>t</mi></msub><mo>+</mo><mi>m̄</mi><mrow><mo>(</mo><msub><mi>π</mi><mi>t</mi></msub><mo>−</mo><mi>π̄</mi><mo>)</mo></mrow></mrow></math>
+
 <p>A 1-point rise in π raises i by <strong>1 + m̄</strong> points, so R rises by m̄ &gt; 0. That is the Taylor principle. (The course uses current inflation in the Fisher equation here.)</p>
 <p><strong>2. The Taylor rule</strong> [ch14 p19–22; ch13 p47] also responds to the output gap:</p>
-<blockquote>
-<p><strong>i<sub>t</sub> = r̄ + π<sub>t</sub> + ½(π<sub>t</sub> − π̄) + ½Ỹ<sub>t</sub></strong>, with r̄ = 2% and π̄ = 2% in the textbook's version</p>
-</blockquote>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>i</mi><mi>t</mi></msub><mo>=</mo><mi>r̄</mi><mo>+</mo><msub><mi>π</mi><mi>t</mi></msub><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><msub><mi>π</mi><mi>t</mi></msub><mo>−</mo><mi>π̄</mi><mo>)</mo></mrow><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>Ỹ</mi><mi>t</mi></msub></mrow></math>
+
+<p>The textbook uses <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r̄</mi><mo>=</mo><mn>2</mn><mo>%</mo></mrow></math> and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π̄</mi><mo>=</mo><mn>2</mn><mo>%</mo></mrow></math>.</p>
 <p>The 6th-edition instructor's manual also mentions a version with r̄ = 1%. In real terms the rule is R<sub>t</sub> − r̄ = m̄(π<sub>t</sub> − π̄) + n̄Ỹ<sub>t</sub> with m̄ = n̄ = ½; <a href="#b3">B3</a> self-check 4 derives the AD curve for it. The ch 14 chart [p20] compares the rule with the actual fed funds rate from 2000 to 2023. The rule went <strong>below zero</strong> in 2009 and 2020, while the actual rate sat near zero, the floor from <a href="#b4">B4</a>. In 2021–22 the rule called for far higher rates than the Fed set, until the Fed began raising rates in 2022. From about 2001 to 2006 the actual rate ran below the rule, which may have helped inflate the housing bubble; the 6th-ed instructor's manual (ch 14) adds that looser lending standards probably mattered more.</p>
 <p><strong>3. Inflation-output loops</strong> [ch13 p41–42]. Plot inflation (vertical axis) against output (horizontal axis) year by year. After a shock the economy moves in <strong>counterclockwise loops</strong>: positive short-run output makes inflation rise, and higher inflation makes the Fed reduce output.</p>
 <p><strong>4. Expectations</strong> [ch13 p49–55]</p>
@@ -3961,7 +3968,7 @@ new ResizeObserver(entries => {
   document.documentElement.style.setProperty("--bar-height", Math.ceil(entries[0].target.getBoundingClientRect().height + 10) + "px");
 }).observe($(".bar"));
 
-const stepRows = $$("#sched li");
+const stepRows = $$("#sched li, #sittings li");
 const completed = store.get("completed", {});
 let studyStarted = store.get("study-start", 0);
 let mockEnd = store.get("mock-end", 0);
@@ -4008,7 +4015,7 @@ function tick() {
     ? Math.floor(untilExam / 1440) + "d " + Math.floor(untilExam / 60) % 24 + "h " + untilExam % 60 + "m"
     : "Exam time reached";
   const minutes = studyStarted ? Math.floor((now - studyStarted) / 60_000) : -1;
-  const current = schedule.findIndex(([, , , start, end]) => minutes >= start && minutes < end);
+  const current = schedule.findIndex(([, , , start, end]) => start !== null && minutes >= start && minutes < end);
   const next = schedule.findIndex((_, i) => !completed[i]);
   for (const [i, row] of stepRows.entries()) {
     row.classList.toggle("now", current === i);
@@ -4031,8 +4038,10 @@ function tick() {
     bar.href = "#v-quiz";
     bar.textContent = "Plan complete · Review quiz";
   }
-  $("#resume").href = next < 0 ? "#v-quiz" : schedule[next][2];
-  $("#resume").textContent = next < 0 ? "Review the quiz" : done ? "Continue the lesson" : "Start the lesson";
+  const nextRow = schedule[next];
+  const resumeLabel = nextRow?.[3] === null ? "Continue to practice" : done ? "Continue the lesson" : "Start the lesson";
+  $("#resume").href = nextRow?.[2] ?? "#v-quiz";
+  $("#resume").textContent = nextRow ? resumeLabel : "Review the quiz";
   const seconds = Math.max(0, Math.ceil((mockEnd - now) / 1000));
   $("#mock-clock").hidden = !mockEnd;
   $("#mock-start").disabled = seconds > 0;
@@ -4166,10 +4175,12 @@ const choice = $("#lab-choice");
 if (choice) {
   const reveal = $("#lab-reveal");
   const panels = $$("[data-lab-answer]");
+  const showLabel = reveal.textContent;
+  const hideLabel = reveal.dataset.hideLabel ?? "Hide graph and steps";
   function toggleLab(open) {
     for (const panel of panels) panel.hidden = !open || panel.dataset.labAnswer !== choice.value;
     reveal.setAttribute("aria-expanded", open);
-    reveal.textContent = open ? "Hide graph and steps" : "Show graph and steps";
+    reveal.textContent = open ? hideLabel : showLabel;
   }
   choice.addEventListener("change", () => toggleLab(false));
   reveal.addEventListener("click", () => toggleLab(reveal.getAttribute("aria-expanded") === "false"));

@@ -499,9 +499,14 @@ input[type=radio]{accent-color:var(--accent)}
 <p>You want the fixed average μ_G of a process, such as the mean time a machine takes. You can observe only n runs. Build an interval around their average. Collect a fresh sample in the same way and the interval moves. <strong>Coverage</strong> is the fraction of intervals that capture the fixed mean in the long run.</p>
 <h3 id="facts-and-recipe_1">Facts and recipe</h3>
 <ol>
-<li><strong>Find the center and scale.</strong> Mₙ(G) = (G₁ + ⋯ + Gₙ)/n. For i.i.d. observations with finite variance, E[Mₙ(G)] = μ_G and Var[Mₙ(G)] = σ_G²/n. The standard deviation of the sample mean, called its <strong>standard error</strong>, is σ_G/√n. To see the n, add the n variances in the sum and then divide by n² when taking the mean.</li>
-<li><strong>Choose the coverage claim.</strong> Let α be the allowed miss rate, such as 0.05 for 95% coverage. A Gaussian distribution is a normal, bell-shaped distribution. Its standard form has mean 0 and variance 1. Its 97.5th percentile z₀.₉₇₅ is about 1.96, leaving 2.5% in each tail.</li>
-<li><strong>Make the endpoints.</strong> Let m be the observed value of Mₙ(G) and w be the half-width. Report [m − w, m + w] in the original units and state the assumptions that justify it.</li>
+<li>
+<p><strong>Find the center and scale.</strong> Take the average of the observations. For i.i.d. observations with finite variance, the sample mean has mean μ_G, and its standard deviation is the <strong>standard error</strong>. The variance divides by n because you add n variances in the numerator and then divide by n².</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><msub><mi>M</mi><mi>n</mi></msub><mrow><mo>(</mo><mi>G</mi><mo>)</mo></mrow></mrow><mo>=</mo><mfrac><mrow><msub><mi>G</mi><mi><mn>1</mn></mi></msub><mo>+</mo><mo>⋯</mo><mo>+</mo><msub><mi>G</mi><mi>n</mi></msub></mrow><mi>n</mi></mfrac></mrow></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mrow><mi>Var</mi><mo>[</mo><mrow><msub><mi>M</mi><mi>n</mi></msub><mrow><mo>(</mo><mi>G</mi><mo>)</mo></mrow></mrow><mo>]</mo></mrow><mo>=</mo><mfrac><msup><msub><mi>σ</mi><mi>G</mi></msub><mn>2</mn></msup><mi>n</mi></mfrac></mrow></math></p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>SE</mi><mo>=</mo><mfrac><msub><mi>σ</mi><mi>G</mi></msub><msqrt><mi>n</mi></msqrt></mfrac></mrow></math>
+2. <strong>Choose the coverage claim.</strong> Let α be the allowed miss rate, such as 0.05 for 95% coverage. A Gaussian distribution is a normal, bell-shaped distribution. Its standard form has mean 0 and variance 1. Its 97.5th percentile z₀.₉₇₅ is about 1.96, leaving 2.5% in each tail.
+3. <strong>Make the endpoints.</strong> Let m be the observed value of Mₙ(G) and w be the half-width. Report [m − w, m + w] in the original units and state the assumptions that justify it.</p>
+</li>
 </ol>
 <table>
 <thead>
@@ -1086,13 +1091,44 @@ input[type=radio]{accent-color:var(--accent)}
 <li>End with the exact statement, and box it.</li>
 </ol>
 <h3 id="three-model-proofs">Three model proofs</h3>
-<p><strong>P1 · Chebyshev from Markov</strong> (Lecture 9 p. 5). <em>Claim:</em> for c &gt; 0, P[|G − μ_G| ≥ c] ≤ Var[G]/c².</p>
+<figure>
+<svg viewBox="0 0 320 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="proof-flow-title proof-flow-desc">
+<title id="proof-flow-title">Four steps from the Chebyshev event to its probability bound</title>
+<desc id="proof-flow-desc">Assume finite variance and positive c. Square the deviation to define a nonnegative W. The events with thresholds c and c squared are equal. Apply Markov to W and use its mean, the variance of G.</desc>
+<g fill="#f0f7ff" stroke="#355e87" stroke-width="1.5">
+<rect x="14" y="4" width="292" height="49" rx="8"/>
+<rect x="14" y="80" width="292" height="49" rx="8"/>
+<rect x="14" y="156" width="292" height="49" rx="8"/>
+<rect x="14" y="232" width="292" height="73" rx="8"/>
+</g>
+<path d="M160 55v19l-4-6m4 6l4-6M160 131v19l-4-6m4 6l4-6M160 207v19l-4-6m4 6l4-6" fill="none" stroke="#355e87" stroke-width="2"/>
+<g fill="#13283d" font-family="Segoe UI, sans-serif" font-size="15" text-anchor="middle">
+<text x="160" y="24" font-weight="700">1. Check the assumptions</text>
+<text x="160" y="44">Finite variance and c &gt; 0</text>
+<text x="160" y="100" font-weight="700">2. Square the deviation</text>
+<text x="160" y="120">W = (G − μ<tspan baseline-shift="sub" font-size="11">G</tspan>)² ≥ 0</text>
+<text x="160" y="176" font-weight="700">3. Rewrite the same event</text>
+<text x="160" y="196">|G − μ<tspan baseline-shift="sub" font-size="11">G</tspan>| ≥ c exactly when W ≥ c²</text>
+<text x="160" y="253" font-weight="700">4. Apply Markov to W</text>
+<text x="160" y="274">P[W ≥ c²] ≤ E[W] ÷ c²</text>
+<text x="160" y="294">E[W] is Var[G]</text>
+</g>
+</svg>
+<figcaption>Use the squared deviation so Markov applies. The event stays the same and its bound becomes variance divided by c². (Lecture 9, p. 5.)</figcaption>
+</figure>
+
+<p><strong>P1 · Chebyshev from Markov</strong> (Lecture 9 p. 5). Let G have finite variance and let c &gt; 0. Then</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>|</mo><mi>G</mi><mo>−</mo><msub><mi>μ</mi><mi>G</mi></msub><mo>|</mo><mo>≥</mo><mi>c</mi><mo>]</mo><mo>≤</mo><mfrac><mrow><mi>Var</mi><mo>[</mo><mi>G</mi><mo>]</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></math>
+
 <ol>
 <li>Let W = (G − μ_G)². W is never negative, so Markov applies to it.</li>
 <li>For c &gt; 0, |G − μ_G| ≥ c is the same event as W ≥ c².</li>
-<li>Markov gives P[W ≥ c²] ≤ E[W]/c² = Var[G]/c², because E[W] is the definition of Var[G].</li>
+<li>
+<p>Markov gives the bound below. E[W] equals Var[G] by definition.</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>W</mi><mo>≥</mo><msup><mi>c</mi><mn>2</mn></msup><mo>]</mo><mo>≤</mo><mfrac><mrow><mi>E</mi><mo>[</mo><mi>W</mi><mo>]</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><mrow><mi>Var</mi><mo>[</mo><mi>G</mi><mo>]</mo></mrow><msup><mi>c</mi><mn>2</mn></msup></mfrac></mrow></math></p>
+</li>
 </ol>
-<p><strong>P2 · The best constant is the mean</strong> (Lecture 10 p. 2). <em>Claim:</em> the constant ĝ that minimizes e(ĝ) = E[(G − ĝ)²] is μ_G, and the minimum is Var[G].</p>
+<p><strong>P2 · The best constant is the mean</strong> (Lecture 10 p. 2). Assume E[G²] is finite. The constant ĝ that minimizes e(ĝ) = E[(G − ĝ)²] is μ_G, and the minimum is Var[G].</p>
 <ol>
 <li>Expand: e(ĝ) = E[G²] − 2ĝμ_G + ĝ².</li>
 <li>Differentiate and set to zero: −2μ_G + 2ĝ = 0, so ĝ = μ_G. The second derivative is 2 &gt; 0, so this is a minimum.</li>
@@ -1111,7 +1147,7 @@ input[type=radio]{accent-color:var(--accent)}
 </details>
 <details>
 <summary>Proof check B5b.2 · Show that the best line's error is orthogonal to H: E[H(G − aH − b)] = 0 at the best a and b. (Lecture 10 p. 6)</summary>
-<p>Expand: E[GH] − aE[H²] − bμ_H. Substitute b = μ_G − aμ_H: E[GH] − aE[H²] − μ_Gμ_H + aμ_H² = Cov[G,H] − aVar[H]. With a = Cov[G,H]/Var[H], this is 0. The error also has mean μ_G − aμ_H − b = 0.</p>
+<p>Assume G and H have finite second moments. If Var[H] = 0, H is constant and orthogonality follows by choosing a predictor with zero mean error. If Var[H] &gt; 0, expand: E[GH] − aE[H²] − bμ_H. Substitute b = μ_G − aμ_H: E[GH] − aE[H²] − μ_Gμ_H + aμ_H² = Cov[G,H] − aVar[H]. With a = Cov[G,H]/Var[H], this is 0. The error also has mean μ_G − aμ_H − b = 0.</p>
 </details>
 <details>
 <summary>Proof check B5b.3 · Show that Σ(hᵢ − h̄)² = Σhᵢ² − (Σhᵢ)²/n. (Lecture 10 p. 10)</summary>
