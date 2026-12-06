@@ -329,7 +329,7 @@ figure.clt-figure svg { min-width: 0 }
     <ol class="sched" id="schedule">
       <li data-block="b0" data-start="0" data-end="25"><input type="checkbox" aria-label="Complete 0 · Probability words and one random variable"><span class="t">0:00–0:25</span><div class="w"><a href="#b0">0 · Probability words and one random variable</a><small>A PMF, a PDF, a CDF, a mean and a variance from scratch.</small></div><span class="m">25 min</span></li>
 <li data-block="b1" data-start="25" data-end="45"><input type="checkbox" aria-label="Complete 1 · Named families and the normal table"><span class="t">0:25–0:45</span><div class="w"><a href="#b1">1 · Named families and the normal table</a><small>Pick the family, then get any normal probability from Φ or Q.</small></div><span class="m">20 min</span></li>
-<li data-block="b2" data-start="45" data-end="70"><input type="checkbox" aria-label="Complete 2 · Two random variables at once"><span class="t">0:45–1:10</span><div class="w"><a href="#b2">2 · Two random variables at once</a><small>Find marginals, a conditional distribution, covariance and the correlation coefficient.</small></div><span class="m">25 min</span></li>
+<li data-block="b2" data-start="45" data-end="70"><input type="checkbox" aria-label="Complete 2 · Two random variables at once"><span class="t">0:45–1:10</span><div class="w"><a href="#b2">2 · Two random variables at once</a><small>Find marginals and conditionals. Test independence, then check whether ρ exists.</small></div><span class="m">25 min</span></li>
 <li data-block="b3" data-start="70" data-end="95"><input type="checkbox" aria-label="Complete 3 · A new variable from one old one"><span class="t">1:10–1:35</span><div class="w"><a href="#b3">3 · A new variable from one old one</a><small>Build a CDF. Use the density shortcut on strictly monotonic pieces.</small></div><span class="m">25 min</span></li>
 <li data-block="b4" data-start="95" data-end="125"><input type="checkbox" aria-label="Complete 4 · Max, min and the sum of two"><span class="t">1:35–2:05</span><div class="w"><a href="#b4">4 · Max, min and the sum of two</a><small>Max and min CDFs and a flip-and-slide convolution in regions.</small></div><span class="m">30 min</span></li>
 <li data-block="b5" data-start="125" data-end="140"><input type="checkbox" aria-label="Complete 5 · Sums of many: mean and variance"><span class="t">2:05–2:20</span><div class="w"><a href="#b5">5 · Sums of many: mean and variance</a><small>E and Var of a sum, with covariance terms when needed.</small></div><span class="m">15 min</span></li>
@@ -417,7 +417,7 @@ figure.clt-figure svg { min-width: 0 }
 <tr>
 <td>Cov[G,H], ρ<sub>G,H</sub></td>
 <td>covariance, correlation coefficient</td>
-<td>E[GH] − μ<sub>G</sub>μ<sub>H</sub>, and Cov divided by σ<sub>G</sub>σ<sub>H</sub>.</td>
+<td>E[GH] − μ<sub>G</sub>μ<sub>H</sub>, and Cov divided by σ<sub>G</sub>σ<sub>H</sub> when both standard deviations are finite and positive.</td>
 </tr>
 <tr>
 <td>Φ(z), Q(z)</td>
@@ -675,18 +675,18 @@ figure.clt-figure svg { min-width: 0 }
 <ul>
 <li><strong>Joint PMF</strong> P<sub>G,H</sub>(g,h) = P[G = g, H = h]. <strong>Marginal</strong> P<sub>G</sub>(g) = Σ<sub>h</sub> P<sub>G,H</sub>(g,h): add across a row.</li>
 <li><strong>Joint PDF</strong> f<sub>G,H</sub>(g,h): P[(G,H) in region A] = ∬<sub>A</sub> f<sub>G,H</sub> dg dh. <strong>Marginal</strong> f<sub>G</sub>(g) = ∫ f<sub>G,H</sub>(g,h) dh, where the limits of h depend on g through the region.</li>
-<li><strong>Conditional:</strong> f<sub>H|G</sub>(h|g) = f<sub>G,H</sub>(g,h)/f<sub>G</sub>(g). "The conditional is the joint over the marginal." E[H | G = g] = ∫ h f<sub>H|G</sub>(h|g) dh.</li>
-<li><strong>Independent</strong> exactly when the joint equals the product of the marginals at every point. If the region where the joint is non-zero is not a rectangle, G and H are <strong>not</strong> independent.</li>
-<li><strong>Correlation</strong> (course word) E[GH] = ΣΣ gh P<sub>G,H</sub> or ∬ gh f<sub>G,H</sub>. <strong>Covariance</strong> Cov[G,H] = E[GH] − μ<sub>G</sub>μ<sub>H</sub>. <strong>Correlation coefficient</strong> ρ<sub>G,H</sub> = Cov[G,H]/(σ<sub>G</sub>σ<sub>H</sub>), always between −1 and 1.</li>
-<li><strong>Uncorrelated</strong> means Cov = 0, which is the same as E[GH] = E[G]E[H]. <strong>Orthogonal</strong> means E[GH] = 0. Independent ⇒ uncorrelated, but not the reverse, except for jointly (bivariate) Gaussian pairs, where uncorrelated ⇒ independent.</li>
+<li><strong>Conditional.</strong> Divide the joint PMF or PDF by the marginal of what you know, provided that marginal is positive. For a density, f<sub>H|G</sub>(h|g) = f<sub>G,H</sub>(g,h)/f<sub>G</sub>(g), and E[H | G = g] = ∫ h f<sub>H|G</sub>(h|g) dh.</li>
+<li><strong>Independent.</strong> For a PMF, test P<sub>G,H</sub>(g,h) = P<sub>G</sub>(g)P<sub>H</sub>(h) at every pair. For a PDF, test f<sub>G,H</sub>(g,h) = f<sub>G</sub>(g)f<sub>H</sub>(h), allowing differences on sets with zero area. The joint <strong>support</strong> is where mass or density is positive. Independent variables allow every pairing of values from their two supports (their <strong>Cartesian product</strong>), up to zero-area exceptions for densities. If each variable has a single interval, that product is a rectangle. A gap in either marginal support appears across the product. Even with every pair present, check that the joint values actually multiply.</li>
+<li><strong>Correlation</strong> (course word) E[GH] = ΣΣ gh P<sub>G,H</sub>(g,h) for a PMF, or ∬ gh f<sub>G,H</sub>(g,h) dg dh for a PDF. <strong>Covariance</strong> Cov[G,H] = E[GH] − μ<sub>G</sub>μ<sub>H</sub>. The <strong>correlation coefficient</strong> ρ<sub>G,H</sub> = Cov[G,H]/(σ<sub>G</sub>σ<sub>H</sub>) requires two finite, positive standard deviations. When it exists, −1 ≤ ρ<sub>G,H</sub> ≤ 1.</li>
+<li>With finite variances, <strong>uncorrelated</strong> means Cov[G,H] = 0. <strong>Orthogonal</strong> means E[GH] = 0. Independence gives zero covariance. For a jointly Gaussian pair, zero covariance also gives independence. Other pairs can have zero covariance while still depending on each other.</li>
 <li>Var[G + H] = Var[G] + Var[H] + 2Cov[G,H].</li>
 </ul>
 <p><strong>Recipe.</strong></p>
 <ol>
-<li>Sketch where the joint is non-zero. Write its corners.</li>
-<li>For a marginal, fix one variable and integrate (or add) the other across the whole region at that fixed value.</li>
-<li>For a conditional, divide the joint by the marginal of the variable you know. Keep the range.</li>
-<li>For Cov, compute E[G], E[H], E[GH]. Then ρ needs both variances too.</li>
+<li>Sketch where the joint is positive. Mark the boundaries, including any gaps.</li>
+<li>For a marginal, fix one variable and integrate (or add) over the other variable. For a conditional, divide by the positive marginal of what you know and keep the slice's range.</li>
+<li>For independence, compare the joint with the product of the marginals. Include zero cells in a table. With PDFs, a mismatch over a region with positive area proves dependence.</li>
+<li>For covariance, compute E[G], E[H] and E[GH]. To find ρ, first check that both standard deviations are finite and positive.</li>
 </ol>
 <p><strong>Worked example 1 (table).</strong> P<sub>G,H</sub>(0,0) = 0.3, (0,1) = 0.2, (1,0) = 0.1, (1,1) = 0.4. Marginals: P<sub>G</sub>(0) = 0.5, P<sub>G</sub>(1) = 0.5; P<sub>H</sub>(0) = 0.4, P<sub>H</sub>(1) = 0.6. E[G] = 0.5, E[H] = 0.6, E[GH] = 1·1·0.4 = 0.4, so Cov = 0.4 − 0.3 = 0.1. Var[G] = 0.25 and Var[H] = 0.24, so ρ = 0.1/√0.06 ≈ 0.408. Not independent: 0.3 ≠ 0.5 × 0.4. Conditional: P[H = 1 | G = 1] = 0.4/0.5 = 0.8.</p>
 <p><strong>Worked example 2 (the triangle model, used again in block 10).</strong> f<sub>G,H</sub>(g,h) = 2 on 0 ≤ h ≤ g ≤ 1. The area of the triangle is 1/2, so the constant 2 makes the total 1.</p>
@@ -717,23 +717,54 @@ figure.clt-figure svg { min-width: 0 }
 
 <ul>
 <li>f<sub>G</sub>(g) = ∫<sub>0</sub><sup>g</sup> 2 dh = 2g on [0,1]. f<sub>H</sub>(h) = ∫<sub>h</sub><sup>1</sup> 2 dg = 2(1 − h) on [0,1].</li>
-<li>f<sub>H|G</sub>(h|g) = 2/(2g) = 1/g on 0 ≤ h ≤ g: given G = g, H is uniform on [0, g], so E[H | G = g] = g/2.</li>
+<li>For 0 &lt; g ≤ 1, f<sub>H|G</sub>(h|g) = 2/(2g) = 1/g on 0 ≤ h ≤ g. Given G = g, H is uniform on [0, g], so E[H | G = g] = g/2.</li>
 <li>E[G] = 2/3, E[H] = 1/3, Var[G] = Var[H] = 1/18. E[GH] = ∫<sub>0</sub><sup>1</sup>∫<sub>0</sub><sup>g</sup> 2gh dh dg = ∫<sub>0</sub><sup>1</sup> g³ dg = 1/4.</li>
 <li>Cov = 1/4 − (2/3)(1/3) = 1/36. ρ = (1/36)/(1/18) = 1/2.</li>
 </ul>
-<p class="blurt">Write the definitions of marginal, conditional, Cov and ρ, and the independence test. Redo the triangle's marginals.</p>
+<p><strong>Worked example 3 (independence with a gap).</strong> Suppose the joint density is 1/4 in the two blue regions and zero elsewhere. Each region is 1 unit wide and 2 units high, so the total probability is 2 · 2 · (1/4) = 1.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 410 158" style="min-width:0;max-width:410px" role="img" aria-label="Two separated blue strips contain every pairing of g in zero to one or two to three with h in zero to two. The center strip from g equals one to two has density zero.">
+<g font-family="Segoe UI, sans-serif" font-size="16" fill="#183653">
+<rect x="60" y="29" width="100" height="91" fill="#c5e4eb" stroke="#5284a4" stroke-width="2"/>
+<rect x="260" y="29" width="100" height="91" fill="#c5e4eb" stroke="#5284a4" stroke-width="2"/>
+<path d="M60 20 V120 H382" fill="none" stroke="#183653" stroke-width="2"/>
+<text x="60" y="19" text-anchor="middle">h</text>
+<text x="49" y="35" text-anchor="end">2</text>
+<text x="380" y="112">g</text>
+<text x="60" y="142" text-anchor="middle">0</text>
+<text x="160" y="142" text-anchor="middle">1</text>
+<text x="260" y="142" text-anchor="middle">2</text>
+<text x="360" y="142" text-anchor="middle">3</text>
+<text x="110" y="80" text-anchor="middle">PDF ¼</text>
+<text x="210" y="80" text-anchor="middle">PDF 0</text>
+<text x="310" y="80" text-anchor="middle">PDF ¼</text>
+</g>
+</svg>
+<figcaption>The gap belongs to G's own range. Every possible g still pairs with every possible h.</figcaption>
+</figure>
+
+<ul>
+<li>Keep g. Each blue strip has height 2, so f<sub>G</sub>(g) = 2 · (1/4) = 1/2 for g in [0, 1] or [2, 3], and zero elsewhere.</li>
+<li>Keep h. The two blue widths add to 2, so f<sub>H</sub>(h) = 2 · (1/4) = 1/2 for h in [0, 2], and zero elsewhere.</li>
+<li>The product is 1/4 on both strips and zero elsewhere, matching the joint. <strong>G and H are independent.</strong> In the triangle example, by comparison, both marginals are positive when 0 &lt; g &lt; 1/4 and 3/4 &lt; h &lt; 1. The joint is zero throughout that region, so the triangle pair is dependent.</li>
+</ul>
+<p class="blurt">Redo the triangle's marginals. Explain what to multiply to test independence and when you can divide to find ρ.</p>
 <details>
 <summary>Check 1 · In the triangle model, find P[H &gt; G/2].</summary>
-<p>Given G = g, H is uniform on [0, g], so P[H &gt; g/2 | G = g] = 1/2 for every g. Averaging over G gives 1/2. You can also integrate: ∫<sub>0</sub><sup>1</sup>∫<sub>g/2</sub><sup>g</sup> 2 dh dg = ∫ g dg = 1/2.</p>
+<p>Given G = g with 0 &lt; g ≤ 1, H is uniform on [0, g], so P[H &gt; g/2 | G = g] = 1/2. Averaging over G gives 1/2. You can also integrate: ∫<sub>0</sub><sup>1</sup>∫<sub>g/2</sub><sup>g</sup> 2 dh dg = ∫ g dg = 1/2.</p>
 </details>
 <details>
 <summary>Check 2 · Cov[G,H] = 0. Must G and H be independent? What if they are jointly Gaussian?</summary>
-<p>No in general. Example: G uniform on {−1, 0, 1} and H = G² have Cov = E[G³] − 0 = 0, yet H is fixed by G. For jointly Gaussian G and H, ρ = 0 does give independence (Lecture 5 pp. 28–29).</p>
+<p>For a jointly Gaussian pair, zero covariance gives independence. For a general pair, try G uniform on {−1, 0, 1} and H = G². Symmetry gives E[G³] = 0 and E[G] = 0, so Cov = 0. But P[H = 1 | G = 0] = 0 while P[H = 1] = 2/3, so these variables are dependent.</p>
+</details>
+<details>
+<summary>Check 3 · G is always 3. H is equally likely to be 0 or 2. Are G and H independent? Find Cov[G,H] and ρ.</summary>
+<p>For each h that can occur, P[G = 3, H = h] = P[H = h] = 1 · P[H = h]. All other joint cells and their marginal products are zero, so they are <strong>independent</strong>. E[H] = 1 and E[GH] = 3, so Cov = 3 − (3)(1) = 0. Since Var[G] = 0, the denominator of ρ is zero. <strong>ρ is undefined.</strong></p>
 </details>
 <blockquote class="trapbox">
-<p class="trapbox"><strong>Exam trap.</strong> The marginal's limits come from the region. In the triangle, f<sub>H</sub>(h) integrates g from h to 1, not from 0 to 1. Writing 0 to 1 gives 2, which is not a function of h and does not integrate to 1.</p>
+<p class="trapbox"><strong>Exam trap.</strong> The marginal's limits come from the region. In the triangle, integrate g from h to 1 to find f<sub>H</sub>(h). Integrating from 0 to 1 as if every g paired with h would give a density of 2 on [0, 1], with total mass 2.</p>
 </blockquote>
-<p><em>Lectures 5–6 (joint models, the "air support roof" region, conditionals). HW 6–9. Fall Midterm 2 Q3–Q4.</em></p>
+<p><em>Lecture 5 §§VII, IX and X.C (pp. 14–15, 20–29), Lecture 6 (conditionals), HW 6–9, and Fall Midterm 2 Q3–Q4.</em></p>
 <h2 id="b3">3 · A new variable from one old one</h2>
 <p>Rebuild the negative-scaling and decreasing-map formulas in <a href="#proof-a">proof A</a> and <a href="#proof-b">proof B</a>.</p>
 <p><strong>In one sentence:</strong> if K = m(G), the probability that K lands in a set is the probability that G lands in all the g values that map there, so you find K's model by working backward to G.</p>
@@ -2039,7 +2070,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td _="≥" _wzxhzdk:678_H="&#124;H" c="c" μ_wzxhzdk:676_H_wzxhzdk:677_wzxhzdk:679_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td _="≥" _wzxhzdk:681_H="&#124;H" c="c" μ_wzxhzdk:679_H_wzxhzdk:680_wzxhzdk:682_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
 <td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -2891,6 +2922,7 @@ const cards = [
   ["Foundations", "What is Q(z) in the normal table?", "Q(z) = P[Z > z] = 1 − Φ(z). To use the table, first turn G into z = (g − μ)/σ."],
   ["Foundations", "How do you find a marginal from a joint density?", "Keep the variable you want. Integrate out the other over its allowed range for that value."],
   ["Foundations", "How do you turn a joint table entry into a conditional probability?", "Divide the joint entry by the probability of what is given. The condition is the denominator."],
+  ["Foundations", "Can independent variables have gaps in their joint support?", "Yes. Independence means the joint equals the product of the marginals, apart from zero-area differences for densities. If G has a gap, the product has the same gap for every H."],
   ["Transformations", "What are the steps of the CDF method for K = m(G)?", "Write P[m(G) ≤ k], solve that inequality for G, get the probability, then differentiate where the CDF is smooth."],
   ["Transformations", "When are there two preimages for K = G²?", "For k > 0 both −√k and √k are candidates. Include each root only when it belongs to G's range."],
   ["Transformations", "What events give the CDFs of the max and the min?", "Max ≤ k means both values are ≤ k. Min ≤ k is the complement of both values > k. Multiply probabilities only with independence."],
@@ -2913,6 +2945,9 @@ const quiz = [
     ["0.20", "0.65", "0.45"], 1, "The CDF includes the probabilities at 1 and at 2: 0.20 + 0.45 = 0.65.", "b0"],
   ["A sensor rings on 80% of faulty units and 10% of good ones. If 20% of all units are faulty, what fraction of rings come from faulty units?",
     ["1/5", "4/5", "2/3"], 2, "The faulty and good rings contribute 0.20 × 0.80 = 0.16 and 0.80 × 0.10 = 0.08. Divide 0.16 by their sum.", "b0"],
+  ["G is always 5. H is equally likely to be −2 or 2. Which statement is true?",
+    ["G and H are independent, and ρ is undefined.", "G and H are independent, and ρ = 0.", "G and H are dependent because only one G value is possible."],
+    0, "The two joint masses are both 1 × 1/2, equal to the products of the marginals. The covariance is zero, and so is G's standard deviation. Dividing by zero leaves ρ undefined.", "b2"],
   ["G is uniform from −2 to 1 and K = G². What is P[K ≤ 0.25]?",
     ["1/3", "1/6", "2/3"], 0, "The inequality gives −0.5 ≤ G ≤ 0.5. This interval has length 1 out of the full length 3.", "b3"],
   ["G and H are independent. F_G(k) = 0.30 and F_H(k) = 0.50. What is P[min(G,H) ≤ k]?",
