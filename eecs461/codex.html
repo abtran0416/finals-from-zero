@@ -702,7 +702,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lectures 5–6 (joint models, the "air support roof" region, conditionals). HW 6–9. Fall Midterm 2 Q3–Q4.</em></p>
 <h2 id="b3">3 · A new variable from one old one</h2>
-<p>Rebuild the negative-scaling and decreasing-map formulas in <a href="#b14">proofs A and B</a>.</p>
+<p>Rebuild the negative-scaling and decreasing-map formulas in <a href="#proof-a">proof A</a> and <a href="#proof-b">proof B</a>.</p>
 <p><strong>In one sentence:</strong> if K = m(G), the probability that K lands in a set is the probability that G lands in all the g values that map there, so you find K's model by working backward to G.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1088,7 +1088,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><em>Lecture 8 §III (pp. 4–8), §9.5 of Yates–Goodman. Discussion 10. HW 12.</em></p>
 <div id="course-lab"></div>
 <h2 id="b7">7 · Sample mean, bounds and the law of large numbers</h2>
-<p>Rebuild the two bounds from scratch in <a href="#b14">proofs C and D</a>.</p>
+<p>Rebuild the two bounds from scratch in <a href="#proof-c">proof C</a> and <a href="#proof-d">proof D</a>.</p>
 <p><strong>In one sentence:</strong> averaging n independent measurements keeps the right center but shrinks the spread by √n, and Chebyshev's inequality turns that into a guarantee that the average is close to the truth.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1163,7 +1163,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §§II–IV (pp. 2–8), §§10.1–10.3. Discussions 10–11. HW 12–13.</em></p>
 <h2 id="b8">8 · Point estimates: bias, MSE, consistency</h2>
-<p>See <a href="#b14">proof F</a> for why dividing by n − 1 corrects the bias.</p>
+<p>See <a href="#proof-f">proof F</a> for why dividing by n − 1 corrects the bias.</p>
 <p><strong>In one sentence:</strong> an estimate is a formula applied to random data, so it has its own mean and spread; good estimates are centered on the truth (unbiased), have small mean squared error, and close in on the truth as n grows (consistent).</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1304,7 +1304,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 9 §VI, pp. 13–19. Pilot planning appears on pp. 16–17 and the Gaussian calculation on pp. 18–19. See also Discussion 11 and HW 13.</em></p>
 <h2 id="b10">10 · Estimating a random variable</h2>
-<p>Derive the blind estimate and the best line in <a href="#b14">proofs G and H</a>.</p>
+<p>Derive the blind estimate and the best line in <a href="#proof-g">proof G</a> and <a href="#proof-h">proof H</a>.</p>
 <p><strong>In one sentence.</strong> To predict a hidden value G under squared error, use the mean without a reading, the conditional mean with a full probability model, or the best straight line when the problem calls for a linear prediction.</p>
 <p><strong>Facts.</strong></p>
 <ul>
@@ -1432,7 +1432,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 10 §§I–III (pp. 1–8), especially §II.B on conditional and average error and §III.B on the best line. The flag example is original.</em></p>
 <h2 id="b11">11 · Regression line from data pairs</h2>
-<p>Derive the two shortcut sums in <a href="#b14">proof I</a>.</p>
+<p>Derive the two shortcut sums in <a href="#proof-i">proof I</a>.</p>
 <p><strong>In one sentence.</strong> If you only have observed pairs (h<sub>i</sub>, g<sub>i</sub>), fit the straight line that makes the squared vertical gaps to those points add up to the smallest total.</p>
 <p><strong>Facts.</strong> The input h<sub>i</sub> and the observed outcome g<sub>i</sub> come from the same pair i. A <strong>fitted value</strong> ĝ<sub>i</sub> = âh<sub>i</sub> + b̂ is the line's prediction there. A <strong>residual</strong> is the signed gap e<sub>i</sub> = g<sub>i</sub> − ĝ<sub>i</sub>. The <strong>sum of squared residuals</strong>, or SSE, is Σe<sub>i</sub>². Least squares chooses â and b̂ to minimize that sum on the observed pairs.</p>
 <ul>
@@ -1712,7 +1712,7 @@ figure.clt-figure svg { min-width: 0 }
 <p><em>Lectures 1–3. HW 1–3. Discussions 2–3. Spring and Fall Midterm 1 counting questions.</em></p>
 <h2 id="b14">14 · Short proofs from the lecture Exercises</h2>
 <p><strong>In one sentence.</strong> A short proof is a chain of steps from a definition to the result, where every step names the rule that allows it.</p>
-<p>The Sep 30 and Nov 3 midterm notices said a short proof based on a lecture exercise could appear. The final format is pending. <strong>For a 20-minute drill,</strong> spend 4 minutes on the recipe and 10 minutes on D, G and A, three short proofs with different starting moves. Spend the last 6 minutes on the BLURT and one check. Return to the other examples when one of their steps gives you trouble.</p>
+<p>The Sep 30 and Nov 3 midterm notices said a short proof based on a lecture exercise could appear. The final format is pending. <strong>For a 20-minute drill,</strong> spend 4 minutes on the recipe and 10 minutes on <a href="#proof-d">D</a>, <a href="#proof-g">G</a> and <a href="#proof-a">A</a>, three short proofs with different starting moves. Spend the last 6 minutes on the BLURT and one check. Return to the other examples when one of their steps gives you trouble.</p>
 <p><strong>Facts · the toolkit you may cite without proving it.</strong></p>
 <table>
 <thead>
@@ -1778,7 +1778,7 @@ figure.clt-figure svg { min-width: 0 }
 <li>Mark the line where each assumption is used. If an assumption is never used, recheck your steps. Either one is wrong or the result holds more generally.</li>
 <li>End on the exact target expression. If time remains, test it on one small numerical example.</li>
 </ol>
-<h3 id="a-scaling-by-a-negative-number">A · Scaling by a negative number</h3>
+<h3 id="proof-a">A · Scaling by a negative number</h3>
 <p>Lecture 7 p. 3 leaves this as an Exercise. <strong>Given:</strong> G is continuous with PDF f<sub>G</sub>, a &lt; 0 and K = aG. <strong>Show:</strong> f<sub>K</sub>(k) = (1/&#124;a&#124;) f<sub>G</sub>(k/a).</p>
 <table>
 <thead>
@@ -1817,7 +1817,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>Number check: G is uniform on [0, 2] and a = −2. K lives on [−4, 0] with density (1/2) · (1/2) = 1/4, and the area is 4 · 1/4 = 1.</p>
-<h3 id="b-a-decreasing-change-of-variable">B · A decreasing change of variable</h3>
+<h3 id="proof-b">B · A decreasing change of variable</h3>
 <p>Lecture 7 p. 6 proves the increasing case and leaves this one as an exercise. Suppose G has a density and K = m(G) with m strictly decreasing. Let n be the inverse of m, so G = n(K). Show f<sub>K</sub>(k) = f<sub>G</sub>(n(k)) · &#124;n′(k)&#124; at interior k where n is differentiable and F<sub>G</sub> is differentiable at n(k).</p>
 <table>
 <thead>
@@ -1897,7 +1897,7 @@ figure.clt-figure svg { min-width: 0 }
 <figcaption>The interval from 0.5 to 0.7 for G maps to the interval from e<sup>−0.7</sup> to e<sup>−0.5</sup> for K. The endpoints swap order. The two events have the same probability, about 0.110.</figcaption>
 </figure>
 
-<h3 id="c-markovs-inequality">C · Markov's inequality</h3>
+<h3 id="proof-c">C · Markov's inequality</h3>
 <p>Lecture 9 p. 4 starts this proof. <strong>Given:</strong> P[G &lt; 0] = 0, G is continuous with PDF f<sub>G</sub>, and c &gt; 0. <strong>Show:</strong> P[G ≥ c²] ≤ E[G]/c².</p>
 <table>
 <thead>
@@ -1978,7 +1978,7 @@ figure.clt-figure svg { min-width: 0 }
 <figcaption>In this Exponential(1) example, cut the area under g · f<sub>G</sub>(g) at 2. On the right, replacing g by 2 can only shrink the area. The areas include the tail beyond the right edge of the plot.</figcaption>
 </figure>
 
-<h3 id="d-chebyshev-from-markov">D · Chebyshev from Markov</h3>
+<h3 id="proof-d">D · Chebyshev from Markov</h3>
 <p>Lecture 9 p. 5 says "In the Markov Inequality, let G = ___". <strong>Given:</strong> H has mean μ<sub>H</sub> and variance Var[H], and c &gt; 0. <strong>Show:</strong> P[&#124;H − μ<sub>H</sub>&#124; ≥ c] ≤ Var[H]/c².</p>
 <table>
 <thead>
@@ -2017,7 +2017,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>Number check: H takes −2, 0 and 2 with probabilities 1/8, 3/4 and 1/8, so μ<sub>H</sub> = 0 and Var[H] = 1. With c = 2 the bound is 1/4, and P[&#124;H&#124; ≥ 2] is exactly 1/4. No better bound can hold for every variable with this mean and variance.</p>
-<h3 id="e-mean-and-variance-of-the-sample-mean">E · Mean and variance of the sample mean</h3>
+<h3 id="proof-e">E · Mean and variance of the sample mean</h3>
 <p>Lecture 9 p. 3 builds this from "sums of i.i.d. RVs". <strong>Given:</strong> G<sub>1</sub>, …, G<sub>n</sub> are i.i.d. copies of G with mean μ<sub>G</sub> and variance σ<sub>G</sub>². <strong>Show:</strong> E[M<sub>n</sub>(G)] = μ<sub>G</sub> and Var[M<sub>n</sub>(G)] = σ<sub>G</sub>²/n.</p>
 <table>
 <thead>
@@ -2056,7 +2056,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>Apply proof D to H = M<sub>n</sub>(G) and you get the law-of-large-numbers bound of block 7 (Check 2).</p>
-<h3 id="f-the-unbiased-sample-variance">F · The unbiased sample variance</h3>
+<h3 id="proof-f">F · The unbiased sample variance</h3>
 <p>Lecture 9 p. 12 leaves a blank "Proof:" under V′<sub>n</sub>(G). <strong>Given:</strong> n ≥ 2 and E[V<sub>n</sub>(G)] = ((n − 1)/n) Var[G], which the lecture states and the book derives. <strong>Show:</strong> E[V′<sub>n</sub>(G)] = Var[G].</p>
 <table>
 <thead>
@@ -2085,7 +2085,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p><strong>Stretch: where (n − 1)/n comes from.</strong> Write G<sub>i</sub> − μ<sub>G</sub> = (G<sub>i</sub> − M<sub>n</sub>) + (M<sub>n</sub> − μ<sub>G</sub>), square it and add over i. The cross term is 2(M<sub>n</sub> − μ<sub>G</sub>) Σ(G<sub>i</sub> − M<sub>n</sub>) = 0, because deviations from the sample mean add to 0. So Σ(G<sub>i</sub> − M<sub>n</sub>)² = Σ(G<sub>i</sub> − μ<sub>G</sub>)² − n(M<sub>n</sub> − μ<sub>G</sub>)². By proof E, its mean is nσ<sub>G</sub>² − n · σ<sub>G</sub>²/n = (n − 1)σ<sub>G</sub>². Divide by n. Number check with the lecture's Discrete Uniform(1, 4) model: Var = 5/4. Averaging V<sub>2</sub> over all 16 equally likely pairs gives 5/8, and averaging V′<sub>2</sub> gives 5/4.</p>
-<h3 id="g-the-best-blind-estimate-is-the-mean">G · The best blind estimate is the mean</h3>
+<h3 id="proof-g">G · The best blind estimate is the mean</h3>
 <p>Lecture 10 p. 2 (Theorem 3.13) gives a proof outline with blanks. <strong>Given:</strong> G has mean μ<sub>G</sub> and finite E[G²], and ĝ is any constant. <strong>Show:</strong> ĝ = μ<sub>G</sub> gives the smallest e(ĝ) = E[(G − ĝ)²], and that smallest value is Var[G].</p>
 <table>
 <thead>
@@ -2119,7 +2119,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>Check 3 gives a version without calculus.</p>
-<h3 id="h-the-best-line-then-parts-i-and-ii">H · The best line, then parts (i) and (ii)</h3>
+<h3 id="proof-h">H · The best line, then parts (i) and (ii)</h3>
 <p>Lecture 10 p. 6 asks you to solve for a∗ and b∗, then prove two properties of the best line. Suppose G and H have finite second moments and Var[H] &gt; 0. Minimize e(a, b) = E[(G − aH − b)²]. The targets are a∗ = Cov[G,H]/Var[H], b∗ = μ<sub>G</sub> − a∗μ<sub>H</sub>, (i) the minimum error and (ii) E[H(G − Ĝ<sup>∗</sup><sub>Lin</sub>(H))] = 0. Here Ĝ<sup>∗</sup><sub>Lin</sub>(H) = a∗H + b∗. A partial derivative varies one input while holding the other fixed.</p>
 <table>
 <thead>
@@ -2160,7 +2160,7 @@ figure.clt-figure svg { min-width: 0 }
 <p>For fixed a, the b² coefficient is 1, so step 1 gives the minimizing b. After plugging in this b, the a² coefficient is Var[H] &gt; 0 (see the expansion in part (i) below). The remaining quadratic has a unique minimum at the slope in step 4.</p>
 <p><strong>(ii) The error is orthogonal to H.</strong> Let W = G − a∗H − b∗. Then E[HW] = E[GH] − a∗E[H²] − b∗μ<sub>H</sub>. This is step 2's left side at (a∗, b∗), so it equals <strong>0</strong>. Step 1 also gives E[W] = 0, so Cov[H, W] = E[HW] − μ<sub>H</sub> · 0 = 0. The error is both orthogonal to H and uncorrelated with it.</p>
 <p><strong>(i) The minimum error.</strong> At b = μ<sub>G</sub> − aμ<sub>H</sub>, the error is (G − μ<sub>G</sub>) − a(H − μ<sub>H</sub>). Square it and take E to get Var[G] − 2aCov[G,H] + a²Var[H]. Substitute a∗ to get Var[G] − Cov[G,H]²/Var[H]. When Var[G] &gt; 0, replace Cov[G,H] by ρ<sub>G,H</sub>σ<sub>G</sub>σ<sub>H</sub> to get σ<sub>G</sub>²(1 − ρ<sub>G,H</sub>²). When Var[G] = 0, G is constant and the minimum error is zero. In that case ρ is undefined.</p>
-<h3 id="i-the-regression-shortcut">I · The regression shortcut</h3>
+<h3 id="proof-i">I · The regression shortcut</h3>
 <p>Lecture 10 p. 10 works the numerator and leaves the denominator as an Exercise. <strong>Show:</strong> Σ(h<sub>i</sub> − h̄)² = Σh<sub>i</sub>² − (Σh<sub>i</sub>)²/n, where h̄ = (Σh<sub>i</sub>)/n.</p>
 <table>
 <thead>
