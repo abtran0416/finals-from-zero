@@ -806,8 +806,37 @@ BLURT means close the page and write what you remember before checking it.</p>
 <p><em>Lecture 10b, physical PDF pp. 2–11 (FSM, outputs, transitions and actions), 12–26 (token acceptors), 27–45 (UML, hierarchy, guard/action order, concurrency and history), 46–62 (worked models, state–event tables and tests).</em></p>
 <section class="lab" id="door-trace" aria-labelledby="door-trace-title">
   <h3 id="door-trace-title">Trace a timed door</h3>
-  <p>The door starts Locked. A valid badge unlocks it for six seconds. Lock ends that visit early.
-  Other badge events are ignored. Process a due timeout first if it shares a timestamp with the next event.</p>
+  <p>The door starts Locked. A valid badge unlocks it for six seconds. Lock ends that visit early and cancels its timer.
+  An invalid badge, or any badge while the door is already Unlocked, changes nothing. Observe means look at the state
+  without sending an input. Process a due timeout first if it shares a timestamp with the next event.</p>
+  <figure>
+  <svg viewBox="0 0 264 206" role="img" aria-labelledby="door-lab-title door-lab-desc" style="max-width:420px">
+    <title id="door-lab-title">The timed door's four rules</title>
+    <desc id="door-lab-desc">A valid badge moves Locked to Unlocked and outputs Unlock. From Unlocked, the six-second
+    timeout or the lock input returns to Locked and outputs Lock. An invalid badge while Locked and any badge while
+    Unlocked leave the state and timer unchanged.</desc>
+    <g fill="#f3f6f5" stroke="#333" stroke-width="1.5"><rect x="4" y="34" width="80" height="102" rx="10"/>
+      <rect x="180" y="34" width="80" height="102" rx="10"/></g>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round">
+      <path stroke="#0b7a53" d="M86 58H176m-7-5 7 5-7 5"/>
+      <path stroke="#b4480c" stroke-dasharray="7 5" d="M178 92H88"/><path stroke="#b4480c" d="M95 87l-7 5 7 5"/>
+      <path stroke="#5b3fa0" stroke-dasharray="2 5" d="M178 126H88"/><path stroke="#5b3fa0" d="M95 121l-7 5 7 5"/>
+      <path stroke="#555" d="M30 136C30 164 58 164 58 136M53 143l5-7 5 7M206 136C206 164 234 164 234 136M229 143l5-7 5 7"/>
+    </g>
+    <g fill="#111" font-size="15" text-anchor="middle">
+      <text x="44" y="90" font-weight="700">Locked</text>
+      <text x="220" y="90" font-weight="700">Unlocked</text>
+      <text x="132" y="48">valid badge</text>
+      <text x="132" y="82">after 6 s</text>
+      <text x="132" y="116">lock</text>
+      <g font-size="14"><text x="2" y="184" text-anchor="start">invalid badge</text>
+        <text x="2" y="201" text-anchor="start">no change</text>
+        <text x="262" y="184" text-anchor="end">any badge</text><text x="262" y="201" text-anchor="end">no change</text></g>
+    </g>
+  </svg>
+  <figcaption>Solid: a valid badge unlocks, output Unlock. Dashed: the timeout locks, output Lock. Dotted: lock, output Lock.
+  Loops: inputs that change nothing, so the timer keeps running.</figcaption>
+</figure>
   <ol><li><strong>Check the badge guard.</strong> 0 s invalid badge, 2 s valid badge, 8 s observe.</li><li><strong>Lock early and unlock again.</strong> 0 s valid badge, 2 s lock, 4 s valid badge, 6 s observe, 10 s observe.</li><li><strong>Badge while already unlocked.</strong> 0 s valid badge, 5 s valid badge, 6 s observe.</li><li><strong>Badge exactly at the deadline.</strong> 0 s valid badge, 6 s valid badge, 12 s observe.</li></ol>
   <p>Choose a sequence. Write the state, deadline and output after each event, including any timeouts.</p>
   <div class="lab-control"><label for="lab-choice">Sequence</label><select id="lab-choice"><option value="0">Check the badge guard</option><option value="1">Lock early and unlock again</option><option value="2">Badge while already unlocked</option><option value="3">Badge exactly at the deadline</option></select>
