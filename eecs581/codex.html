@@ -204,8 +204,10 @@ button, select { font: inherit }
 .sched li { grid-template-columns: 25px 6.5rem 1fr 4rem }
 .sched .t { font-size: .88em; white-space: nowrap }
 .sched .w small { display: block; color: var(--muted); font-size: .87em }
-.sched li.done .w a { text-decoration: line-through }
+.sched li.done .w > :first-child { text-decoration: line-through }
 .sched li.done .w { opacity: 1; text-decoration: none }
+.sched.sittings li { grid-template-columns: 25px 5.6rem minmax(0, 1fr) }
+.sched.sittings small { overflow-wrap: anywhere }
 .facts div { min-width: 0 }
 .paths { margin: 0 0 1.3rem }
 .paths h3 { margin: 0 0 .45rem }
@@ -338,6 +340,7 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b10" data-start="265" data-end="285"><input type="checkbox" aria-label="Complete 10 · Process, planning and ethics recap"><span class="t">4:25–4:45</span><div class="w"><a href="#b10">10 · Process, planning and ethics recap</a><small>Choose a development approach and explain an estimate.</small></div><span class="m">20 min</span></li>
     </ol>
     <p class="pdf-links"><a data-local-pdf="../LESSON-CODEX.pdf" href="pdf/LESSON-CODEX.pdf">Download the lesson PDF</a> · <a href="#statechart-lab">Try the statechart lab</a></p>
+    
   </section>
 
   <section id="v-lesson" class="view" aria-labelledby="lesson-title">
@@ -490,6 +493,7 @@ figure.clt-figure svg { min-width: 0 }
 <h2 id="b2">2 · Dataflow and coverage</h2>
 <p><strong>In one sentence.</strong> Dataflow testing follows each value from the line that writes it to the places that read it.</p>
 <p>A <strong>control-flow graph</strong> has nodes for instructions or groups of instructions and arrows showing possible next steps. A <strong>path</strong> is a route through those arrows. For a variable <code>v</code>, <code>def(v,n)</code> means node <code>n</code> gives it a value. <code>use(v,n)</code> means node <code>n</code> reads it. A <strong>c-use</strong> reads a value for a computation, argument or output. A <strong>p-use</strong> reads it to decide a branch. A <strong>kill</strong> makes the value unavailable, as when a file is closed or a variable goes out of scope. In <code>x = x + 1</code>, the old <code>x</code> is used before the new <code>x</code> is defined.</p>
+<p>The lecture labels uses by node, for example <code>use(x,6)</code>. When a question marks the two outgoing arrows of a predicate, count the true and false arrows as separate uses. A definition can reach one, both or neither of the marked arrows.</p>
 <p>A path from a definition to a use is <strong>definition-clear</strong> for that variable if no intermediate node redefines it. Also check that the route is feasible with a real input and that the value stays available until the use.</p>
 <table>
 <thead>
@@ -514,7 +518,7 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>L09b p. 29 lists at least one computation use per definition for all-c-uses and at least one predicate use per definition for all-p-uses. For all-c-uses/some-p-uses, cover all reachable c-uses from each definition and use at least one reachable p-use when no c-use exists. Reverse c and p for all-p-uses/some-c-uses. Use the core hierarchy <strong>all-du-paths → all-uses → all-defs</strong> for the course trace questions.</p>
-<p><strong>Recipe.</strong> Number the nodes. Mark the target variable's writes, reads and kills. From each write, follow every feasible route up to the next write or kill. List the uses reached and choose tests for the requested coverage criterion. Check each input's expected output too.</p>
+<p><strong>Recipe.</strong> Number the nodes. Mark the target variable's writes, reads and kills. From each write, follow every feasible route up to the next write or kill. List each use reached, including each marked outcome of a condition that reads this variable. Choose tests for the requested rule, then check each input's expected output.</p>
 <figure class="study-figure">
 <svg viewBox="0 0 640 245" role="img" aria-label="Definitions at nodes 1 and 3 can reach the receipt use at node 5 and the return use at node 6. A member passes through node 3. A receipt passes through node 5.">
 <defs><marker id="arr581-2" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#365d7a"/></marker></defs>
@@ -575,14 +579,75 @@ figure.clt-figure svg { min-width: 0 }
 </tbody>
 </table>
 <p>One test for each value of <code>member</code>, both with <code>receipt = false</code>, satisfies <strong>all-defs</strong> for <code>fee</code>. The two tests with <code>receipt = true</code> satisfy <strong>all-uses</strong>. <strong>All-du-paths</strong> requires all four tests because each definition has two routes to node 6. On a member path, node 3 replaces the value from node 1.</p>
-<p class="blurt">Redraw the six nodes. Label the four pairs, then show the two different routes to use 6 from definition 3.</p>
+<h3 id="predicate-edges">Worked example · When the two outgoing arrows count separately</h3>
+<p>A seat request is either 0 or 2. Setting <code>reserve</code> to true forces the count to 2. Track only <code>count</code>. Each test input is <code>(requested, reserve)</code>.</p>
+<pre><code class="language-text">D1   count = requested
+     if reserve:
+D2       count = 2
+P    if count == 0:
+         label = &quot;empty&quot;
+     else:
+         label = &quot;ready&quot;
+R    return label, count
+</code></pre>
+<figure class="study-figure">
+<svg viewBox="0 0 360 151" style="min-width:0;max-width:22rem" role="img" aria-label="Predicate P checks whether count is zero. P true sets the label to empty. P false sets it to ready. Both routes lead to the same return R.">
+<defs><marker id="arr581-predicate" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#365d7a"/></marker></defs>
+<g fill="none" stroke="#365d7a" stroke-width="1.7" marker-end="url(#arr581-predicate)">
+<path d="M117 29 H84 V69"/><path d="M243 29 H276 V69"/><path d="M84 99 V129 H107"/><path d="M276 99 V129 H253"/>
+</g>
+<g stroke="#587892" stroke-width="1.3">
+<rect x="117" y="12" width="126" height="33" rx="6" fill="#e0edf8"/><rect x="20" y="69" width="128" height="30" rx="6" fill="#fff0cf"/><rect x="212" y="69" width="128" height="30" rx="6" fill="#fff0cf"/><rect x="107" y="114" width="146" height="30" rx="6" fill="#d8efe9"/>
+</g>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953" font-size="14" text-anchor="middle">
+<text x="180" y="33">P: count == 0?</text><text x="49" y="52" font-weight="600">P true</text><text x="314" y="52" font-weight="600">P false</text>
+<text x="84" y="88">label = “empty”</text><text x="276" y="88">label = “ready”</text><text x="180" y="133">R: return label, count</text>
+</g>
+</svg>
+<figcaption>With edge labels, the two arrows from P are distinct uses of count. Both lead to the same computation use R.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Pair at P</th>
+<th>Return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(0, false)</td>
+<td>D1 → P true</td>
+<td>(“empty”, 0)</td>
+</tr>
+<tr>
+<td>(0, true)</td>
+<td>D2 → P false</td>
+<td>(“ready”, 2)</td>
+</tr>
+<tr>
+<td>(2, false)</td>
+<td>D1 → P false</td>
+<td>(“ready”, 2)</td>
+</tr>
+<tr>
+<td>(2, true)</td>
+<td>D2 → P false</td>
+<td>(“ready”, 2)</td>
+</tr>
+</tbody>
+</table>
+<p>Each row’s definition also reaches R. Start with the first two tests. Each definition reaches P and R. If the question labels P as a single node use, all four reachable pairs are covered. With edges marked, D1 still owes <strong>P false</strong>. Add the third test. D2 always writes 2, so <strong>D2 → P true</strong> is infeasible. The third and fourth tests return the same pair, but they carry different definitions to the false edge.</p>
+<p><em>L09b PDF pp. 8–9, 14–15 and 43–48 cover predicate uses and the coverage rules. Mock section F marks outgoing edges. See also Rapps and Weyuker, Data Flow Analysis Techniques for Test Data Selection, for edge-labeled predicate uses.</em></p>
+<p class="blurt">Draw the two routes from definition 3 to use 6 in the fee example. In the request example, name the inputs that carry D1 to each marked edge of P.</p>
 <details>
 <summary>Check 2.1 · What happens to definition 1 on the member path? Is the sequence dd proof of a bug?</summary>
 <p>Definition 3 replaces it before either use. <strong>dd</strong> means two definitions without an intervening use. Inspect it to see whether a value was discarded by mistake. Here the new value intentionally overrides the default.</p>
 </details>
 <details>
-<summary>Check 2.2 · Do the two receipt-true tests also cover the false branch of node 4?</summary>
-<p><strong>No.</strong> Both take node 4's true branch even though they satisfy all-uses for <code>fee</code>. Include a receipt-false test to cover the other outcome.</p>
+<summary>Check 2.2 · Both request tests take P false. One carries D1 and the other carries D2. Does that meet all-uses for count with edges marked?</summary>
+<p><strong>No.</strong> D1 can also reach P true. Add <code>(0, false)</code> to cover it. In the fee example, the receipt condition reads <code>receipt</code>, so its outgoing arrows are outside the coverage obligations for <code>fee</code>.</p>
 </details>
 <details>
 <summary>Check 2.3 · What does the trace −u mean? What does ku mean?</summary>
@@ -1657,7 +1722,7 @@ const cards = [
   ["Testing", "How do you kill a mutant?", "Use a test that observes a difference between the deliberately changed program and the original."],
   ["Testing", "How do you estimate faults remaining from fault seeding?", "Divide the natural faults found by the fraction of planted faults found. Subtract the natural faults you've already found. This assumes similar discovery rates."],
   ["Dataflow", "When can a definition reach a use?", "The definition gives the variable a value. It reaches a later read if the path preserves that value until the read."],
-  ["Dataflow", "What is the difference between a computation use and a predicate use?", "A computation use reads the value to produce a result. A predicate use reads it to select an outcome of a condition."],
+  ["Dataflow", "What is the difference between a computation use and a predicate use?", "A computation use reads the value to produce a result. A predicate use reads it to select a branch. When a question marks the outgoing edges separately, pair each definition with each edge it can reach."],
   ["Dataflow", "What are all-defs, all-uses and all-du-paths asking you to cover?", "All-defs needs a reachable use for each definition. All-uses needs a route for each feasible definition–use pair. All-du-paths needs every feasible definition-clear path in the lecture's simple-path convention."],
   ["Dataflow", "How can a suite cover every statement but miss a branch?", "A true input can execute every line in an if without an else. A false input is still needed to exercise the other outcome."],
   ["Statecharts", "What do event [guard] / action mean on an arrow?", "The event is the trigger. The guard is a condition that must be true. The action runs if the transition is taken."],
@@ -1709,6 +1774,8 @@ const quiz = [
     "Adding tracking expands what the software can do. Improving the screen is an iteration on existing work.", "b10"],
   ["Which Scrum event asks the team to improve how it collaborates?", ["Sprint review", "Product backlog refinement", "Sprint retrospective"], 2,
     "The retrospective improves the team's way of working. The review gathers feedback on the product.", "b10"],
+  ["D1 copies a request of 0 or 3 into seats. D2 sets seats to 3 on a group booking. P checks seats > 0. R returns seats after either outcome. Both existing tests took P true, one carrying D1 and one carrying D2. Which test completes all-uses with outgoing edges marked?", ["Request 0, individual booking", "Request 0, group booking", "Request 3, individual booking"], 0,
+    "Only request 0 without the group overwrite carries D1 to P false. D2 always writes 3, so D2 cannot reach P false.", "b2"],
 ];
 
 const lampStates = { off: "Off", bright: "On → Bright", dim: "On → Dim" };
@@ -1841,9 +1908,10 @@ function refreshHeaderHeight() {
   document.documentElement.style.setProperty("--bar-height", `${$(".bar").offsetHeight + 10}px`);
 }
 
-const blocks = $$("#schedule li");
+const studyBlocks = $$("#schedule li");
+const blocks = [...studyBlocks, ...$$("#paper-schedule li")];
 const boxes = blocks.map(block => $("input", block));
-const studyDuration = Number(blocks.at(-1).dataset.end) * 60000;
+const studyDuration = Number(studyBlocks.at(-1).dataset.end) * 60000;
 let studyStart = progress.studyStart || 0;
 let studyElapsed = progress.studyElapsed || 0;
 let mockEnd = progress.mockEnd || 0;
@@ -1862,7 +1930,7 @@ function tick() {
   $("#clock").textContent = new Date(time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const elapsed = Math.floor(studyTime(time) / 60000);
   const running = studyStart > 0 && studyTime(time) < studyDuration;
-  const current = running && blocks.find(block => Number(block.dataset.start) <= elapsed && elapsed < Number(block.dataset.end));
+  const current = running && studyBlocks.find(block => Number(block.dataset.start) <= elapsed && elapsed < Number(block.dataset.end));
   const next = blocks.find((_, i) => !boxes[i].checked);
   const done = boxes.filter(box => box.checked).length;
   const count = `${done} of ${blocks.length} done`;
@@ -1878,7 +1946,7 @@ function tick() {
   const key = status + (chosen?.dataset.block || "");
   if (key !== lastStatus) {
     $("#now").replaceChildren(status);
-    if (chosen) $("#now").append($("a", chosen).cloneNode(true));
+    if (chosen) $("#now").append($(".w > :first-child", chosen).cloneNode(true));
     lastStatus = key;
   }
   const available = studyTime(time) < studyDuration;
@@ -1900,11 +1968,13 @@ function tick() {
 }
 
 restoreChecklist();
-$("#schedule").addEventListener("change", () => {
+function saveChecklist() {
   progress.done = Object.fromEntries(blocks.map((block, i) => [block.dataset.block, boxes[i].checked]));
   save();
   tick();
-});
+}
+$("#schedule").addEventListener("change", saveChecklist);
+$("#paper-schedule")?.addEventListener("change", saveChecklist);
 $("#reset-plan").addEventListener("click", () => {
   progress.done = {};
   restoreChecklist();
