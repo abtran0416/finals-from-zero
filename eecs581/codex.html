@@ -470,7 +470,24 @@ figure.clt-figure svg { min-width: 0 }
 </figure>
 
 <p><strong>Worked example.</strong> A checkout should reject 0 tickets. A review of the rule checks the requirement statically. Running checkout with 0 and observing “accepted” is a dynamic failure. The condition <code>tickets &gt;= 0</code> is the fault if the rule requires at least 1. Change it to <code>tickets &gt;= 1</code>, rerun the 0-ticket case and rerun the previously passing 1-ticket case. If review finds 6 defects in 2,000 lines, defect density = 6 ÷ 2 = <strong>3 defects per thousand lines</strong>.</p>
-<p class="blurt">Write one example each for static, dynamic, fault, failure and regression. Recall the CMMI ladder.</p>
+<h3 id="fagan-inspection">Fagan inspection</h3>
+<p><strong>Fagan inspection</strong> is IBM's structured static review. The <strong>moderator</strong> leads the review, the <strong>reader</strong> walks the group through the work, the <strong>author</strong> made the work and corrects it, and the <strong>recorder</strong> logs defects.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 300 132" style="min-width:0" role="img" aria-label="Fagan inspection goes through planning, preparation, meeting, rework and follow-up in that order.">
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953">
+<rect x="8" y="7" width="284" height="118" rx="8" fill="#e0edf8" stroke="#587892"/>
+<path d="M37 22 V110" stroke="#587892" stroke-width="2"/>
+<g fill="#fff" stroke="#365d7a" stroke-width="1.5"><circle cx="37" cy="22" r="9"/><circle cx="37" cy="44" r="9"/><circle cx="37" cy="66" r="9"/><circle cx="37" cy="88" r="9"/><circle cx="37" cy="110" r="9"/></g>
+<text font-size="12" font-weight="700" text-anchor="middle"><tspan x="37" y="26">1</tspan><tspan x="37" y="48">2</tspan><tspan x="37" y="70">3</tspan><tspan x="37" y="92">4</tspan><tspan x="37" y="114">5</tspan></text>
+<text font-size="16"><tspan x="58" y="27">Planning</tspan><tspan x="58" y="49">Preparation</tspan><tspan x="58" y="71">Meeting</tspan><tspan x="58" y="93">Rework</tspan><tspan x="58" y="115">Follow-up</tspan></text>
+</g>
+</svg>
+<figcaption>Reviewers examine the work individually during preparation. The group logs defects in the meeting and checks the repairs in follow-up.</figcaption>
+</figure>
+
+<p><strong>Trace it.</strong> A publisher reviews a file importer. In planning the moderator schedules the review. In preparation a reviewer finds that a blank date has no rule. At the meeting the reader explains the import and the recorder logs the gap. In rework the author writes a handling rule. In follow-up the moderator verifies the change.</p>
+<p><strong>Defensive programming cue.</strong> Fail-safe design chooses a safe state when a component fails. For example, a door controller may disable motor movement if it loses its position signal.</p>
+<p class="blurt">Give an example of static testing, dynamic testing, a fault, a failure and a regression test. Recall the CMMI ladder and the five inspection phases.</p>
 <details>
 <summary>Check 0.1 · A reviewer sees a wrong threshold without running any code. Which kind of check is it?</summary>
 <p><strong>Static.</strong> The wrong threshold is a fault. A user seeing the wrong result during execution would observe a failure.</p>
@@ -478,6 +495,10 @@ figure.clt-figure svg { min-width: 0 }
 <details>
 <summary>Check 0.2 · Match an organization-wide standard process and a project tracked by its own plan to CMMI levels.</summary>
 <p><strong>Defined (3)</strong> for the standard process. <strong>Managed (2)</strong> for the project that is planned and tracked.</p>
+</details>
+<details>
+<summary>Check 0.3 · Who logs a defect that the group has just confirmed? When does the author fix it?</summary>
+<p>The <strong>recorder</strong> logs it in the <strong>meeting</strong>. The author fixes it during <strong>rework</strong>. The moderator verifies the repair in <strong>follow-up</strong>.</p>
 </details>
 <p class="trapbox"><strong>Exam trap.</strong> A passing input establishes a result for that input under those conditions. For the lecture question on the primary goal of testing, choose finding faults even though testing also helps build confidence.</p>
 <p><em>Course evidence: L09a, PDF pp. 3–20 and 22–30. Page numbers here and below count physical PDF pages starting at 1.</em></p>
@@ -670,8 +691,74 @@ R    return label, count
 <summary>Check 2.3 · What does the trace −u mean? What does ku mean?</summary>
 <p><strong>−u</strong> is a use before any definition on that path. <strong>ku</strong> is a use after a kill. For example, a read before opening a file is −u, and a read after closing it is ku. <strong>d−</strong> is a definition left unused at exit. The meaning depends on the language and resource rules.</p>
 </details>
-<p class="trapbox"><strong>Exam trap.</strong> A use reached after reassignment belongs to the new definition. An unexercised outcome and a syntactically visible but infeasible route are different things. A test can also pass by coincidence if a bad internal value happens to produce the expected result.</p>
-<p><em>Course evidence: L09b, PDF pp. 2–18 and 29–52.</em></p>
+<h3 id="dataflow-anomalies">Read all 12 dataflow codes</h3>
+<p>Write <strong>d</strong> for define, <strong>u</strong> for use, <strong>k</strong> for kill and <strong>−</strong> for the start or end of the path with no other action. Each pair describes two consecutive actions on the same variable along one path. In the lecture's state diagram, <strong>D</strong>, <strong>U</strong> and <strong>K</strong> track defined, used and killed or undefined. <strong>A</strong> marks a questionable transition.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>What you read on the path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>du</code></td>
+<td>Define, then read. Normal.</td>
+</tr>
+<tr>
+<td><code>kd</code></td>
+<td>Kill, then define again. Normal.</td>
+</tr>
+<tr>
+<td><code>ud</code></td>
+<td>Read, then reassign. Normal.</td>
+</tr>
+<tr>
+<td><code>uk</code></td>
+<td>Read, then kill. Normal.</td>
+</tr>
+<tr>
+<td><code>uu</code></td>
+<td>Read twice. Normal.</td>
+</tr>
+<tr>
+<td><code>dd</code></td>
+<td>Assign twice with no read in between. Suspicious.</td>
+</tr>
+<tr>
+<td><code>dk</code></td>
+<td>Define and kill without reading. Investigate the unused value.</td>
+</tr>
+<tr>
+<td><code>kk</code></td>
+<td>Kill twice. Suspicious.</td>
+</tr>
+<tr>
+<td><code>−k</code></td>
+<td>Kill before any definition. The lecture marks it anomalous.</td>
+</tr>
+<tr>
+<td><code>d−</code></td>
+<td>End the path after an unused assignment. This is a dead store.</td>
+</tr>
+<tr>
+<td><code>ku</code></td>
+<td>Read after a kill. The lecture marks it a problem.</td>
+</tr>
+<tr>
+<td><code>−u</code></td>
+<td>Read before any definition. The lecture marks it suspicious.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trace it.</strong> An attendance import assigns <code>count = 4</code>, reads it for a printout, assigns <code>count = 6</code> and then runs <code>del count</code>. The interior pairs are <strong>du → ud → dk</strong>. Inspect the assignment of 6 because no one reads it. An added <code>print(count)</code> after the deletion creates <strong>ku</strong> and raises a name error in Python.</p>
+<p><strong>Recognize two cases.</strong> In the 1999 Mars Climate Orbiter loss, ground software wrote thruster impulse in pound-force seconds (lbf·s), and the navigation software used the numbers as newton-seconds (N·s). The unit at definition differed from the unit the consumer expected. That is a semantic dataflow anomaly and an interface contract failure. In the Therac-25 case, the lecture highlights a different cause. Concurrent tasks could use stale safety flags before another task updated them. Trace which definition actually reaches each read.</p>
+<details>
+<summary>Check 2.4 · One task writes a length in inches. Another reads that number as centimeters. Which evidence would expose the defect?</summary>
+<p>Compare the producer's output unit with the reader's required input unit or test the interface with a known converted value. A definition and a use both occur. The meaning changes across the interface, as in the Mars Climate Orbiter case.</p>
+</details>
+<p class="trapbox"><strong>Exam trap.</strong> A use reached after reassignment belongs to the new definition. Separate unexercised outcomes from infeasible routes. A passing test can also hide a wrong internal value if the output happens to match.</p>
+<p><em>Course evidence: L09b, PDF pp. 2–18, 20–28 and 29–52. Historical evidence: NASA, Mars Climate Orbiter Mishap Investigation Board Phase I report, pp. 13 and 17.</em></p>
 <h2 id="b3">3 · Test adequacy</h2>
 <p><strong>In one sentence.</strong> Test adequacy asks how thoroughly a set of tests checks the behaviors or defects you care about.</p>
 <p>A <strong>mutant</strong> is a copy of a program with a small deliberate change. A test <strong>kills</strong> it if the change leads to a detectable difference from the original. A <strong>surviving</strong> mutant has not been distinguished by the suite. An <strong>equivalent</strong> mutant behaves like the original for all relevant inputs. The lecture score is <strong>100 × K/M</strong>, with K killed and M generated. If a question explicitly specifies a denominator excluding known equivalent mutants, use that denominator. <strong>Fuzz testing</strong> supplies many unusual or generated inputs to find incorrect behavior such as a crash. <strong>Fault seeding</strong> deliberately inserts known faults to estimate how many natural faults are still undiscovered.</p>
@@ -687,7 +774,38 @@ R    return label, count
 </figure>
 
 <p><strong>Worked example.</strong> A workshop accepts 8 tickets. A mutant changes the upper check <code>count &lt;= 8</code> to <code>count &lt; 8</code>. With <code>count = 8</code> and other inputs valid, the expected acceptance becomes a rejection and the test kills the mutant. With <code>count = 7</code>, both checks accept. If the suite kills 12 out of 15 generated mutants, its lecture mutation score is <strong>80%</strong>. In a separate seeding experiment, testers find 6 of 10 seeded faults and 18 natural faults. With similar discovery rates for both kinds, estimate <strong>18 ÷ (6/10) = 30 natural faults total</strong>, so <strong>30 − 18 = 12 remain</strong>. The estimate requires some seeds to be found. Track and remove all seeded faults before release.</p>
-<p class="blurt">Recall mutant, kill, survive, equivalent and the two divisions. Name one risk-based reason to continue testing.</p>
+<h3 id="mutation-operators">Choose a mutation operator</h3>
+<p>The <strong>competent programmer hypothesis</strong> says typical errors in otherwise near-correct code often involve small changes. The <strong>coupling effect</strong> says tests that catch single changes tend to catch combined faults too. That is a tendency across tests and programs.</p>
+<p>Suppose a service adds 4 credits when the base is at least 10 and the account is active. Otherwise it returns the base. Try base 10 on an active account. The expected return is <strong>14</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>One deliberate change and observed return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AOR</strong> · Arithmetic Operator Replacement</td>
+<td>Change <code>base + 4</code> to <code>base - 4</code>. Returns <strong>6</strong>.</td>
+</tr>
+<tr>
+<td><strong>ROR</strong> · Relational Operator Replacement</td>
+<td>Change <code>base &gt;= 10</code> to <code>base &gt; 10</code>. Returns <strong>10</strong>.</td>
+</tr>
+<tr>
+<td><strong>COR</strong> · Conditional Operator Replacement</td>
+<td>Change <code>and</code> to <code>or</code>. Returns <strong>14</strong> here.</td>
+</tr>
+<tr>
+<td><strong>OVR</strong> · Operand / Variable Replacement</td>
+<td>Change the constant 4 to 3. Returns <strong>13</strong>.</td>
+</tr>
+</tbody>
+</table>
+<p>The first input kills 3 of 4 mutants (<strong>75%</strong>). An inactive account at base 10 returns <strong>10</strong> on the original and <strong>14</strong> on the COR mutant, so the two inputs kill <strong>all four</strong> with 2 × 4 = <strong>8 mutant runs</strong> if each test runs on each mutant. Those inputs also catch one combined fault, the ROR and AOR changes together. At base 10 on the active account, the strict comparison skips the subtraction and returns 10 instead of 14.</p>
+<p>The estimate above for fault seeding is <strong>Mills' ratio model</strong>. It equates the discovery fraction for planted faults with the estimated fraction for natural faults.</p>
+<p class="blurt">Recall mutant, kill, survive, equivalent and the two divisions. Name the four operator families and give one input that exposes a boundary change.</p>
 <details>
 <summary>Check 3.1 · A suite kills 9 out of 12 generated mutants. A question says to exclude 2 known equivalent mutants. What are the two scores?</summary>
 <p>The <strong>lecture denominator</strong> gives 9/12 = <strong>75%</strong>. The <strong>specified adjusted denominator</strong> gives 9/(12 − 2) = <strong>90%</strong>.</p>
@@ -695,6 +813,10 @@ R    return label, count
 <details>
 <summary>Check 3.2 · All chosen coverage targets have been met, but a critical defect is still open. What does risk-based stopping say?</summary>
 <p><strong>Resolve the critical defect and verify the fix before release under that risk rule.</strong> Stopping can also consider remaining risk, whether new discoveries have slowed, adequacy and available time or budget.</p>
+</details>
+<details>
+<summary>Check 3.3 · How do you expose the change from AND to OR in the credit rule?</summary>
+<p>Make exactly one condition true. At base 9 on an active account, the original returns <strong>9</strong> and the COR mutant returns <strong>13</strong>. When both conditions are true, both versions add 4.</p>
 </details>
 <p class="trapbox"><strong>Exam trap.</strong> Mutation score measures tests against deliberate changes. Fault seeding estimates remaining natural faults. Executing every line can still leave mutants alive if the tests never check the changed result.</p>
 <p><em>Course evidence: L09b, PDF pp. 54–69.</em></p>
@@ -845,7 +967,7 @@ R    return label, count
 </tr>
 </tbody>
 </table>
-<p>Read <strong>∈</strong> as “is a member of,” <strong>∀</strong> as “for every,” and <strong>∃</strong> as “there is at least one.” Read a prime, as in <strong>stock′</strong>, as the value after the operation. For this course, recognize Z as data and operation constraints. Use statecharts for event-driven behavior, and assertions, contracts and proofs for code correctness.</p>
+<p>Read <strong>∈</strong> as “is a member of,” <strong>∀</strong> as “for every,” and <strong>∃</strong> as “there is at least one.” In a Z declaration, <code>stock : ℤ</code> introduces an integer named stock. In a predicate, <code>stock ∈ 0 .. 8</code> requires stock to be one of the integers from 0 through 8. Read a prime, as in <strong>stock′</strong>, as the value after the operation.</p>
 <p><strong>Recipe.</strong> Identify the variables and allowed values. Rewrite vague words as thresholds or observable events. Give the starting conditions and the promised outcome. For a loop, check the invariant on entry, show each iteration preserves it, use it when the loop ends, and identify what makes the loop end.</p>
 <figure class="study-figure">
 <svg viewBox="0 0 640 151" role="img" aria-label="Initial loop pair zero and zero becomes one and two, then two and six, then three and seven, adding 2, 4 and 1 respectively.">
@@ -862,7 +984,74 @@ R    return label, count
 
 <p><strong>Worked example.</strong> A workshop has 8 places. Translate “take valid bookings” to a Z-style rule: <code>stock</code> is an integer with <strong>0 ≤ stock ≤ 8</strong>. Reserve one with precondition <strong>stock ≥ 1</strong> and postcondition <strong>stock′ = stock − 1</strong>. At stock 3 a reservation leaves 2, so the bound still holds. At stock 0 the precondition is false. To require a visible “sold out” reply, specify that branch separately with <strong>stock′ = stock</strong>.</p>
 <p>For a loop proof, total three counts <code>[2, 4, 1]</code>. Before the loop, <code>i = 0</code> and <code>sum = 0</code>. At each step, the invariant “sum equals the total of the first i counts” holds: adding the next count and incrementing i keeps it true. The successive pairs (i, sum) are <strong>(0,0), (1,2), (2,6), (3,7)</strong>. The number left, 3 − i, decreases by 1 each round. At exit i = 3, so the invariant gives sum = 7. The same invariant and progress argument apply to any list when you replace 3 with its length.</p>
-<p class="blurt">Write a state invariant and one pre/post pair. In the loop proof, name the entry, preservation, exit and termination checks.</p>
+<h3 id="formal-methods-recall">Match the question to the formal method</h3>
+<p><strong>Requirements engineering</strong> starts with the work the software will support. <strong>Domain engineering</strong> identifies concepts and rules shared by applications in that line of work. <strong>Elicitation</strong> gathers needs from users and other sources. <strong>Modeling and documentation</strong> record the needs, and <strong>validation</strong> checks that the recorded requirements match those needs.</p>
+<p><strong>Work a requirement.</strong> A bus depot says “charge low batteries quickly.” Learn what counts as a battery reading and when the depot can assign chargers. That is domain engineering. Ask dispatchers for the cutoff and deadline. Record “If charge is below 20%, assign an available charger within 5 minutes of the reading.” Ask users how to handle zero available chargers. Apply <strong>PUCV</strong> in order. A threshold and clock make the rule <strong>precise</strong>. Saying exactly when the clock starts makes it <strong>unambiguous</strong>. Compare it with the depot's capacity rules for <strong>consistency</strong>. Use a 19% reading at 06:00 with a charger available and check the log by 06:05 for <strong>verifiability</strong>. A 20% reading does not trigger this particular rule.</p>
+<table>
+<thead>
+<tr>
+<th>Formalization tradition</th>
+<th>Cue in a question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model-oriented specification</strong></td>
+<td>What is allowed in the data? In Z, specify that each bus has at most one active charger assignment.</td>
+</tr>
+<tr>
+<td><strong>Behavioral modeling</strong></td>
+<td>Which events change state? Model charging transitions with statecharts or concurrency with TLA+.</td>
+</tr>
+<tr>
+<td><strong>Program verification</strong></td>
+<td>Does the code meet its precondition and postcondition contract? Prove that a relevant routine preserves charger capacity.</td>
+</tr>
+</tbody>
+</table>
+<figure class="study-figure">
+<svg viewBox="0 0 350 166" style="min-width:0" role="img" aria-label="Lecture 10a's spectrum of rigor runs from assertions to statecharts and model checking to Z specifications to full mechanized proofs.">
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953">
+<path d="M34 21 V148 M28 142 L34 148 L40 142" fill="none" stroke="#365d7a" stroke-width="2"/>
+<g fill="#e0edf8" stroke="#587892"><rect x="60" y="9" width="274" height="29" rx="6"/><rect x="60" y="47" width="274" height="29" rx="6"/><rect x="60" y="85" width="274" height="29" rx="6"/><rect x="60" y="123" width="274" height="29" rx="6"/></g>
+<text font-size="17"><tspan x="73" y="30">Assertions</tspan><tspan x="73" y="68">Statecharts and model checking</tspan><tspan x="73" y="106">Z specifications</tspan><tspan x="73" y="144">Full mechanized proofs</tspan></text>
+</g>
+</svg>
+<figcaption>Lecture 10a's spectrum of rigor. Choose enough precision to answer the question, then combine it with tests and operational evidence.</figcaption>
+</figure>
+
+<p><strong>Five myths to recognize.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Myth</th>
+<th>What to remember</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A full proof makes testing unnecessary.</td>
+<td>A proof covers stated properties under assumptions. Test the deployed software.</td>
+</tr>
+<tr>
+<td>Only safety-critical software benefits.</td>
+<td>Ordinary business and infrastructure rules can benefit wherever reliability matters.</td>
+</tr>
+<tr>
+<td>You need advanced mathematics to start.</td>
+<td>Engineers can use lightweight tools such as assertions and model checkers.</td>
+</tr>
+<tr>
+<td>Total cost always rises.</td>
+<td>Upfront effort can reduce rework and maintenance. Weigh the costs for the project.</td>
+</tr>
+<tr>
+<td>Large systems never use formal methods.</td>
+<td>See the industrial AWS cases in <a href="#b7">Block 7</a>.</td>
+</tr>
+</tbody>
+</table>
+<p class="blurt">Write PUCV, the three traditions and one pre/post pair. In the loop proof, name the entry, preservation, exit and termination checks.</p>
 <details>
 <summary>Check 6.1 · A policy says “Every valid ticket must have a seat.” Should the leading quantifier be for every or there exists?</summary>
 <p><strong>For every ticket.</strong> One precise version is “For every valid ticket t, there exists an assigned seat s for t.” To rule out two people in one seat, add a separate uniqueness condition across tickets.</p>
@@ -871,8 +1060,12 @@ R    return label, count
 <summary>Check 6.2 · If the reserve operation sees stock = 0, does a precondition of stock ≥ 1 itself promise a rejection output?</summary>
 <p><strong>No.</strong> It marks the cases in which the reserve guarantee applies. A separate result for stock = 0 can specify the reply and the unchanged value.</p>
 </details>
+<details>
+<summary>Check 6.3 · A statechart checks all modeled events. Why still test the deployed charger?</summary>
+<p>The model represents selected states and events. Test the real sensors, timing and software integration, including cases where the implementation behaves differently from the model.</p>
+</details>
 <p class="trapbox"><strong>Exam trap.</strong> A precise requirement can describe the wrong thing. Check that it matches the stakeholder's intent, then check whether the design or code satisfies it.</p>
-<p><em>Course evidence: L10a, PDF pp. 4–11 and 13–25, L09a pp. 10–13, and the Week 14 Z overview.</em></p>
+<p><em>Course evidence: L10a, PDF pp. 4–11, 13–25 and 28, L09a pp. 10–13, and the Week 14 Z overview. Z notation: Spivey, The Z Notation, 2nd ed., ch. 1.</em></p>
 <h2 id="b7">7 · Model checking and AWS</h2>
 <p><strong>In one sentence.</strong> A model checker automatically searches the behaviors of a precise model for a violation of a stated rule.</p>
 <table>
@@ -989,7 +1182,7 @@ R    return label, count
 </tr>
 <tr>
 <td>1970 · Winston Royce and large-system development</td>
-<td>Discussed staged development and described feedback between stages and ways to reduce late surprises. His paper warned about the risks of a simple staged plan.</td>
+<td>Warned about late discovery in a staged plan. Fig. 4 shows testing sending work back to design. L03 uses <strong>waterfall</strong> for the linear, sequential model.</td>
 </tr>
 <tr>
 <td>1972 · David Parnas on modules</td>
@@ -1004,8 +1197,8 @@ R    return label, count
 <td>Used repeated development cycles driven by the most important risks. A cycle can use a prototype to reduce uncertainty before committing to more work.</td>
 </tr>
 <tr>
-<td>1990s · Extreme Programming (XP)</td>
-<td>Brought short releases and continuous feedback into engineering practice through tests, simple design, refactoring and pair programming.</td>
+<td>1996 · Extreme Programming (XP) at Chrysler</td>
+<td>The lecture associates XP with this project. It combines short releases and continuous feedback with engineering practices such as test-driven development and pair programming.</td>
 </tr>
 <tr>
 <td>2001 · Agile Manifesto</td>
@@ -1018,15 +1211,45 @@ R    return label, count
 <svg viewBox="0 0 640 132" role="img" aria-label="The chronological landmarks are Turing, the NATO conference, Royce, Harel, Extreme Programming and the Agile Manifesto.">
 <defs><marker id="arr581-8" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#365d7a"/></marker></defs>
 <g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953">
-<text x="320" y="24" text-anchor="middle" font-size="15" font-weight="600"><tspan x="320" dy="0">Computability → disciplined development → feedback</tspan></text><path d="M34 72 H610" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-8)"/><circle cx="55" cy="72" r="6" fill="#365d7a"/><text x="55" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="55" dy="0">1936</tspan></text><text x="55" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="55" dy="0">Turing</tspan></text><circle cx="159" cy="72" r="6" fill="#365d7a"/><text x="159" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="159" dy="0">1968</tspan></text><text x="159" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="159" dy="0">NATO</tspan></text><circle cx="263" cy="72" r="6" fill="#365d7a"/><text x="263" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="263" dy="0">1970</tspan></text><text x="263" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="263" dy="0">Royce</tspan></text><circle cx="367" cy="72" r="6" fill="#365d7a"/><text x="367" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="367" dy="0">1987</tspan></text><text x="367" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="367" dy="0">Harel</tspan></text><circle cx="471" cy="72" r="6" fill="#365d7a"/><text x="471" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="471" dy="0">1990s</tspan></text><text x="471" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="471" dy="0">XP</tspan></text><circle cx="575" cy="72" r="6" fill="#365d7a"/><text x="575" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="575" dy="0">2001</tspan></text><text x="575" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="575" dy="0">Agile</tspan></text>
+<text x="320" y="24" text-anchor="middle" font-size="15" font-weight="600"><tspan x="320" dy="0">Computability → disciplined development → feedback</tspan></text><path d="M34 72 H610" fill="none" stroke="#365d7a" stroke-width="2" marker-end="url(#arr581-8)"/><circle cx="55" cy="72" r="6" fill="#365d7a"/><text x="55" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="55" dy="0">1936</tspan></text><text x="55" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="55" dy="0">Turing</tspan></text><circle cx="159" cy="72" r="6" fill="#365d7a"/><text x="159" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="159" dy="0">1968</tspan></text><text x="159" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="159" dy="0">NATO</tspan></text><circle cx="263" cy="72" r="6" fill="#365d7a"/><text x="263" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="263" dy="0">1970</tspan></text><text x="263" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="263" dy="0">Royce</tspan></text><circle cx="367" cy="72" r="6" fill="#365d7a"/><text x="367" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="367" dy="0">1987</tspan></text><text x="367" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="367" dy="0">Harel</tspan></text><circle cx="471" cy="72" r="6" fill="#365d7a"/><text x="471" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="471" dy="0">1996</tspan></text><text x="471" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="471" dy="0">XP</tspan></text><circle cx="575" cy="72" r="6" fill="#365d7a"/><text x="575" y="56" text-anchor="middle" font-size="15" font-weight="600"><tspan x="575" dy="0">2001</tspan></text><text x="575" y="103" text-anchor="middle" font-size="15" font-weight="600"><tspan x="575" dy="0">Agile</tspan></text>
 </g>
 </svg>
 <figcaption>The milestones are spaced for reading. The gaps in years vary.</figcaption>
 </figure>
 
 <p><strong>Worked example.</strong> Put these cards in order: the Agile Manifesto, the NATO conference and Harel's paper. The order is <strong>1968 conference → 1987 statecharts paper → 2001 Manifesto</strong>. Then match one concern to each: software production as a discipline, the complexity of reactive behavior and adapting through feedback. The first and last events are 33 years apart.</p>
+<h3 id="royce-xp-agile">Royce, XP and the Manifesto</h3>
+<p><strong>Royce's five recommendations.</strong> For a large or unfamiliar system, do preliminary program design, document the design, build an early pilot for high-risk parts, plan and oversee testing, and involve the customer before delivery. For a timetable service, prototype a peak-load data feed and measure delays before committing to the full design. That is Royce's “do it twice” step in action. Fig. 4 illustrates why waiting until late testing can force a redesign.</p>
+<p><strong>XP practice names.</strong> L09a p. 14 groups twelve practices on one slide. For planning and feedback, recall Planning Game, Small Releases, 40-Hour Week and On-Site Customer. For shared work, recall Metaphor (a shared way to describe the system), Collective Ownership, Pair Programming and Coding Standards. For code, recall Simple Design, TDD, Refactoring and Continuous Integration.</p>
+<table>
+<thead>
+<tr>
+<th>When these compete</th>
+<th>The 2001 Manifesto gives priority to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A process or tool versus talking through a handoff</td>
+<td>People and their interactions</td>
+</tr>
+<tr>
+<td>Extensive documentation versus a usable feature</td>
+<td>Working software</td>
+</tr>
+<tr>
+<td>Negotiating contract details versus solving the problem together</td>
+<td>Customer collaboration</td>
+</tr>
+<tr>
+<td>Sticking to the plan versus acting on new information</td>
+<td>Responding to change</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Worked choice.</strong> Riders find that the timetable hides canceled trips. The team watches a rider use the site, changes its next planned release and demos a working cancellation label. Those choices illustrate interaction, collaboration, responding to change and working software. The schedule and documentation can still help the team deliver.</p>
 <p><strong>Week 15 companion topics.</strong> An inclusive design considers people and contexts that a default design may leave out. Accessible controls work through usable labels, keyboard access and clear feedback. Sustainability looks at impacts such as energy and resource use. Intellectual property includes rights and permissions around work such as code and documentation, so check license terms before incorporating work from elsewhere. Societal impact asks who benefits and who bears the risk from a design choice. For example, a ticket page that relies on color alone to signal errors can leave some users unable to correct a form. Add a clear text message and check navigation with a keyboard.</p>
-<p class="blurt">Write the dates or periods and a one-line contribution for each. Start with the six milestones in the diagram. Explain why Agile teams can still plan and document their work.</p>
+<p class="blurt">Write the dates and a one-line contribution for the six milestones in the diagram. Name Royce's five recommendations and the Manifesto's four pairs.</p>
 <details>
 <summary>Check 8.1 · Which milestones match “abstract model of computation” and “organizing a model into nested states”?</summary>
 <p><strong>Turing (1936)</strong> and <strong>Harel's statecharts paper (1987)</strong>, respectively.</p>
@@ -1035,8 +1258,12 @@ R    return label, count
 <summary>Check 8.2 · Which comes first, the NATO conference or the published report? What date belongs to the Manifesto?</summary>
 <p>The <strong>conference in 1968</strong> comes before the <strong>report in 1969</strong>. The <strong>Agile Manifesto</strong> is from <strong>2001</strong>.</p>
 </details>
-<p class="trapbox"><strong>Exam trap.</strong> Keep the dates tied to an event. A publication date can differ from the event it documents. Agile gives working software higher priority when values compete and still leaves room for useful documentation.</p>
-<p><em>Course and historical evidence: instructor schedule Week 15, L09a pp. 14–17, Turing's 1936 “On Computable Numbers,” IBM's </em>Fortran<em> history, the NATO 1968 conference report (1969), Royce's 1970 paper pp. 1–3, Parnas's 1972 paper pp. 1053–1058, Harel's 1987 paper pp. 231–233, Boehm's 1988 paper pp. 61–72 and the Agile Manifesto authors' 2001 account.</em></p>
+<details>
+<summary>Check 8.3 · A team pilots its riskiest data feed and invites the client to review it early. Which two Royce recommendations does that illustrate?</summary>
+<p><strong>Build a pilot for the difficult parts</strong> and <strong>involve the customer before delivery</strong>. The pilot gives the team evidence about timing before the full system reaches testing.</p>
+</details>
+<p class="trapbox"><strong>Exam trap.</strong> Keep the dates tied to an event. A publication date can differ from the event it documents. Royce presents a sequential starting point and then adds safeguards. Agile gives working software higher priority when values compete and still leaves room for useful documentation.</p>
+<p><em>Course and historical evidence: instructor schedule Week 15, L03 p. 4, L09a pp. 14–17, Turing's 1936 “On Computable Numbers,” IBM's Fortran history, the NATO 1968 conference report (1969), Royce's 1970 paper, Fig. 4 and Steps 1–5, Parnas's 1972 paper pp. 1053–1058, Harel's 1987 paper pp. 231–233, Boehm's 1988 paper pp. 61–72 and the 2001 Agile Manifesto.</em></p>
 <h2 id="b9">9 · Architecture recap</h2>
 <p><strong>In one sentence.</strong> Architecture describes a system's big pieces, how they connect, and why the designers chose those boundaries.</p>
 <p>A <strong>component</strong> is a unit that performs work or stores information. A <strong>connector</strong> is how components interact, such as a call, a message or a data stream. A <strong>quality attribute</strong> says how well the system behaves, such as response speed, availability or ease of change. A <strong>style</strong> describes a family of system structures. A <strong>pattern</strong> gives a recurring solution to a design problem in context. A <strong>tactic</strong> is a focused decision to improve one quality, such as a timeout to bound waiting. A <strong>service contract</strong> says what an independently callable service promises, using details such as request format, responses and failure behavior.</p>
@@ -1426,16 +1653,16 @@ R    return label, count
 <h3 id="mock-questions-a">A · True or false</h3>
 <p><strong>1 point each.</strong> Choose True or False for each statement.</p>
 <ol>
-<li>Reviewing a change on paper without running the program is a static quality check.</li>
+<li>In a Fagan inspection, the recorder logs a confirmed defect during the meeting and the author addresses it during rework.</li>
 <li>When every input in a five-case test suite produces its expected result, that establishes that the program satisfies its specification for every possible input.</li>
-<li>In test-driven development, refactoring can change the structure of the code while preserving its externally visible behavior.</li>
+<li>If a suite kills every first-order mutant, the coupling effect guarantees that it will kill every mutant with two changes.</li>
 <li>A suite exercises <code>if member: apply_discount()</code> only with member set to true. That suite covers both outcomes of the <code>if</code>.</li>
 <li>“Every submitted work order eventually appears in the maintenance queue” is a safety property.</li>
-<li>A statechart can have two concurrent regions, each with its own active substate at the same time.</li>
+<li>The Mars Climate Orbiter unit mismatch is a dataflow problem even though the navigation software received a value to read.</li>
 <li>Shallow history for a composite state restores the complete nested state configuration that was active on exit.</li>
-<li>A model checker reporting no violations establishes that a separately written implementation has no such violations.</li>
-<li>Agile teams can form plans and revise them based on what they learn from users.</li>
-<li>Reading a value in a branch condition is a predicate use of that value.</li>
+<li>A proof of a design model makes testing the deployed software unnecessary.</li>
+<li>Royce recommended using an early pilot to learn about risky parts of an unfamiliar system.</li>
+<li>Assigning a variable, discarding it without a read, and then assigning it again produces the interior dataflow pairs <code>dk</code> and <code>kd</code>.</li>
 </ol>
 <h3 class="mock-sheet" id="mock-questions-b">B · Matching</h3>
 <p><strong>1 point per row.</strong> Use each letter at most once in its group. Each group has one unused choice.</p>
@@ -1723,18 +1950,18 @@ R    return label, count
 <details>
 <summary>A · Q1–10 answers and explanations · 10 points</summary>
 <ol>
-<li><strong>True.</strong> A static check inspects a work product without running the program. Executing the change with a test input would be a dynamic check.</li>
+<li><strong>True.</strong> The recorder writes the defect down in the meeting and the author repairs the work during rework. Follow-up checks the repair.</li>
 <li><strong>False.</strong> Five successful runs establish five observed successes. A sixth input could still violate the specification. To make a universal claim, you need evidence covering the entire stated domain.</li>
-<li><strong>True.</strong> In red → green → refactor, first observe the new test fail, then make it pass, then improve the implementation while keeping its observable behavior.</li>
+<li><strong>False.</strong> The coupling effect describes a tendency. In <code>x + 1 - 1</code>, changing either 1 to 2 changes the result. Changing both to 2 cancels out and gives the original result.</li>
 <li><strong>False.</strong> Taking the true edge calls <code>apply_discount()</code> and can execute every statement. Branch coverage also requires a run that takes the false edge.</li>
 <li><strong>False.</strong> This is a liveness property because it requires progress eventually. A safety property forbids a bad event, such as showing a work order with no assigned location.</li>
-<li><strong>True.</strong> Concurrent regions run side by side in the model. For example, a scanner can have Paper Feed in Loaded while its Connection region is Online.</li>
+<li><strong>True.</strong> The number had meaning at both ends, but the meanings differed. Ground software wrote pound-force seconds and navigation interpreted the numbers as newton-seconds.</li>
 <li><strong>False.</strong> Shallow history remembers the last active <strong>direct</strong> child. The child uses its normal entry defaults at deeper levels. Deep history can restore the nested state configuration.</li>
-<li><strong>False.</strong> The result concerns the checked model, property and exploration scope. Comparing implementation traces with the specification supplies evidence about the separate program.</li>
-<li><strong>True.</strong> An Agile team can plan, deliver a small increment, get feedback and revise the plan when the facts change.</li>
-<li><strong>True.</strong> A predicate use helps choose where execution goes. Reading a number to compute a total is a computation use.</li>
+<li><strong>False.</strong> The proof concerns a property of the design under stated assumptions. Implementation, integration and deployment tests check behavior that the model may leave out.</li>
+<li><strong>True.</strong> Royce advised an early trial of difficult design or operational parts. Measure a critical timing requirement on that trial before building the complete system.</li>
+<li><strong>True.</strong> The action trace is <code>d k d</code>. The first assignment is lost without a use, so <code>dk</code> merits attention. The later definition after the kill gives <code>kd</code>.</li>
 </ol>
-<p><em>See L09a pp. 9–15 and 24–30, L09b pp. 8–9 and 52–54, L10a pp. 13–24, L10b pp. 43–45, and the 2001 Agile Manifesto.</em></p>
+<p><em>See L09a pp. 9–15, L09b pp. 11–12, 20 and 58, L10a pp. 18–24 and 28, L10b pp. 43–45, and Royce's 1970 paper, Step 3.</em></p>
 </details>
 <h3 class="mock-sheet" id="mock-solutions-matching">Solutions · Matching</h3>
 <details>
@@ -1899,6 +2126,10 @@ const cards = [
   ["History and recap", "How do passive and active repositories differ?", "In a passive repository each component asks: it queries or polls, so it sees a change only at its next check. An active repository calls each registered component when data changes. That is timelier but needs callbacks and a calling order."],
   ["History and recap", "What are the steps of a strangler fig migration?", "Put a gateway in front of the monolith. Move one feature to a new service and route its requests there. Repeat until no route reaches the monolith, then retire it."],
   ["History and recap", "How do you distinguish pipe-and-filter from repository architecture?", "In pipe-and-filter, outputs flow from one processing step to the next. In a repository, separate components coordinate through a shared store."],
+  ["Testing", "What are the five phases of a Fagan inspection?", "Planning, preparation, meeting, rework, follow-up. The recorder logs defects in the meeting, then the author repairs them during rework."],
+  ["Testing", "What do AOR, ROR, COR and OVR change?", "AOR changes arithmetic, ROR changes a comparison, COR changes a Boolean operator such as AND, and OVR substitutes an operand such as a variable or constant."],
+  ["Formal evidence", "What does PUCV ask you to check in a requirement?", "Precise, unambiguous, consistent and verifiable. Use defined thresholds and units, one interpretation, agreement with other rules and a way to check the result."],
+  ["History and recap", "What did Royce mean by doing it twice?", "Use a pilot to test high-risk parts early. Then build the system you will deliver with the benefit of what the pilot taught you."],
 ];
 
 const quiz = [
@@ -1944,6 +2175,18 @@ const quiz = [
     "The retrospective improves the team's way of working. The review gathers feedback on the product.", "b10"],
   ["D1 copies a request of 0 or 3 into seats. D2 sets seats to 3 on a group booking. P checks seats > 0. R returns seats after either outcome. Both existing tests took P true, one carrying D1 and one carrying D2. Which test completes all-uses with outgoing edges marked?", ["Request 0, individual booking", "Request 0, group booking", "Request 3, individual booking"], 0,
     "Only request 0 without the group overwrite carries D1 to P false. D2 always writes 3, so D2 cannot reach P false.", "b2"],
+  ["True or false? In a Fagan inspection, the recorder repairs the defect during rework.", ["True", "False"], 1,
+    "The reader walks the group through the work and the recorder logs defects. The author fixes the work during rework.", "fagan-inspection"],
+  ["True or false? Reading a discarded value is ku, while discarding a freshly assigned value without a read is dk.", ["True", "False"], 0,
+    "Write d for define, u for use and k for kill. The order of the actions determines the code.", "dataflow-anomalies"],
+  ["True or false? In the lecture's mutation vocabulary, changing a comparison from >= to > is AOR.", ["True", "False"], 1,
+    "It's ROR, relational operator replacement. Changing addition to subtraction is AOR.", "mutation-operators"],
+  ["True or false? Checking that two charger rules never require conflicting actions is a consistency check in PUCV.", ["True", "False"], 0,
+    "Consistency asks whether the rules can hold together. Verifiability asks how you can collect evidence that a rule was met.", "formal-methods-recall"],
+  ["True or false? You can use a behavioral model to check which events change state, and a Z specification to state constraints on stored values.", ["True", "False"], 0,
+    "The behavior cue is events over time. The model-oriented Z cue is which states and operations are allowed.", "formal-methods-recall"],
+  ["True or false? The Agile Manifesto gives greater weight to sticking to a plan than to responding to new information.", ["True", "False"], 1,
+    "The Manifesto gives priority to responding to change when those values compete. A plan can still guide the team.", "royce-xp-agile"],
 ];
 
 const lampStates = { off: "Off", bright: "On → Bright", dim: "On → Dim" };
