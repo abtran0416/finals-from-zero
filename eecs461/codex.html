@@ -204,8 +204,10 @@ button, select { font: inherit }
 .sched li { grid-template-columns: 25px 6.5rem 1fr 4rem }
 .sched .t { font-size: .88em; white-space: nowrap }
 .sched .w small { display: block; color: var(--muted); font-size: .87em }
-.sched li.done .w a { text-decoration: line-through }
+.sched li.done .w > :first-child { text-decoration: line-through }
 .sched li.done .w { opacity: 1; text-decoration: none }
+.sched.sittings li { grid-template-columns: 25px 5.6rem minmax(0, 1fr) }
+.sched.sittings small { overflow-wrap: anywhere }
 .facts div { min-width: 0 }
 .paths { margin: 0 0 1.3rem }
 .paths h3 { margin: 0 0 .45rem }
@@ -309,7 +311,7 @@ figure.clt-figure svg { min-width: 0 }
   <div>
     <h3>Start from zero</h3>
     <p>Do blocks <a href="#b0">0</a>–<a href="#b2">2</a> in order so you can read the symbols and probabilities in the later blocks. Then use the full checklist. Read the example, close the page, write the steps from memory and try a check.</p>
-    <a href="#study-schedule">Go to the checklist</a>
+    <a href="#study-schedule">Go to the checklist</a> · <a href="#paper-sittings">Plan your paper sittings</a>
   </div>
   <div>
     <h3>100-minute route</h3>
@@ -342,6 +344,37 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b14" data-start="310" data-end="330"><input type="checkbox" aria-label="Complete 14 · Short proofs"><span class="t">5:10–5:30</span><div class="w"><a href="#b14">14 · Short proofs</a><small>Write three short arguments from definitions and state the reason for each step.</small></div><span class="m">20 min</span></li>
     </ol>
     <p class="pdf-links"><a data-local-pdf="../LESSON-CODEX.pdf" href="pdf/LESSON-CODEX.pdf">Download the lesson PDF</a> · <a href="#clt-lab">Try the binomial and normal lab</a></p>
+    <section aria-labelledby="paper-sittings">
+  <h3 id="paper-sittings">Timed paper sittings</h3>
+  <p>Schedule these separately from the 5-hour 30-minute study timer. Find the four course papers in Canvas under <strong>Files → Exams and Exam Solutions</strong>. Set a timer for each and save the marking for afterward. If you can fit only one sitting, use the final mock for Lectures 7–10.</p>
+  <ol class="sched sittings" id="paper-schedule">
+    <li data-block="spring-midterm-1">
+      <input type="checkbox" aria-label="Complete Spring 2026 practice Midterm 1">
+      <span class="t">110 min</span>
+      <div class="w"><strong>Spring 2026 practice Midterm 1</strong><small>Open exam1.practice.f26.pdf. Mark with solns.exam1.practice.f26.pdf. Revisit blocks <a href="#b0">0</a>, <a href="#b1">1</a> and <a href="#b13">13</a>.</small></div>
+    </li>
+    <li data-block="spring-midterm-2">
+      <input type="checkbox" aria-label="Complete Spring 2026 practice Midterm 2">
+      <span class="t">110 min</span>
+      <div class="w"><strong>Spring 2026 practice Midterm 2</strong><small>Open exam2.practice.f26.pdf. Mark with solns.exam2.practice.f26.pdf. Revisit blocks <a href="#b0">0</a>–<a href="#b2">2</a>.</small></div>
+    </li>
+    <li data-block="fall-midterm-1">
+      <input type="checkbox" aria-label="Complete Fall 2026 Midterm 1">
+      <span class="t">110 min</span>
+      <div class="w"><strong>Fall 2026 Midterm 1</strong><small>Redo your returned version or cover the answers in KEY x or y. Mark with the matching key. Revisit blocks <a href="#b0">0</a>, <a href="#b1">1</a> and <a href="#b13">13</a>.</small></div>
+    </li>
+    <li data-block="fall-midterm-2">
+      <input type="checkbox" aria-label="Complete Fall 2026 Midterm 2">
+      <span class="t">110 min</span>
+      <div class="w"><strong>Fall 2026 Midterm 2</strong><small>Redo your returned version or cover the answers in KEY x or y. Mark with the matching key. Revisit blocks <a href="#b0">0</a>–<a href="#b2">2</a>.</small></div>
+    </li>
+    <li data-block="final-mock">
+      <input type="checkbox" aria-label="Complete the EECS 461 final practice exam">
+      <span class="t">150 min</span>
+      <div class="w"><a href="#v-mock">EECS 461 final practice exam</a><small>Use the mock's own timer. Mark with the worked solutions and revisit the blocks for any missed parts.</small></div>
+    </li>
+  </ol>
+</section>
   </section>
 
   <section id="v-lesson" class="view" aria-labelledby="lesson-title">
@@ -3093,9 +3126,10 @@ function refreshHeaderHeight() {
   document.documentElement.style.setProperty("--bar-height", `${$(".bar").offsetHeight + 10}px`);
 }
 
-const blocks = $$("#schedule li");
+const studyBlocks = $$("#schedule li");
+const blocks = [...studyBlocks, ...$$("#paper-schedule li")];
 const boxes = blocks.map(block => $("input", block));
-const studyDuration = Number(blocks.at(-1).dataset.end) * 60000;
+const studyDuration = Number(studyBlocks.at(-1).dataset.end) * 60000;
 let studyStart = progress.studyStart || 0;
 let studyElapsed = progress.studyElapsed || 0;
 let mockEnd = progress.mockEnd || 0;
@@ -3114,7 +3148,7 @@ function tick() {
   $("#clock").textContent = new Date(time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
   const elapsed = Math.floor(studyTime(time) / 60000);
   const running = studyStart > 0 && studyTime(time) < studyDuration;
-  const current = running && blocks.find(block => Number(block.dataset.start) <= elapsed && elapsed < Number(block.dataset.end));
+  const current = running && studyBlocks.find(block => Number(block.dataset.start) <= elapsed && elapsed < Number(block.dataset.end));
   const next = blocks.find((_, i) => !boxes[i].checked);
   const done = boxes.filter(box => box.checked).length;
   const count = `${done} of ${blocks.length} done`;
@@ -3130,7 +3164,7 @@ function tick() {
   const key = status + (chosen?.dataset.block || "");
   if (key !== lastStatus) {
     $("#now").replaceChildren(status);
-    if (chosen) $("#now").append($("a", chosen).cloneNode(true));
+    if (chosen) $("#now").append($(".w > :first-child", chosen).cloneNode(true));
     lastStatus = key;
   }
   const available = studyTime(time) < studyDuration;
@@ -3152,11 +3186,13 @@ function tick() {
 }
 
 restoreChecklist();
-$("#schedule").addEventListener("change", () => {
+function saveChecklist() {
   progress.done = Object.fromEntries(blocks.map((block, i) => [block.dataset.block, boxes[i].checked]));
   save();
   tick();
-});
+}
+$("#schedule").addEventListener("change", saveChecklist);
+$("#paper-schedule")?.addEventListener("change", saveChecklist);
 $("#reset-plan").addEventListener("click", () => {
   progress.done = {};
   restoreChecklist();
