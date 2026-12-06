@@ -334,7 +334,7 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b2" data-start="50" data-end="85"><input type="checkbox" aria-label="Complete 2 · Dataflow and coverage"><span class="t">0:50–1:25</span><div class="w"><a href="#b2">2 · Dataflow and coverage</a><small>Mark definitions and uses and choose tests for three coverage rules.</small></div><span class="m">35 min</span></li>
 <li data-block="b3" data-start="85" data-end="105"><input type="checkbox" aria-label="Complete 3 · Test adequacy"><span class="t">1:25–1:45</span><div class="w"><a href="#b3">3 · Test adequacy</a><small>Kill a mutant, compute two scores and choose when to stop.</small></div><span class="m">20 min</span></li>
 <li data-block="b4" data-start="105" data-end="135"><input type="checkbox" aria-label="Complete 4 · State machines, guards and actions"><span class="t">1:45–2:15</span><div class="w"><a href="#b4">4 · State machines, guards and actions</a><small>Trace the next state, stored data and output from an event list.</small></div><span class="m">30 min</span></li>
-<li data-block="b5" data-start="135" data-end="165"><input type="checkbox" aria-label="Complete 5 · Statecharts and model-based tests"><span class="t">2:15–2:45</span><div class="w"><a href="#b5">5 · Statecharts and model-based tests</a><small>Order nested actions and choose tests for states and transitions.</small></div><span class="m">30 min</span></li>
+<li data-block="b5" data-start="135" data-end="165"><input type="checkbox" aria-label="Complete 5 · Statecharts and model-based tests"><span class="t">2:15–2:45</span><div class="w"><a href="#b5">5 · Statecharts and model-based tests</a><small>Order nested actions, trace a restarted timer and choose transition tests.</small></div><span class="m">30 min</span></li>
 <li data-block="b6" data-start="165" data-end="195"><input type="checkbox" aria-label="Complete 6 · Specifications, Z and program proofs"><span class="t">2:45–3:15</span><div class="w"><a href="#b6">6 · Specifications, Z and program proofs</a><small>Turn an English rule into a precise condition and trace a proof.</small></div><span class="m">30 min</span></li>
 <li data-block="b7" data-start="195" data-end="225"><input type="checkbox" aria-label="Complete 7 · Model checking and AWS"><span class="t">3:15–3:45</span><div class="w"><a href="#b7">7 · Model checking and AWS</a><small>Read a counterexample and match each method to its evidence.</small></div><span class="m">30 min</span></li>
 <li data-block="b8" data-start="225" data-end="245"><input type="checkbox" aria-label="Complete 8 · History from Turing to Agile"><span class="t">3:45–4:05</span><div class="w"><a href="#b8">8 · History from Turing to Agile</a><small>Match people and milestones to the problems they addressed.</small></div><span class="m">20 min</span></li>
@@ -409,7 +409,7 @@ figure.clt-figure svg { min-width: 0 }
 <td>6</td>
 <td><a href="#b5">5 · Statecharts and model-based tests</a></td>
 <td>135–165 min</td>
-<td>Order nested actions and choose tests for states and transitions.</td>
+<td>Order nested actions, trace a restarted timer and choose transition tests.</td>
 </tr>
 <tr>
 <td>8</td>
@@ -914,7 +914,71 @@ R    return label, count
 </figure>
 
 <p><strong>Worked example.</strong> A printer starts in Working → Printing. The event <code>service</code> from Working goes to Service with action <code>openPanel</code>. Service's default entry arrow runs <code>setTimer</code> before entering Check. With logging on state entry and exit, the trace is <strong>exit Printing → exit Working → openPanel → enter Service → setTimer → enter Check</strong>. Next, <code>clean</code> moves to Clean. From Clean, <code>done</code> returns to Working, whose default child is Printing. Compare two later paths after leaving Service from Clean. Ordinary re-entry enters Check again. Entering the shallow history marker of Service restores Clean because Clean was the last active immediate child. In this example, the path <strong>service, clean, done</strong> visits every modeled leaf and takes all three named arrows. If a fourth arrow <code>done</code> from Check to Working is added, you need a run that takes it for transition coverage.</p>
-<p class="blurt">Write the six action positions for the service transition, the three coverage levels and the difference between H and H*.</p>
+<h3 id="timed-statechart-events">Trace a timer that starts on entry</h3>
+<p>A <strong>time event</strong> can trigger an arrow. Read <code>after(8 s)</code> as “eight seconds from entering the state at the tail of the arrow.” That state is the <strong>source</strong>. An early exit cancels the timer. Each re-entry starts a fresh countdown.</p>
+<p><strong>Recipe.</strong> Write the active state and its deadline beside each event. On entry, add the duration to the entry time. If you take an early exit, cross out the deadline. When the current deadline arrives, follow the timer arrow if its source is still active and its guard, if any, is true. Record the new state and the output.</p>
+<p><strong>Worked example.</strong> A museum kiosk starts in Ready with its speaker silent. The <code>play</code> button takes it to Playing and starts the audio. From Playing, either <code>stop</code> or <code>after(8 s)</code> returns it to Ready and silences the speaker. The model handles the timeout at its deadline, with no competing button press then. Each row shows what you see after handling any event at that time.</p>
+<figure class="study-figure">
+<svg viewBox="0 0 330 137" style="min-width:0;max-width:360px" role="img" aria-labelledby="kiosk-timer-title">
+<title id="kiosk-timer-title">Playing from zero to three seconds, Ready from three to five, Playing again from five to thirteen. The original eight-second deadline is canceled.</title>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#1c3953" font-size="14">
+  <text x="20" y="24" font-size="16" font-weight="600">Kiosk state by time</text>
+  <rect x="20" y="37" width="60" height="29" rx="3" fill="#d8efe9" stroke="#587892"/>
+  <rect x="80" y="37" width="40" height="29" rx="3" fill="#e0edf8" stroke="#587892"/>
+  <rect x="120" y="37" width="160" height="29" rx="3" fill="#d8efe9" stroke="#587892"/>
+  <text x="50" y="56" text-anchor="middle">Playing</text>
+  <text x="100" y="56" text-anchor="middle">Ready</text>
+  <text x="200" y="56" text-anchor="middle">Playing</text>
+  <path d="M20 66v10 M80 66v10 M120 66v10 M280 66v10" stroke="#365d7a" stroke-width="1.5" fill="none"/>
+  <path d="M180 66v10 M180 96v9" stroke="#365d7a" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+  <text x="20" y="91" text-anchor="middle">0 s</text>
+  <text x="80" y="91" text-anchor="middle">3 s</text>
+  <text x="120" y="91" text-anchor="middle">5 s</text>
+  <text x="180" y="91" text-anchor="middle">8 s</text>
+  <text x="280" y="91" text-anchor="middle">13 s</text>
+  <text x="180" y="121" text-anchor="middle">Canceled</text>
+  <text x="280" y="121" text-anchor="middle">Audio stops</text>
+</g>
+</svg>
+<figcaption>The stop at 3 s cancels the first deadline at 8 s. The new Playing visit ends at 5 + 8 = 13 s.</figcaption>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event or observation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 s</td>
+<td>Play. Playing, audio on. First deadline is 0 + 8 = 8 s.</td>
+</tr>
+<tr>
+<td>3 s</td>
+<td>Stop. Ready, audio off. Discard the 8 s deadline.</td>
+</tr>
+<tr>
+<td>5 s</td>
+<td>Play again. Playing, audio on. New deadline is 5 + 8 = 13 s.</td>
+</tr>
+<tr>
+<td>8 s</td>
+<td>Still Playing. Only 3 s have passed since the latest entry.</td>
+</tr>
+<tr>
+<td>12.999 s</td>
+<td>Still Playing, audio on. The new deadline is 1 ms away.</td>
+</tr>
+<tr>
+<td>13 s</td>
+<td>Timeout. Take the arrow to Ready, audio off.</td>
+</tr>
+</tbody>
+</table>
+<p>For a test of the timeout, check both the state and the speaker just before the deadline and immediately after the timer fires. Check the canceled deadline too. If a question schedules another event at the exact deadline, use the ordering rule it gives.</p>
+<p class="blurt">Write the six action positions for the service transition, the three coverage levels and the difference between H and H*. Rebuild the timer trace using the latest entry time.</p>
 <details>
 <summary>Check 5.1 · The printer has a paper region (Loaded, Empty) and a network region (Online, Offline). How many state combinations exist if every pairing is allowed?</summary>
 <p><strong>2 × 2 = 4.</strong> Simultaneous active states can be “Loaded and Offline.” Orthogonal regions let you draw the two independent parts without drawing all four combinations as separate states.</p>
@@ -927,8 +991,12 @@ R    return label, count
 <summary>Check 5.3 · One test starts in Working and sends service. A second test starts directly in Check and sends clean. Did the tests cover the service–clean pair?</summary>
 <p><strong>No.</strong> The two arrows must occur consecutively in one trace. Start Working → Printing and send <code>service, clean</code> to exercise the pair.</p>
 </details>
-<p class="trapbox"><strong>Exam trap.</strong> A box can name a superstate and two regions inside it can each be active. History is used when the incoming path aims at the history marker. A plain entry can follow the default child.</p>
-<p><em>Course evidence: L10b, PDF pp. 31–45, 49–51 and 54–62. The course practice notice uses simplified text token extractors, so trace against the event and character rules you are given.</em></p>
+<details>
+<summary>Check 5.4 · Play at 2 s, stop at 4 s and play again at 7 s. What do you observe at 10 s and just before and after the timer fires?</summary>
+<p><strong>Playing and audible at 10 s and at 14.999 s. Ready and silent after the timeout at 15 s.</strong> The stop cancels the first deadline of 2 + 8 = 10 s. The new deadline is 7 + 8 = 15 s.</p>
+</details>
+<p class="trapbox"><strong>Exam trap.</strong> A box can name a superstate and two regions inside it can each be active. History is used when the incoming path aims at the history marker. A plain entry can follow the default child. Count uninterrupted time in the timer's source state. Each re-entry supplies a new start time.</p>
+<p><em>See L10b PDF pp. 31–45, 49–51 and 54–62. Timeout notation is on PDF pp. 57–59 (slides 60–62). For relative time events, see UML 2.5.1 §§13.3.3.4 and 13.3.4 and UML 1.4.1 §4.12.2.16.</em></p>
 <div id="course-lab"></div>
 <h2 id="b6">6 · Specifications, Z and program proofs</h2>
 <p><strong>In one sentence.</strong> A formal specification states the rules so precisely that someone can calculate whether a model or program obeys them.</p>
@@ -2130,6 +2198,7 @@ const cards = [
   ["Testing", "What do AOR, ROR, COR and OVR change?", "AOR changes arithmetic, ROR changes a comparison, COR changes a Boolean operator such as AND, and OVR substitutes an operand such as a variable or constant."],
   ["Formal evidence", "What does PUCV ask you to check in a requirement?", "Precise, unambiguous, consistent and verifiable. Use defined thresholds and units, one interpretation, agreement with other rules and a way to check the result."],
   ["History and recap", "What did Royce mean by doing it twice?", "Use a pilot to test high-risk parts early. Then build the system you will deliver with the benefit of what the pilot taught you."],
+  ["Statecharts", "A state has an outgoing after(8 s) arrow. What happens to the deadline if you leave early and then return?", "Cancel the first deadline on exit. On re-entry, set a fresh deadline eight seconds from the new entry time."],
 ];
 
 const quiz = [
@@ -2187,6 +2256,8 @@ const quiz = [
     "The behavior cue is events over time. The model-oriented Z cue is which states and operations are allowed.", "formal-methods-recall"],
   ["True or false? The Agile Manifesto gives greater weight to sticking to a plan than to responding to new information.", ["True", "False"], 1,
     "The Manifesto gives priority to responding to change when those values compete. A plan can still guide the team.", "royce-xp-agile"],
+  ["A fan enters Running at 10 s. Its after(6 s) arrow goes to Idle. You stop the fan at 12 s and restart it at 14 s. It handles the timer at its deadline. When does it next turn off automatically?", ["16 s", "18 s", "20 s"], 2,
+    "Stopping cancels the first deadline at 16 s. Restarting gives a fresh six seconds, so Running ends at 14 + 6 = 20 s.", "timed-statechart-events"],
 ];
 
 const lampStates = { off: "Off", bright: "On → Bright", dim: "On → Dim" };
