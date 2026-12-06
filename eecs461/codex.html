@@ -848,7 +848,7 @@ figure.clt-figure svg { min-width: 0 }
 </blockquote>
 <p><em>Lecture 7 §§II–III.B (pp. 2–8), Theorems 6.1–6.5. HW 10. Discussion 9.</em></p>
 <h2 id="b4">4 · Max, min and the sum of two</h2>
-<p><strong>In one sentence:</strong> for K = m(G, H), integrate the joint PDF over the region where m(g,h) ≤ k; max and min have one-line shortcuts, and a sum uses the convolution integral.</p>
+<p><strong>In one sentence:</strong> for K = m(G, H), integrate the joint PDF over the region where m(g,h) ≤ k; max and min have one-line shortcuts, and a sum can be found by slicing the joint region along g + h = k.</p>
 <p><strong>Facts.</strong></p>
 <ul>
 <li><strong>General:</strong> F<sub>K</sub>(k) = ∬<sub>m(g,h) ≤ k</sub> f<sub>G,H</sub>(g,h) dg dh, then differentiate.</li>
@@ -986,7 +986,67 @@ figure.clt-figure svg { min-width: 0 }
 </figure>
 
 <p><strong>Worked example (max and min).</strong> For independent Uniform(0,1) G and H, P[max ≤ 0.5] = 0.5 · 0.5 = 0.25 and P[min ≤ 0.5] = 1 − 0.5 · 0.5 = 0.75. For a <strong>dependent</strong> pair, take f<sub>G,H</sub> = 2 on g ≥ 0, h ≥ 0, g + h ≤ 1. The event {min &gt; k} is the small triangle with legs 1 − 2k, so P[min &gt; k] = 2 · (1 − 2k)²/2 = (1 − 2k)². Hence F<sub>W</sub>(k) = 1 − (1 − 2k)² and f<sub>W</sub>(k) = 4(1 − 2k) for 0 ≤ k ≤ 1/2. At k = 0.2, F<sub>W</sub> = 0.64.</p>
-<p class="blurt">Write the max and min CDF rules, both convolution forms and the five flip-and-slide steps. Redo the table above.</p>
+<h3 id="b4-dependent-sum">Worked example · A sum when G and H depend on each other</h3>
+<p>Say G and H can fall anywhere in the shaded region below, with the same density 2/3 throughout it. The region has area 3/2, so the total probability is 1. The bounds are 0 ≤ g ≤ 2, 0 ≤ h ≤ 1 and h ≤ g. A small g rules out larger h values, so the two variables are dependent.</p>
+<figure class="study-figure" id="dependent-sum-figure">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 181" style="min-width:0;max-width:360px;width:100%;height:auto" role="img" aria-label="Joint support bounded by h equals g, h equals 1, and g from 0 to 2. The dashed slice for k equals 1 spans g from one half to 1. The solid slice for k equals 2.5 spans g from 1.5 to 2.">
+<rect x="0" y="0" width="300" height="181" rx="10" fill="#f1f7fa"/>
+<path d="M 39 129 L 139 29 H 239 V 129 Z" fill="#cce6ec" stroke="#346780" stroke-width="1.5"/>
+<path d="M 39 18 V 129 H 265" fill="none" stroke="#183653" stroke-width="1.6"/>
+<path d="M 89 79 V 129 M 139 129 V 133 M 189 29 V 129 M 239 79 V 133" fill="none" stroke="#4c6471" stroke-dasharray="2 3"/>
+<path d="M 89 79 L 139 129" fill="none" stroke="#9b361f" stroke-width="3" stroke-dasharray="6 3"/>
+<path d="M 189 29 L 239 79" fill="none" stroke="#183653" stroke-width="3"/>
+<g fill="#183653" font-family="Segoe UI, sans-serif" font-size="15">
+<text x="30" y="18">h</text><text x="268" y="134">g</text>
+<text x="28" y="146">0</text><text x="24" y="34">1</text>
+<text x="89" y="147" text-anchor="middle">½</text><text x="139" y="147" text-anchor="middle">1</text><text x="189" y="147" text-anchor="middle">1.5</text><text x="239" y="147" text-anchor="middle">2</text>
+<text x="47" y="50">h = g</text><text x="132" y="81">density 2/3</text>
+<path d="M 29 165 H 50" stroke="#9b361f" stroke-width="3" stroke-dasharray="6 3"/><text x="57" y="170">k = 1</text>
+<path d="M 157 165 H 178" stroke="#183653" stroke-width="3"/><text x="185" y="170">k = 2.5</text>
+</g></svg>
+<figcaption>Each line shows the pairs that give one sum k. Read the left and right ends on the g axis. Those are the limits for the integral over g.</figcaption>
+</figure>
+
+<ol>
+<li>Set h = k − g. Then h ≥ 0 gives g ≤ k, h ≤ 1 gives g ≥ k − 1, and h ≤ g gives g ≥ k/2.</li>
+<li>Apply all the bounds together. The lower limit is the largest of 0, k − 1 and k/2. The upper limit is the smaller of 2 and k. Both limits switch at k = 2. The smallest possible sum is 0, and the largest is 3.</li>
+<li>Integrate the joint density 2/3 between the two limits. Multiply 2/3 by the width on the g axis.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Sum k</th>
+<th>Allowed g</th>
+<th>Density</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 ≤ k ≤ 2</td>
+<td>k/2 to k</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mi>k</mi><mn>3</mn></mfrac></math></td>
+</tr>
+<tr>
+<td>2 &lt; k ≤ 3</td>
+<td>k − 1 to 2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac><mrow><mn>2</mn><mo>(</mo><mn>3</mn><mo>−</mo><mi>k</mi><mo>)</mo></mrow><mn>3</mn></mfrac></math></td>
+</tr>
+<tr>
+<td>Outside [0, 3]</td>
+<td>Empty</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>Both formulas give 2/3 at k = 2. The density has area 2/3 from 0 to 2 and area 1/3 from 2 to 3. To find the probability of a sum up to 1, integrate the density from 0 to 1.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>K</mi><mo>≤</mo><mn>1</mn><mo>]</mo><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mn>1</mn></msubsup><mfrac><mi>k</mi><mn>3</mn></mfrac><mi mathvariant="normal">d</mi><mi>k</mi><mo>=</mo><mfrac><mn>1</mn><mn>6</mn></mfrac></mrow></math>
+
+<details>
+<summary>Check · What is the chance the sum is greater than 2.5?</summary>
+<p>From 2.5 to 3 the density falls in a straight line from 1/3 to zero. Its area is ½ × ½ × ⅓ = <strong>1/12</strong>. The number 1/3 is the density at 2.5. Integrate over the requested range to get the probability.</p>
+</details>
+<p><em>Lecture 7 §III.C.2.a (p. 11). The example, diagram and check are original.</em></p>
+<p class="blurt">Write the max and min CDF rules and the independent convolution recipe. For a dependent sum, sketch the joint region and mark the g limits of the line g + h = k.</p>
 <details>
 <summary>Check 1 · G and H are independent Exponential(1). Find the PDF of K = G + H and P[K ≤ 1].</summary>
 <p>f<sub>K</sub>(k) = ∫<sub>0</sub><sup>k</sup> e<sup>−g</sup> e<sup>−(k−g)</sup> dg = k e<sup>−k</sup> for k ≥ 0. The limits are 0 to k because both factors must be non-zero. P[K ≤ 1] = 1 − 2e<sup>−1</sup> ≈ 0.264.</p>
@@ -2179,7 +2239,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td _="≥" _wzxhzdk:996_H="&#124;H" c="c" μ_wzxhzdk:994_H_wzxhzdk:995_wzxhzdk:997_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td _="≥" _wzxhzdk:999_H="&#124;H" c="c" μ_wzxhzdk:997_H_wzxhzdk:998_wzxhzdk:1000_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
 <td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -3103,6 +3163,9 @@ const quiz = [
   ["Write a short proof of P[|H − μ_H| ≥ c] ≤ Var[H]/c² for c > 0 and H with finite variance. Start from Markov. Which choice gives the requested bound?",
     ["Use |H − μ_H| and cutoff c.", "Use (H − μ_H)² and cutoff c².", "Use (H − μ_H)² and cutoff c."], 1,
     "Set W = (H − μ_H)². This square is nonnegative. Since c > 0, |H − μ_H| ≥ c describes exactly the event W ≥ c². Markov gives P[W ≥ c²] ≤ E[W]/c². The definition of variance gives E[W] = Var[H]. Using the absolute deviation with cutoff c gives a bound based on E[|H − μ_H|] instead.", "b14"],
+  ["In the block 4 joint model, 0 ≤ g ≤ 2, 0 ≤ h ≤ 1 and h ≤ g. Which g values can give K = G + H = 2.5?",
+    ["0.5 to 2", "1.25 to 2", "1.5 to 2"], 2,
+    "Set h = 2.5 − g. The condition h ≤ 1 forces g ≥ 1.5, which also meets g ≥ 1.25 from h ≤ g. The cap on g then gives the range 1.5 to 2.", "b4-dependent-sum"],
 ];
 
 const trialProbability = 1 / 3;
