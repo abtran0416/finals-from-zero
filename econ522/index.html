@@ -243,6 +243,9 @@ a{text-underline-offset:.16em}
 .econ-sheet-grid h2{margin-top:1.5rem}
 #v-lesson figure{overflow:auto}
 figure svg{display:block;margin:auto}
+/* Narrow screens: a figure keeps labels at 10 px or more and scrolls sideways; an edge shadow shows there is more. */
+@media screen{figure svg[data-fit]{min-width:var(--fit-min)}figure{background:linear-gradient(90deg,#fff 40%,#fff0) 0 0/28px 100% no-repeat local,linear-gradient(270deg,#fff 40%,#fff0) 100% 0/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,#0004,#0000) 0 0/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,#0004,#0000) 100% 0/14px 100% no-repeat scroll,#fff}}
+@media screen and (max-width:680px){figure{padding-inline:6px}}
 .card{cursor:default}.card .bk{display:block}
 .card .hint{margin-top:8px}.card .fr{font-size:1.4rem}
 .card #c-flip{align-self:flex-start}
@@ -261,7 +264,7 @@ input[type=radio]{accent-color:var(--accent)}
 .shock-chart .ad-curve{stroke:#a94d17}.shock-chart .as-curve{stroke:#126956}
 .shock-chart .ad-label,.shock-chart .as-label{font-weight:bold}
 @media(max-width:850px){.plan-columns{grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}.sched li{grid-template-columns:20px 1fr 48px}.sched .t{grid-column:2}.sched .w{grid-column:2}.sched .m{grid-column:3;display:block;grid-row:1}}
-@media(max-width:680px){.wrap,.bar .in{padding-inline:12px}.bar .in{gap:.15rem .65rem}.bar nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:0}.bar nav a{text-align:center;padding:.22rem .1rem;font-size:.82rem}.bar .now{flex:1 1 185px}.hero{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px;padding:18px}.hero figure{padding:8px}.hero svg{max-height:125px}.hero p{margin:.6rem 0}.plan-columns,.tools,.econ-sheet-grid{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:.55rem .7rem}.quiz-status{position:static!important}}
+@media(max-width:680px){.wrap,.bar .in{padding-inline:12px}.bar .in{gap:.15rem .65rem}.bar nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:0}.bar nav a{text-align:center;padding:.22rem .1rem;font-size:.82rem}.bar .now{flex:1 1 185px}.hero{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px;padding:18px}.hero figure{margin-inline:-8px;padding:8px 0}.hero svg{max-height:125px}.hero p{margin:.6rem 0}.plan-columns,.tools,.econ-sheet-grid{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:.55rem .7rem}.quiz-status{position:static!important}}
 .quiz-status{position:sticky;top:var(--bar-height,96px);z-index:4;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;background:var(--paper);padding:.25rem 0}
 .quiz-status .score{position:static}
 @media print{[hidden]{display:none!important}.skip,.no-print{display:none!important}.wrap{max-width:none;padding:0}.view h1{margin-top:.3rem}figure{break-inside:avoid}}
@@ -3933,6 +3936,15 @@ const store = {
   }
 };
 const escapeText = value => String(value).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+// Keep every figure label at least 10 CSS px on screen. A narrow screen gives each figure a
+// minimum width and lets its frame scroll sideways; wide screens and print are unchanged.
+for (const svg of $$("figure svg[viewBox]")) {
+  const width = svg.viewBox.baseVal?.width;
+  const sizes = $$("text, tspan", svg).map(label => parseFloat(getComputedStyle(label).fontSize)).filter(size => size > 0);
+  if (!width || !sizes.length) continue;
+  svg.style.setProperty("--fit-min", Math.ceil(width * 10 / Math.min(...sizes)) + "px");
+  svg.dataset.fit = "";
+}
 const views = $$(".view");
 const nav = $$(".bar nav a");
 let activeView = views[0];

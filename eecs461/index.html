@@ -243,6 +243,9 @@ a{text-underline-offset:.16em}
 .econ-sheet-grid h2{margin-top:1.5rem}
 #v-lesson figure{overflow:auto}
 figure svg{display:block;margin:auto}
+/* Narrow screens: a figure keeps labels at 10 px or more and scrolls sideways; an edge shadow shows there is more. */
+@media screen{figure svg[data-fit]{min-width:var(--fit-min)}figure{background:linear-gradient(90deg,#fff 40%,#fff0) 0 0/28px 100% no-repeat local,linear-gradient(270deg,#fff 40%,#fff0) 100% 0/28px 100% no-repeat local,radial-gradient(farthest-side at 0 50%,#0004,#0000) 0 0/14px 100% no-repeat scroll,radial-gradient(farthest-side at 100% 50%,#0004,#0000) 100% 0/14px 100% no-repeat scroll,#fff}}
+@media screen and (max-width:680px){figure{padding-inline:6px}}
 .card{cursor:default}.card .bk{display:block}
 .card .hint{margin-top:8px}.card .fr{font-size:1.4rem}
 .card #c-flip{align-self:flex-start}
@@ -261,7 +264,7 @@ input[type=radio]{accent-color:var(--accent)}
 .shock-chart .ad-curve{stroke:#a94d17}.shock-chart .as-curve{stroke:#126956}
 .shock-chart .ad-label,.shock-chart .as-label{font-weight:bold}
 @media(max-width:850px){.plan-columns{grid-template-columns:minmax(0,1fr) minmax(0,.65fr)}.sched li{grid-template-columns:20px 1fr 48px}.sched .t{grid-column:2}.sched .w{grid-column:2}.sched .m{grid-column:3;display:block;grid-row:1}}
-@media(max-width:680px){.wrap,.bar .in{padding-inline:12px}.bar .in{gap:.15rem .65rem}.bar nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:0}.bar nav a{text-align:center;padding:.22rem .1rem;font-size:.82rem}.bar .now{flex:1 1 185px}.hero{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px;padding:18px}.hero figure{padding:8px}.hero svg{max-height:125px}.hero p{margin:.6rem 0}.plan-columns,.tools,.econ-sheet-grid{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:.55rem .7rem}.quiz-status{position:static!important}}
+@media(max-width:680px){.wrap,.bar .in{padding-inline:12px}.bar .in{gap:.15rem .65rem}.bar nav{margin:0;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:0}.bar nav a{text-align:center;padding:.22rem .1rem;font-size:.82rem}.bar .now{flex:1 1 185px}.hero{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:15px;padding:18px}.hero figure{margin-inline:-8px;padding:8px 0}.hero svg{max-height:125px}.hero p{margin:.6rem 0}.plan-columns,.tools,.econ-sheet-grid{grid-template-columns:minmax(0,1fr)}.panel{padding:14px}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{padding:.55rem .7rem}.quiz-status{position:static!important}}
 .quiz-status{position:sticky;top:var(--bar-height,96px);z-index:4;display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;background:var(--paper);padding:.25rem 0}
 .quiz-status .score{position:static}
 @media print{[hidden]{display:none!important}.skip,.no-print{display:none!important}.wrap{max-width:none;padding:0}.view h1{margin-top:.3rem}figure{break-inside:avoid}}
@@ -2105,12 +2108,12 @@ input[type=radio]{accent-color:var(--accent)}
 <tr>
 <td>1 ≤ k ≤ 2</td>
 <td>[−(k − 1), k − 1]</td>
-<td>(k − 1)/2</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>2 &lt; k &lt; 4</td>
 <td>[−(k − 1), 1]</td>
-<td>k/4</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi></mrow><mrow><mn>4</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>k ≥ 4</td>
@@ -2126,7 +2129,9 @@ input[type=radio]{accent-color:var(--accent)}
 <summary>Q2 · Sum of two independent readings (14 points)</summary>
 <p><strong>(a) A.</strong> The smallest and largest sums are 1 + 2 = 3 and 3 + 5 = 8. Every intermediate sum is possible.</p>
 <p><strong>(b) C.</strong> With k = 5.5, any g in [1, 3] gives k − g in [2, 5]. The density is the length 2 times (1/2) · (1/3), or <strong>1/3</strong>.</p>
-<p><strong>(c)</strong> In f<sub>K</sub>(k) = ∫ f<sub>G</sub>(g) f<sub>H</sub>(k − g) dg, the first factor requires 1 ≤ g ≤ 3. The second requires 2 ≤ k − g ≤ 5, or k − 5 ≤ g ≤ k − 2. The product is 1/6 on the overlap. Write the interval as [max(1, k − 5), min(3, k − 2)] and use zero when it is empty.</p>
+<p><strong>(c)</strong> Start with the convolution integral.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>f</mi><mi>K</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>=</mo><msubsup><mo>∫</mo><mrow><mo>−</mo><mo>∞</mo></mrow><mrow><mo>∞</mo></mrow></msubsup><msub><mi>f</mi><mi>G</mi></msub><mo>(</mo><mi>g</mi><mo>)</mo><msub><mi>f</mi><mi>H</mi></msub><mo>(</mo><mi>k</mi><mo>−</mo><mi>g</mi><mo>)</mo><mi mathvariant="normal">d</mi><mi>g</mi></mrow></math>
+<p>The first factor requires 1 ≤ g ≤ 3. The second requires 2 ≤ k − g ≤ 5, or k − 5 ≤ g ≤ k − 2. The product is 1/6 on the overlap. Write the interval as [max(1, k − 5), min(3, k − 2)] and use zero when it is empty.</p>
 <table>
 <thead>
 <tr>
@@ -2139,7 +2144,7 @@ input[type=radio]{accent-color:var(--accent)}
 <tr>
 <td>3 ≤ k ≤ 5</td>
 <td>[1, k − 2]</td>
-<td>(k − 3)/6</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>k</mi><mo>−</mo><mn>3</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>5 &lt; k ≤ 6</td>
@@ -2149,7 +2154,7 @@ input[type=radio]{accent-color:var(--accent)}
 <tr>
 <td>6 &lt; k ≤ 8</td>
 <td>[k − 5, 3]</td>
-<td>(8 − k)/6</td>
+<td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>8</mn><mo>−</mo><mi>k</mi></mrow><mrow><mn>6</mn></mrow></mfrac></mrow></math></td>
 </tr>
 <tr>
 <td>Otherwise</td>
@@ -2158,7 +2163,7 @@ input[type=radio]{accent-color:var(--accent)}
 </tr>
 </tbody>
 </table>
-<p>Above 7, only the thin right-hand triangle contributes. Its base is 1 and its height is f<sub>K</sub>(7) = 1/6, giving <strong>P[K &gt; 7] = 1/12</strong>.</p>
+<p>Above 7, only the thin right-hand triangle contributes. Its base is 1 and its height is f<sub>K</sub>(7) = 1/6, giving <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mi>K</mi><mo>&gt;</mo><mn>7</mn><mo>]</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12</mn></mrow></mfrac></mrow></math></strong>.</p>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 117" role="img" aria-label="The density rises from zero at 3 to one third at 5, stays level to 6, and falls to zero at 8. The area from 7 to 8 is shaded.">
 <path d="M328 85V56L392 85Z" fill="#c3deeb"/>
@@ -2180,9 +2185,12 @@ input[type=radio]{accent-color:var(--accent)}
 <p><strong>(b) B.</strong> The count 67 is included. Its unit-width band runs from 66.5 to 67.5, so start the right tail at <strong>66.5</strong>.</p>
 <p><strong>(c)</strong> The central limit theorem supports the normal approximation to this sum of independent, identically distributed trials. There are 60 expected successes and 90 expected failures.</p>
 <ul>
-<li>Standardize the corrected boundary. z = (66.5 − 60)/6 ≈ 1.08.</li>
-<li>The event is above the boundary. P[T ≥ 67] ≈ 1 − Φ(1.08) = 1 − 0.8599 = <strong>0.1401</strong>.</li>
-<li>The exact answer is ∑<sub>t=67</sub><sup>150</sup> C(150, t) · 0.4<sup>t</sup> · 0.6<sup>150−t</sup>, where C(150, t) counts the ways to choose t successes. The half-unit correction belongs only to the continuous approximation.</li>
+<li>Standardize the corrected boundary. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mn>66.5</mn><mo>−</mo><mn>60</mn></mrow><mrow><mn>6</mn></mrow></mfrac><mo>≈</mo><mn>1.08</mn></mrow></math>.</li>
+<li>The event is above the boundary. Using the table at z = 1.08 gives P[T ≥ 67] ≈ 1 − Φ(1.08) = 1 − 0.8599 = <strong>0.1401</strong>.</li>
+<li>
+<p>For the exact answer, C(150, t) counts the ways to choose t successes. The half-unit correction belongs only to the continuous approximation.</p>
+<p><math display="block" style="font-size: 0.88em" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>67</mn></mrow><mrow><mn>150</mn></mrow></munderover><mi>C</mi><mo>(</mo><mn>150</mn><mo>,</mo><mi>t</mi><mo>)</mo><mo>·</mo><msup><mrow><mn>0.4</mn></mrow><mrow><mi>t</mi></mrow></msup><mo>·</mo><msup><mrow><mn>0.6</mn></mrow><mrow><mn>150</mn><mo>−</mo><mi>t</mi></mrow></msup></mrow></math></p>
+</li>
 </ul>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 124" role="img" aria-label="Normal curve centered at 60 with the right tail beyond 66.5 shaded. The discrete count 67 is included in that tail.">
@@ -2199,18 +2207,20 @@ input[type=radio]{accent-color:var(--accent)}
 </details>
 <details>
 <summary>Q4 · Confidence intervals for a mean (14 points)</summary>
-<p><strong>(a) C.</strong> The sample mean has variance σ<sub>G</sub>²/n = 196/49 = 4, so its standard error is <strong>2</strong>.</p>
-<p><strong>(b) A.</strong> Since the deviations use the observed sample mean, the unbiased variance estimate divides by n − 1. Thus V′<sub>49</sub>(G) = 6720/48 = <strong>140</strong>. The value 196 is the known population variance. A sample estimate can differ from it.</p>
+<p><strong>(a) C.</strong> The sample mean has variance <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msup><mrow><msub><mi>σ</mi><mi>G</mi></msub></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>196</mn></mrow><mrow><mn>49</mn></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></math>, so its standard error is <strong>2</strong>.</p>
+<p><strong>(b) A.</strong> Since the deviations use the observed sample mean, the unbiased variance estimate divides by n − 1. Thus <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>V′</mi><mn>49</mn></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>6720</mn></mrow><mrow><mn>48</mn></mrow></mfrac><mo>=</mo><mn>140</mn></mrow></math>. The value 196 is the known population variance. A sample estimate can differ from it.</p>
 <p><strong>(c)</strong> With Gaussian observations and known σ<sub>G</sub>, M<sub>49</sub>(G) is exactly Gaussian with standard deviation 2. A central 95% interval has half-width about 1.96 · 2 = 3.92, so the interval is approximately <strong>[38.08, 45.92]</strong> after rounding the critical value.</p>
-<p>Without normality, independence still gives Var[M<sub>49</sub>(G)] = 4. Chebyshev gives P[|M<sub>49</sub>(G) − μ<sub>G</sub>| ≥ w] ≤ 4/w². Set 4/w² = 0.05 to obtain w = √80. The interval <strong>[42 − √80, 42 + √80]</strong> gives at least 95% coverage. For decimal endpoints that preserve the guarantee, round outward to <strong>[33.05, 50.95]</strong>.</p>
+<p>Without normality, independence still gives Var[M<sub>49</sub>(G)] = 4. Chebyshev gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>[</mo><mo>&#124;</mo><msub><mi>M</mi><mn>49</mn></msub><mo>(</mo><mi>G</mi><mo>)</mo><mo>−</mo><msub><mi>μ</mi><mi>G</mi></msub><mo>&#124;</mo><mo>≥</mo><mi>w</mi><mo>]</mo><mo>≤</mo><mfrac><mrow><mn>4</mn></mrow><mrow><msup><mrow><mi>w</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></math>. Set 4/w² = 0.05 to obtain <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>w</mi><mo>=</mo><msqrt><mrow><mn>80</mn></mrow></msqrt></mrow></math>. The interval <strong><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>[</mo><mn>42</mn><mo>−</mo><msqrt><mrow><mn>80</mn></mrow></msqrt><mo>,</mo><mn>42</mn><mo>+</mo><msqrt><mrow><mn>80</mn></mrow></msqrt><mo>]</mo></mrow></math></strong> gives at least 95% coverage. For decimal endpoints that preserve the guarantee, round outward to <strong>[33.05, 50.95]</strong>.</p>
 <p>Across fresh samples the center moves. The fixed mean lies in 95% of intervals from the Gaussian procedure, up to rounding of the critical value, and in at least 95% from the Chebyshev procedure. The latter needs less information about the population shape and gives a wider interval here.</p>
 <p><em>Award 2 pts for the normal interval, 2 for the Chebyshev bound and interval, and 2 for the repeated-sampling interpretation.</em></p>
 </details>
 <h2 class="print-sheet" id="mock-solutions-c">Solutions · Prediction and regression</h2>
 <details>
 <summary>Q5 · Predict a random quantity from a reading (14 points)</summary>
-<p><strong>(a) A.</strong> Under squared error the best constant is the mean. G is an indicator, so E[G] = P[G = 1] = (1/4)(3/4) + (1/2)(1/4) + (1/4)(3/4) = <strong>1/2</strong>. Its blind-estimation MSE is Var[G] = (1/2)(1/2) = 1/4.</p>
-<p><strong>(b) D.</strong> The reading has mean zero and variance 2. To get E[GH], average h · E[G | H = h] over H. The h = −2 and h = 2 terms cancel, and h = 0 contributes zero. So Cov[G,H] = 0 and the best linear slope Cov[G,H]/Var[H] is 0. The intercept is E[G] = 1/2.</p>
+<p><strong>(a) A.</strong> Under squared error the best constant is the mean. G is an indicator, so E[G] = P[G = 1]. Weight each conditional chance by the chance of its reading.</p>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>E</mi><mo>[</mo><mi>G</mi><mo>]</mo><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>16</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac></mrow></math>
+<p>Its blind-estimation MSE is Var[G] = (1/2)(1/2) = 1/4.</p>
+<p><strong>(b) D.</strong> The reading has mean zero and variance 2. To get E[GH], average h · E[G | H = h] over H. The h = −2 and h = 2 terms cancel, and h = 0 contributes zero. So Cov[G,H] = 0 and the best linear slope <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi mathvariant="normal">Cov</mi><mo>[</mo><mi>G</mi><mo>,</mo><mi>H</mi><mo>]</mo></mrow><mrow><mi mathvariant="normal">Var</mi><mo>[</mo><mi>H</mi><mo>]</mo></mrow></mfrac></mrow></math> is 0. The intercept is E[G] = 1/2.</p>
 <p><strong>(c)</strong> For each value of H, use its own conditional mean for minimum squared error.</p>
 <table>
 <thead>
@@ -2285,7 +2295,7 @@ input[type=radio]{accent-color:var(--accent)}
 </tr>
 </tbody>
 </table>
-<p>The products sum to −10 and the squares to 5. Thus â = −10/5 = −2, and b̂ = ḡ − âh̄ = 6 − (−2)(2.5) = 11. The squared residuals sum to 0 + 1 + 4 + 1 = <strong>6</strong>.</p>
+<p>The products sum to −10 and the squares to 5. Thus <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>â</mi><mo>=</mo><mfrac><mrow><mo>−</mo><mn>10</mn></mrow><mrow><mn>5</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>, and <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>b̂</mi><mo>=</mo><mi>ḡ</mi><mo>−</mo><mi>â</mi><mi>h̄</mi></mrow></math>, which gives <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn><mo>−</mo><mo>(</mo><mo>−</mo><mn>2</mn><mo>)</mo><mo>(</mo><mn>2.5</mn><mo>)</mo><mo>=</mo><mn>11</mn></mrow></math>. The squared residuals sum to 0 + 1 + 4 + 1 = <strong>6</strong>.</p>
 <figure class="mock-figure">
 <svg viewBox="0 0 450 132" role="img" aria-label="Fitted line from 9 at h equals 1 to 3 at h equals 4. The observed values are 9, 6, 7 and 2. Vertical segments connect the observations to the fit.">
 <path d="M32 106H350M45 112V12M41 26H49M41 53H49M41 80H49" fill="none" stroke="#728194" stroke-width="1.5"/>
@@ -2310,9 +2320,9 @@ input[type=radio]{accent-color:var(--accent)}
 <thead>
 <tr>
 <th>Rule</th>
-<th>False alarm probability</th>
-<th>Miss probability</th>
-<th>Overall error</th>
+<th>False alarm</th>
+<th>Miss</th>
+<th>Total error</th>
 </tr>
 </thead>
 <tbody>
@@ -2320,16 +2330,18 @@ input[type=radio]{accent-color:var(--accent)}
 <td>I</td>
 <td>1/8</td>
 <td>1/2</td>
-<td>(3/4)(1/8) + (1/4)(1/2) = 7/32</td>
+<td>7/32</td>
 </tr>
 <tr>
 <td>II</td>
 <td>3/8</td>
 <td>1/8</td>
-<td>(3/4)(3/8) + (1/4)(1/8) = 5/16</td>
+<td>5/16</td>
 </tr>
 </tbody>
 </table>
+<p>Rule I total: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>32</mn></mrow></mfrac></mrow></math></p>
+<p>Rule II total: <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>3</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>+</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>8</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>5</mn></mrow><mrow><mn>16</mn></mrow></mfrac></mrow></math></p>
 <p><strong>Rule I</strong> makes fewer errors on average. Rule II catches more faults, but the extra false alarms occur in the more common healthy population.</p>
 <p><em>Award 1 pt for Rule II's conditional errors, 1 per weighted total, and 1 for choosing Rule I using those totals.</em></p>
 </details>
@@ -2337,7 +2349,7 @@ input[type=radio]{accent-color:var(--accent)}
 <summary>Q8 · Read a joint probability table (10 points)</summary>
 <p><strong>(a) C.</strong> Restrict the calculation to the alarm column. Of its total probability 0.06 + 0.24 = 0.30, the high-load cell has 0.24. Thus P[G = 1 given H = 1] = 0.24/0.30 = <strong>0.80</strong>.</p>
 <p><strong>(b) A.</strong> GH is 1 only in the bottom-right cell, so E[GH] = 0.24. Both variables are indicators. Their means equal the probabilities of a 1. The row for G = 1 gives E[G] = 0.40 and the column for H = 1 gives E[H] = 0.30. Then Cov[G,H] = 0.24 − (0.40)(0.30) = <strong>0.12</strong>.</p>
-<p><strong>(c)</strong> They are dependent because P[G = 1, H = 1] = 0.24 differs from P[G = 1] · P[H = 1] = 0.12. Use the indicator variance p · (1 − p). Var[G] = (0.40)(0.60) = 0.24 and Var[H] = (0.30)(0.70) = 0.21. Divide the covariance by the product of standard deviations. ρ<sub>G,H</sub> = 0.12/√(0.24 · 0.21) ≈ <strong>0.535</strong>. Lecture 5 calls E[GH] the correlation and ρ the correlation coefficient.</p>
+<p><strong>(c)</strong> They are dependent because P[G = 1, H = 1] = 0.24 differs from P[G = 1] · P[H = 1] = 0.12. Use the indicator variance p · (1 − p). Var[G] = (0.40)(0.60) = 0.24 and Var[H] = (0.30)(0.70) = 0.21. Divide the covariance by the product of standard deviations. <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msub><mi>ρ</mi><mrow><mi>G</mi><mo>,</mo><mi>H</mi></mrow></msub><mo>=</mo><mfrac><mrow><mn>0.12</mn></mrow><mrow><msqrt><mrow><mn>0.24</mn><mo>·</mo><mn>0.21</mn></mrow></msqrt></mrow></mfrac><mo>≈</mo><mn>0.535</mn></mrow></math>. Lecture 5 calls E[GH] the correlation and ρ the correlation coefficient.</p>
 <p><em>Award 2 pts for the independence test and conclusion, 1 for the variances, and 1 for the coefficient.</em></p>
 </details>
 <h3 id="mock-where-to-review">Where to review</h3>
@@ -2369,6 +2381,15 @@ const store = {
   }
 };
 const escapeText = value => String(value).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+// Keep every figure label at least 10 CSS px on screen. A narrow screen gives each figure a
+// minimum width and lets its frame scroll sideways; wide screens and print are unchanged.
+for (const svg of $$("figure svg[viewBox]")) {
+  const width = svg.viewBox.baseVal?.width;
+  const sizes = $$("text, tspan", svg).map(label => parseFloat(getComputedStyle(label).fontSize)).filter(size => size > 0);
+  if (!width || !sizes.length) continue;
+  svg.style.setProperty("--fit-min", Math.ceil(width * 10 / Math.min(...sizes)) + "px");
+  svg.dataset.fit = "";
+}
 const views = $$(".view");
 const nav = $$(".bar nav a");
 let activeView = views[0];
