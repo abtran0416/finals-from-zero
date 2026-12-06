@@ -1184,37 +1184,39 @@ R    return label, count
 <figcaption>Clients always call the gateway. Each step changes only its routes. Step 3, moving Pay, is in the table below.</figcaption>
 </figure>
 
-<p><strong>Worked example.</strong> A campus bookstore's monolith handles <code>/search</code>, <code>/cart</code> and <code>/pay</code>. Trace which component receives each request after every step.</p>
+<p><strong>Worked example.</strong> A campus bookstore's monolith handles <code>/search</code>, <code>/pay</code> and <code>/cart</code>. Step 1 puts the gateway in front. Steps 2, 3 and 4 move Search, Pay and Cart, in that order. Trace which component receives each request after every step. Each row is one step, and each column is one kind of request.</p>
 <table>
 <thead>
 <tr>
-<th>Request</th>
-<th>Step 1 · gateway first</th>
-<th>Step 2 · move Search</th>
-<th>Step 3 · move Pay</th>
-<th>Step 4 · move Cart</th>
+<th>After</th>
+<th>/search</th>
+<th>/pay</th>
+<th>/cart</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>/search</code></td>
+<td>Step 1</td>
 <td>Monolith</td>
-<td>Search service</td>
-<td>Search service</td>
-<td>Search service</td>
+<td>Monolith</td>
+<td>Monolith</td>
 </tr>
 <tr>
-<td><code>/pay</code></td>
+<td>Step 2</td>
+<td>Search service</td>
 <td>Monolith</td>
 <td>Monolith</td>
-<td>Payment service</td>
-<td>Payment service</td>
 </tr>
 <tr>
-<td><code>/cart</code></td>
+<td>Step 3</td>
+<td>Search service</td>
+<td>Payment service</td>
 <td>Monolith</td>
-<td>Monolith</td>
-<td>Monolith</td>
+</tr>
+<tr>
+<td>Step 4</td>
+<td>Search service</td>
+<td>Payment service</td>
 <td>Cart service</td>
 </tr>
 </tbody>
