@@ -339,7 +339,7 @@ figure.clt-figure svg { min-width: 0 }
 <li data-block="b9" data-start="210" data-end="235"><input type="checkbox" aria-label="Complete 9 · Confidence intervals"><span class="t">3:30–3:55</span><div class="w"><a href="#b9">9 · Confidence intervals</a><small>A Chebyshev and a Gaussian interval, and the n needed.</small></div><span class="m">25 min</span></li>
 <li data-block="b10" data-start="235" data-end="260"><input type="checkbox" aria-label="Complete 10 · Estimating a random variable"><span class="t">3:55–4:20</span><div class="w"><a href="#b10">10 · Estimating a random variable</a><small>Find the blind, conditional and best-line estimates. Compare MSE across all readings.</small></div><span class="m">25 min</span></li>
 <li data-block="b11" data-start="260" data-end="280"><input type="checkbox" aria-label="Complete 11 · Regression line from data pairs"><span class="t">4:20–4:40</span><div class="w"><a href="#b11">11 · Regression line from data pairs</a><small>Fit the line and sum its squared residuals.</small></div><span class="m">20 min</span></li>
-<li data-block="b12" data-start="280" data-end="295"><input type="checkbox" aria-label="Complete 12 · Binary hypothesis tests"><span class="t">4:40–4:55</span><div class="w"><a href="#b12">12 · Binary hypothesis tests</a><small>Use the ML and MAP rules. Find false-alarm and miss probabilities.</small></div><span class="m">15 min</span></li>
+<li data-block="b12" data-start="280" data-end="295"><input type="checkbox" aria-label="Complete 12 · Binary hypothesis tests"><span class="t">4:40–4:55</span><div class="w"><a href="#b12">12 · Binary hypothesis tests</a><small>Find the decision region, false-alarm rate and miss rate. Methods are provisional.</small></div><span class="m">15 min</span></li>
 <li data-block="b13" data-start="295" data-end="310"><input type="checkbox" aria-label="Complete 13 · Counting and repeated trials"><span class="t">4:55–5:10</span><div class="w"><a href="#b13">13 · Counting and repeated trials</a><small>Combinations, at-least-one, and series and parallel systems.</small></div><span class="m">15 min</span></li>
 <li data-block="b14" data-start="310" data-end="330"><input type="checkbox" aria-label="Complete 14 · Short proofs"><span class="t">5:10–5:30</span><div class="w"><a href="#b14">14 · Short proofs</a><small>Write three short arguments from definitions and state the reason for each step.</small></div><span class="m">20 min</span></li>
     </ol>
@@ -1657,29 +1657,50 @@ figure.clt-figure svg { min-width: 0 }
 <p class="trapbox"><strong>Exam trap.</strong> Use the predictor h in the slope denominator. Square the total for (Σh)² = 15² = 225 and add the separate squares for Σh² = 55. For SSE, square each residual before adding. Squaring the signed sum hides errors that cancel.</p>
 </blockquote>
 <p><em>Lecture 10 §IV (pp. 9–11) for the paired-data fit, plotting and extrapolation. The example and its residual calculations are original. Try practice exam Q6(c) for a scored calculation on fresh pairs.</em></p>
-<h2 id="b12">12 · Binary hypothesis tests</h2>
-<p><strong>In one sentence:</strong> you observe a measurement and must decide which of two explanations, H<sub>0</sub> or H<sub>1</sub>, produced it; you pick the cutoff that balances the two kinds of mistake.</p>
-<p><strong>Status.</strong> The syllabus schedules one meeting, "Introduction to Binary Hypothesis Testing" (§4). The Dec 4 notice says the class was behind schedule, so this topic falls in the last week. This block teaches the standard Yates–Goodman §11.2 version; compare it with the last lecture skeleton when it appears. The observation is called X here to keep it apart from the hypothesis names.</p>
-<p><strong>Facts.</strong></p>
+<h2 id="b12">12 · Binary hypothesis tests · provisional</h2>
+<p>You take one reading and decide which of two models produced it. For a fault sensor, H<sub>0</sub> can mean “healthy” and H<sub>1</sub> can mean “faulty.” A <strong>decision region</strong> is the set of readings that make you give the same answer.</p>
+<p>The syllabus schedules an introduction (§4). Lecture 1 introduces the false-alarm rate for a diagnostic test. Treat the detailed decision rules and examples as a textbook preview until the last lecture confirms which methods the course uses.</p>
+<p><strong>Read the two kinds of error.</strong></p>
 <ul>
-<li>The <strong>decision rule</strong> splits the possible x values into A<sub>0</sub> (say H<sub>0</sub>) and A<sub>1</sub> (say H<sub>1</sub>).</li>
-<li><strong>False alarm:</strong> P<sub>FA</sub> = P[A<sub>1</sub> | H<sub>0</sub>], saying H<sub>1</sub> when H<sub>0</sub> is true. <strong>Miss:</strong> P<sub>MISS</sub> = P[A<sub>0</sub> | H<sub>1</sub>].</li>
-<li><strong>Error probability:</strong> P<sub>ERR</sub> = P[H<sub>0</sub>]P<sub>FA</sub> + P[H<sub>1</sub>]P<sub>MISS</sub> (total probability).</li>
-<li><strong>MAP test</strong> (fewest errors): say H<sub>0</sub> when P[H<sub>0</sub>] f<sub>X|H0</sub>(x) ≥ P[H<sub>1</sub>] f<sub>X|H1</sub>(x), that is, when the likelihood ratio f<sub>X|H0</sub>(x)/f<sub>X|H1</sub>(x) ≥ P[H<sub>1</sub>]/P[H<sub>0</sub>].</li>
-<li><strong>ML test:</strong> the same with threshold 1 (ignore the priors). It equals MAP when the priors are equal.</li>
-<li><strong>Minimum cost:</strong> with cost C<sub>10</sub> for a false alarm and C<sub>01</sub> for a miss, the threshold becomes P[H<sub>1</sub>]C<sub>01</sub>/(P[H<sub>0</sub>]C<sub>10</sub>).</li>
-<li><strong>Neyman–Pearson:</strong> fix the allowed false-alarm rate α and choose the threshold that meets it; this gives the fewest misses at that rate.</li>
-<li>Moving the cutoff trades one error for the other: fewer false alarms means more misses.</li>
+<li>A<sub>1</sub> is where you say H<sub>1</sub>. A<sub>0</sub> is where you say H<sub>0</sub>.</li>
+<li>A <strong>false alarm</strong> means you say “faulty” on a healthy case. P<sub>FA</sub> = P[X ∈ A<sub>1</sub> | H<sub>0</sub>].</li>
+<li>A <strong>miss</strong> means you say “healthy” on a faulty case. P<sub>MISS</sub> = P[X ∈ A<sub>0</sub> | H<sub>1</sub>].</li>
+<li>The <strong>prior</strong> π<sub>i</sub> = P[H<sub>i</sub>] is the chance of model i before the reading. Total error is P<sub>ERR</sub> = π<sub>0</sub>P<sub>FA</sub> + π<sub>1</sub>P<sub>MISS</sub>.</li>
 </ul>
+<p><strong>Choose a region with a likelihood ratio.</strong> Let L<sub>i</sub>(x) be the probability mass at x under H<sub>i</sub> for a discrete reading, or the density height there for a continuous reading. The ratio Λ(x) = L<sub>1</sub>(x)/L<sub>0</sub>(x) measures how strongly x favors H<sub>1</sub> over H<sub>0</sub>.</p>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Put x in A<sub>1</sub> when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ML</strong> (maximum likelihood)</td>
+<td>L<sub>1</sub>(x) &gt; L<sub>0</sub>(x), or Λ(x) &gt; 1.</td>
+</tr>
+<tr>
+<td><strong>MAP</strong> (maximum posterior probability) minimizes the chance of a wrong call</td>
+<td>π<sub>1</sub>L<sub>1</sub>(x) &gt; π<sub>0</sub>L<sub>0</sub>(x), or Λ(x) &gt; π<sub>0</sub>/π<sub>1</sub>. Equal priors give the ML rule.</td>
+</tr>
+<tr>
+<td><strong>Minimum cost</strong> with zero cost for correct calls and positive costs C<sub>FA</sub>, C<sub>MISS</sub> for the two errors</td>
+<td>π<sub>1</sub>L<sub>1</sub>(x)C<sub>MISS</sub> &gt; π<sub>0</sub>L<sub>0</sub>(x)C<sub>FA</sub>, or Λ(x) &gt; π<sub>0</sub>C<sub>FA</sub>/(π<sub>1</sub>C<sub>MISS</sub>).</td>
+</tr>
+</tbody>
+</table>
+<p>Use the product comparison when a ratio denominator is zero. The table sends ties to H<sub>0</sub>. At a tie, either call gives the same value for that row's goal.</p>
+<p><strong>Neyman–Pearson.</strong> When each hypothesis gives one fully specified model, this rule finds the fewest misses subject to P<sub>FA</sub> ≤ α, where α is the false-alarm budget. Choose H<sub>1</sub> at large Λ. At the ratio cutoff you can use a random draw to choose H<sub>1</sub> some of the time if an exact α is required. With a deterministic rule you make the same call every time you see the same x, so some α values may be unreachable.</p>
 <p><strong>Recipe.</strong></p>
 <ol>
-<li>Write f<sub>X|H0</sub> and f<sub>X|H1</sub> and the priors.</li>
-<li>Form the ratio and simplify it to a condition on x (take logs for Gaussians).</li>
-<li>Find the cutoff. Shade the H<sub>0</sub> area beyond it (P<sub>FA</sub>) and the H<sub>1</sub> area on the other side (P<sub>MISS</sub>).</li>
-<li>Combine with the priors to get P<sub>ERR</sub>.</li>
+<li>Write the two models and the goal. Form Λ or compare the products directly.</li>
+<li>Solve the inequality for <strong>all</strong> x that go in A<sub>1</sub>. If Λ increases across the possible readings, the region is to the right of an x cutoff. If it decreases, the region is to the left. If Λ changes direction, list the qualifying scores or intervals.</li>
+<li>Add masses or integrate density over A<sub>1</sub> under H<sub>0</sub> for false alarms. Use A<sub>0</sub> under H<sub>1</sub> for misses. Keep exact cutoffs until you evaluate the probabilities.</li>
+<li>Weight the two rates by their priors if the question asks for total error.</li>
 </ol>
 <figure class="study-figure">
-<svg viewBox="0 0 600 225" role="img" aria-label="Two bell curves, one centred at 0 for hypothesis H0 and one centred at 2 for H1. The MAP threshold at 1.69 is right of the ML threshold at 1. The red area under H0 beyond the threshold is the false alarm probability; the blue area under H1 left of it is the miss probability.">
+<svg viewBox="0 0 600 225" role="img" aria-label="Two bell curves, one centred at 0 for hypothesis H0 and one centred at 2 for H1. The MAP cutoff is about 1.69. The ML cutoff is 1. The red area under H0 beyond the threshold is the false alarm probability; the blue area under H1 left of it is the miss probability.">
 <g font-family="Segoe UI, sans-serif" fill="#183653">
 <polygon points="342.9,175 342.9,142.6 345.6,144.9 348.3,147.1 351.1,149.3 353.8,151.3 356.5,153.2 359.2,154.9 361.9,156.6 364.6,158.2 367.3,159.6 370,161 372.8,162.2 375.5,163.4 378.2,164.5 380.9,165.5 383.6,166.4 386.3,167.3 389,168 391.8,168.8 394.5,169.4 397.2,170 399.9,170.5 402.6,171 405.3,171.5 408,171.9 410.8,172.2 413.5,172.5 416.2,172.8 418.9,173.1 421.6,173.3 424.3,173.5 427,173.7 429.7,173.9 432.5,174 435.2,174.1 437.9,174.3 440.6,174.4 443.3,174.4 446,174.5 448.7,174.6 451.5,174.6 454.2,174.7 456.9,174.7 459.6,174.8 462.3,174.8 465,174.8 467.7,174.9 470.5,174.9 473.2,174.9 475.9,174.9 478.6,174.9 481.3,174.9 484,174.9 486.7,175 489.4,175 492.2,175 494.9,175 497.6,175 500.3,175 503,175 505.7,175 508.4,175 511.2,175 513.9,175 516.6,175 519.3,175 522,175 524.7,175 527.4,175 530.2,175 532.9,175 535.6,175 538.3,175 541,175 543.7,175 546.4,175 549.1,175 551.9,175 554.6,175 557.3,175 560,175 560,175" fill="#b5543c" fill-opacity="0.8" stroke="none"/>
 <polygon points="40,175 40,175 43.8,175 47.6,175 51.4,175 55.1,175 58.9,175 62.7,175 66.5,175 70.3,175 74.1,175 77.9,175 81.7,175 85.4,175 89.2,175 93,175 96.8,175 100.6,175 104.4,175 108.2,175 111.9,175 115.7,174.9 119.5,174.9 123.3,174.9 127.1,174.9 130.9,174.9 134.7,174.8 138.4,174.8 142.2,174.7 146,174.7 149.8,174.6 153.6,174.5 157.4,174.4 161.2,174.3 165,174.1 168.7,174 172.5,173.7 176.3,173.5 180.1,173.2 183.9,172.8 187.7,172.4 191.5,171.9 195.2,171.4 199,170.7 202.8,170 206.6,169.2 210.4,168.2 214.2,167.1 218,165.9 221.7,164.5 225.5,163 229.3,161.3 233.1,159.4 236.9,157.3 240.7,155 244.5,152.5 248.3,149.8 252,146.8 255.8,143.7 259.6,140.3 263.4,136.7 267.2,132.8 271,128.8 274.8,124.5 278.5,120.1 282.3,115.5 286.1,110.7 289.9,105.9 293.7,100.9 297.5,95.9 301.3,90.8 305,85.8 308.8,80.8 312.6,75.9 316.4,71.2 320.2,66.6 324,62.3 327.8,58.2 331.6,54.4 335.3,51 339.1,47.9 342.9,45.3 342.9,175" fill="#8aa6bd" fill-opacity="0.7" stroke="none"/>
@@ -1697,32 +1718,84 @@ figure.clt-figure svg { min-width: 0 }
 <line x1="300" y1="25" x2="300" y2="175" stroke="#183653" stroke-width="1.4" stroke-dasharray="4 3"/>
 <text x="139" y="52.3" font-size="14" text-anchor="start" fill="#183653">H₀: f(x | H₀)</text>
 <text x="405.2" y="52.3" font-size="14" text-anchor="start" fill="#5284a4">H₁: f(x | H₁)</text>
-<text x="348.9" y="18" font-size="13" text-anchor="start" fill="#b5543c">MAP threshold 1.69</text>
+<text x="348.9" y="18" font-size="13" text-anchor="start" fill="#b5543c">MAP ≈ 1.69</text>
 <text x="294" y="18" font-size="13" text-anchor="end" fill="#183653">ML: 1</text>
 <text x="423.8" y="157.4" font-size="13" text-anchor="start" fill="#b5543c">← P_FA (red)</text>
 <text x="151.4" y="154.5" font-size="13" text-anchor="start" fill="#5284a4">P_MISS (blue) →</text>
 </g></svg>
-<figcaption>Two bell curves, one centred at 0 for hypothesis H0 and one centred at 2 for H1. The MAP threshold at 1.69 is right of the ML threshold at 1. The red area under H0 beyond the threshold is the false alarm probability; the blue area under H1 left of it is the miss probability.</figcaption>
+<figcaption>Two bell curves, one centred at 0 for hypothesis H0 and one centred at 2 for H1. The MAP cutoff is about 1.69. The ML cutoff is 1. The red area under H0 beyond the threshold is the false alarm probability; the blue area under H1 left of it is the miss probability.</figcaption>
 </figure>
 
-<p><strong>Worked example.</strong> H<sub>0</sub>: X is Gaussian(0, 1) (noise only). H<sub>1</sub>: X is Gaussian(2, 1) (signal 2 plus noise). The ratio f<sub>X|H1</sub>(x)/f<sub>X|H0</sub>(x) = e<sup>2x − 2</sup> grows with x, so every test is "say H<sub>1</sub> when x &gt; cutoff".</p>
+<h3 id="worked-example-one-cutoff-for-two-gaussian-models">Worked example · One cutoff for two Gaussian models</h3>
+<p>H<sub>0</sub> gives X with Gaussian mean 0 and variance 1. H<sub>1</sub> gives mean 2 and the same variance. In the density ratio, the common factor cancels. The exponent is x²/2 − (x − 2)²/2 = 2x − 2, so Λ(x) = e<sup>2x − 2</sup> increases with x. A<sub>1</sub> is a right tail.</p>
 <ul>
-<li><strong>ML:</strong> e<sup>2x − 2</sup> &gt; 1 ⇔ x &gt; 1. P<sub>FA</sub> = Q(1) = 0.1587 and P<sub>MISS</sub> = Φ(1 − 2) = 0.1587.</li>
-<li><strong>MAP with P[H<sub>0</sub>] = 0.8:</strong> say H<sub>1</sub> when e<sup>2x − 2</sup> &gt; 0.8/0.2 = 4 ⇔ x &gt; 1 + (ln 4)/2 = 1.69. P<sub>FA</sub> = Q(1.69) = 0.0455 and P<sub>MISS</sub> = Φ(−0.31) = 0.3783. P<sub>ERR</sub> = 0.8(0.0455) + 0.2(0.3783) = 0.112, better than ML's 0.8(0.1587) + 0.2(0.1587) = 0.1587 under these priors.</li>
+<li><strong>ML.</strong> e<sup>2x − 2</sup> &gt; 1 gives x &gt; 1. P<sub>FA</sub> = Q(1) ≈ 0.1587 and P<sub>MISS</sub> = Φ(1 − 2) ≈ 0.1587. Total error is about 0.1587 for any priors, since the two rates are equal.</li>
+<li><strong>MAP.</strong> With π<sub>0</sub> = 0.8 and π<sub>1</sub> = 0.2, compare Λ with 4. Taking logs gives x &gt; c with <strong>c = 1 + (ln 4)/2</strong> ≈ 1.693147. Use c in both tails. P<sub>FA</sub> = Q(c) ≈ 0.04521 and P<sub>MISS</sub> = Φ(c − 2) ≈ 0.37948. Total error is 0.8 Q(c) + 0.2 Φ(c − 2) ≈ <strong>0.11207</strong>. The MAP rule makes fewer errors for these priors.</li>
 </ul>
-<p class="blurt">Define P<sub>FA</sub>, P<sub>MISS</sub> and P<sub>ERR</sub>, and write the MAP and ML rules.</p>
+<h3 id="worked-example-two-separated-scores-and-a-false-alarm-budget">Worked example · Two separated scores and a false-alarm budget</h3>
+<p>Suppose a fault can push a score up or down. Divide the H<sub>1</sub> mass by the H<sub>0</sub> mass at each score.</p>
+<table>
+<thead>
+<tr>
+<th>Reading x</th>
+<th>−1</th>
+<th>0</th>
+<th>1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H<sub>0</sub> mass</td>
+<td>1/4</td>
+<td>1/2</td>
+<td>1/4</td>
+</tr>
+<tr>
+<td>H<sub>1</sub> mass</td>
+<td>3/8</td>
+<td>1/4</td>
+<td>3/8</td>
+</tr>
+<tr>
+<td>Λ(x)</td>
+<td>3/2</td>
+<td>1/2</td>
+<td>3/2</td>
+</tr>
+</tbody>
+</table>
+<figure class="study-figure">
+<svg style="min-width:0;width:min(100%,440px)" viewBox="0 0 400 88" role="img" aria-label="With the ML ratio cutoff of 1, readings minus 1 and plus 1 choose H1. The middle reading 0 chooses H0.">
+<g font-family="Segoe UI, sans-serif" text-anchor="middle" font-size="18" fill="#183653">
+<path d="M64 50H336" stroke="#527189" stroke-width="2"/>
+<g fill="#d5e9f5" stroke="#245b77" stroke-width="2"><circle cx="64" cy="50" r="8"/><circle cx="336" cy="50" r="8"/></g>
+<circle cx="200" cy="50" r="8" fill="#fff" stroke="#527189" stroke-width="2"/>
+<text x="64" y="29">Say H₁</text><text x="200" y="29">Say H₀</text><text x="336" y="29">Say H₁</text>
+<text x="64" y="78">−1</text><text x="200" y="78">0</text><text x="336" y="78">1</text>
+</g>
+</svg>
+<figcaption>ML sends both outer scores to H₁. The middle score goes to H₀.</figcaption>
+</figure>
+
+<p>ML compares Λ with 1, so A<sub>1</sub> contains −1 and 1. P<sub>FA</sub> = 1/4 + 1/4 = <strong>1/2</strong> and P<sub>MISS</sub> = <strong>1/4</strong> from the H<sub>1</sub> mass at 0.</p>
+<p>With a <strong>deterministic</strong> rule, select a subset of scores and add their H<sub>0</sub> masses. The possible false-alarm rates are <strong>0, 1/4, 1/2, 3/4 and 1</strong>. If α = 1/8 is a cap, the only deterministic choice is to always say H<sub>0</sub>, which gives P<sub>FA</sub> = 0 and P<sub>MISS</sub> = 1. To hit exactly 1/8 with randomization, use Λ = 3/2 as the cutoff. The tied scores have H<sub>0</sub> mass 1/2, so at either one choose H<sub>1</sub> with chance (1/8)/(1/2) = 1/4. Then P<sub>FA</sub> = (1/2)(1/4) = <strong>1/8</strong> and P<sub>MISS</sub> = 1 − (3/4)(1/4) = <strong>13/16</strong>.</p>
+<p class="blurt">Define the two error rates and total error from memory. For ML and MAP, write the ratio threshold and explain how you get the region of readings on which to say H<sub>1</sub>.</p>
 <details>
-<summary>Check 1 · Same two hypotheses. Choose the cutoff that makes P<sub>FA</sub> = 0.05. What is P<sub>MISS</sub>?</summary>
-<p>Q(z) = 0.05 at z = 1.645, so the cutoff is 1.645. P<sub>MISS</sub> = Φ(1.645 − 2) = Φ(−0.355) ≈ 0.36.</p>
+<summary>Check 1 · In the Gaussian example, what cutoff gives a 0.05 false-alarm rate? What is the miss rate?</summary>
+<p>The cutoff is the 95th percentile of the standard normal, Φ<sup>−1</sup>(0.95) ≈ 1.644854. Read the miss under H<sub>1</sub> with the unrounded percentile. Φ(Φ<sup>−1</sup>(0.95) − 2) ≈ <strong>0.36124</strong>.</p>
 </details>
 <details>
-<summary>Check 2 · Missing a fault costs 10 times as much as a false alarm, with equal priors. Does the cutoff move left or right of 1?</summary>
-<p>Threshold on the ratio f<sub>X|H0</sub>/f<sub>X|H1</sub> rises to 10, so you say H<sub>0</sub> less often: H<sub>1</sub> wins when e<sup>2x − 2</sup> &gt; 1/10, which is x &gt; 1 − (ln 10)/2 ≈ −0.15. The cutoff moves <strong>left</strong>, trading more false alarms for fewer misses.</p>
+<summary>Check 2 · With equal priors, missing a fault costs 10 times as much as a false alarm. Where does the Gaussian cutoff move?</summary>
+<p>The threshold on Λ drops from 1 to 1/10. Solve e<sup>2x − 2</sup> &gt; 1/10 to get x &gt; 1 − (ln 10)/2 ≈ −0.15129. The cutoff moves <strong>left</strong> from 1, so false alarms rise and misses fall.</p>
+</details>
+<details>
+<summary>Check 3 · Under H₀ your only reading is a fair bit. Which false-alarm rates can a deterministic rule attain?</summary>
+<p>Say H<sub>1</sub> on neither bit, on just one bit, or on both bits. Under H<sub>0</sub> the resulting rates are <strong>0, 1/2 and 1</strong>. For an exact 1/4, you could choose H<sub>1</sub> half the time when you see a 1 and always choose H<sub>0</sub> when you see a 0.</p>
 </details>
 <blockquote class="trapbox">
-<p class="trapbox"><strong>Exam trap.</strong> P<sub>FA</sub> is computed under H<sub>0</sub> and P<sub>MISS</sub> under H<sub>1</sub>. Using the same curve for both is the classic slip. A false alarm is "saying something is there when nothing is".</p>
+<p class="trapbox"><strong>Exam trap.</strong> The threshold applies to Λ first. Solve for the whole region of readings, then use the H<sub>0</sub> model for false alarms and the H<sub>1</sub> model for misses. In a discrete problem, count a cutoff score only when the rule includes it.</p>
 </blockquote>
-<p><em>Syllabus §4 and course description (hypothesis testing). Yates–Goodman §11.2. Lecture 1 p. 18 already names the false-alarm probability for a diagnostic test. Check the final lecture when posted.</em></p>
+<p><em>Sources. EECS 461 syllabus §4 and Lecture 1 p. 18 for course scope and terminology. Yates and Goodman, Probability and Stochastic Processes, 3rd ed., §11.2 for the binary-testing setup. UC Berkeley Stat 210A, Hypothesis Testing and the Neyman–Pearson Lemma, §§2 and 3.1–3.2 for decision regions, the false-alarm budget and randomization.</em></p>
 <h2 id="b13">13 · Counting and repeated trials</h2>
 <p><strong>In one sentence:</strong> when all outcomes are equally likely, probability is (favorable count)/(total count), and independent repeated trials multiply.</p>
 <p><strong>Facts.</strong></p>
@@ -2070,7 +2143,7 @@ figure.clt-figure svg { min-width: 0 }
 </tr>
 <tr>
 <td>4</td>
-<td _="≥" _wzxhzdk:681_H="&#124;H" c="c" μ_wzxhzdk:679_H_wzxhzdk:680_wzxhzdk:682_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
+<td _="≥" _wzxhzdk:719_H="&#124;H" c="c" μ_wzxhzdk:717_H_wzxhzdk:718_wzxhzdk:720_="μ<sub>H</sub>&#124;">{(H − μ<sub>H</sub>)² ≥ c²} is the event</td>
 <td>Same event. Take the nonnegative square root of both sides, using <strong>c &gt; 0</strong>.</td>
 </tr>
 <tr>
@@ -2938,6 +3011,7 @@ const cards = [
   ["Estimation", "How do you get the intercept after fitting a regression slope â?", "Use b̂ = ḡ − âh̄, so your fitted line passes through (h̄, ḡ)."],
   ["Decisions and counting", "Under which hypothesis do you compute a false alarm and a miss?", "False alarm: choose H₁ when H₀ is true. Miss: choose H₀ when H₁ is true."],
   ["Decisions and counting", "How do you find at least one success in n independent trials of probability p?", "Subtract the chance of zero successes from one. The result is 1 − (1 − p)ⁿ."],
+  ["Decisions and counting", "When does a likelihood-ratio threshold give one cutoff on x?", "If the ratio L₁(x)/L₀(x) keeps rising or keeps falling as x increases, its threshold selects a right or left tail. If the ratio changes direction, find every score or interval that meets the threshold."],
 ];
 
 const quiz = [
@@ -2976,6 +3050,9 @@ const quiz = [
     ["0", "8", "24"], 2, "The fitted values are 4, 7 and 10. Take observed minus fitted to get 2, −4 and 2, then square and add: 4 + 16 + 4 = 24.", "b11"],
   ["H₀ and H₁ have prior probabilities 0.75 and 0.25. The false-alarm and miss rates are 0.08 and 0.20. What is the total error probability?",
     ["0.28", "0.11", "0.17"], 1, "Weight each error by the chance its hypothesis is true. The result is 0.75 × 0.08 + 0.25 × 0.20.", "b12"],
+  ["Under H₀ the only reading is a fair bit. You always make the same call for each bit. Which false-alarm rates can you get?",
+    ["Any rate from 0 to 1.", "Only 1/2.", "0, 1/2 or 1."], 2,
+    "Choose H₁ on neither bit, one bit or both. Each bit has probability 1/2 under H₀. A rate of 1/4 would require randomization, for example choosing H₁ half the time on a 1 only.", "b12"],
   ["Each of three independent trials succeeds with probability 0.20. What is P[at least one success]?",
     ["0.488", "0.600", "0.512"], 0, "Use one minus the probability that all three fail: 1 − 0.8³ = 0.488.", "b13"],
   ["Write a short proof of P[|H − μ_H| ≥ c] ≤ Var[H]/c² for c > 0 and H with finite variance. Start from Markov. Which choice gives the requested bound?",
